@@ -8,7 +8,7 @@ from src.main import create_app
 
 pytestmark = pytest.mark.integration
 
-_SECRET = "s3cret"
+_SECRET = "s3cret"  # pragma: allowlist secret
 
 
 @pytest.fixture

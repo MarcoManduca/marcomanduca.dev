@@ -33,7 +33,7 @@ services:
       AWS_DEFAULT_REGION: eu-west-1
       # Dummy credentials: DynamoDB Local accepts anything, boto3 needs them set.
       AWS_ACCESS_KEY_ID: local
-      AWS_SECRET_ACCESS_KEY: local
+      AWS_SECRET_ACCESS_KEY: local # pragma: allowlist secret
       DYNAMODB_ENDPOINT_URL: http://dynamodb-local:8000
       # Must match the names the dynamodb-init service creates below.
       PROJECTS_TABLE_NAME: portfolio-projects

@@ -1,0 +1,74 @@
+# pre-commit configuration, from the `pre-commit-setup` Claude Code skill.
+# Formatting and linting run once, at commit time, not after every edit.
+# Monorepo: prettier and eslint run on frontend/ only (their configs live
+# there); ruff picks up backend/pyproject.toml on its own.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks run once, at pre-commit; only the message check runs at commit-msg.
+default_stages: [pre-commit]
+
+repos:
+  # --- General hygiene -------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  # --- Secrets ---------------------------------------------------------------
+  # Lockfiles are full of integrity hashes: high entropy, never secrets.
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        exclude: (package-lock\.json|requirements.*\.lock|\.terraform\.lock\.hcl)$
+
+  # --- Python ----------------------------------------------------------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9 # match ruff in backend/requirements-dev.lock (CI)
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # --- Frontend --------------------------------------------------------------
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: prettier --write --ignore-unknown
+        language: node
+        additional_dependencies: [prettier@3.10.2]
+        files: ^frontend/
+        types_or: [javascript, jsx, ts, tsx, css, json, yaml, markdown]
+      # ESLint 9 resolves its flat config from the working directory.
+      - id: eslint
+        name: eslint
+        entry: bash -c 'cd frontend && npx --no-install eslint --fix "${@#frontend/}"' --
+        language: system
+        files: ^frontend/
+        types_or: [javascript, jsx, ts, tsx]
+
+  # --- Docker ----------------------------------------------------------------
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.15.1
+    hooks:
+      - id: hadolint-docker
+        # Same settings as the CI hadolint job (.github/workflows/ci.yml).
+        args: [--failure-threshold, warning, --ignore, DL3025]
+
+  # --- Commit message: "<type>: <gitmoji> <description>", max 75 chars -------
+  # pygrep matches bytes: a UTF-8 multi-byte sequence counts as one character.
+  - repo: local
+    hooks:
+      - id: commit-message-format
+        name: commit message format
+        language: pygrep
+        entry: '\A(?=(?:[\x00-\x09\x0B-\x7F]|[\xC0-\xF7][\x80-\xBF]+){1,75}(\n|\Z))((feat!?|fix|docs|refactor|test|chore): ([^\x00-\x7F]+|:[a-z0-9_+-]+:) \S|Merge |Revert )'
+        args: [--multiline, --negate]
+        stages: [commit-msg]
