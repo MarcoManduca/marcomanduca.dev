@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router'
 
 import { useLanguage } from '@/hooks/useLanguage'
 import { unlock } from '@/store/gameSlice'
 import { useAppDispatch } from '@/store/hooks'
 import type { Language } from '@/types'
 import { cn } from '@/utils/cn'
+import { localePath, splitLocale } from '@/utils/localePath'
 
 const LANGUAGES: { code: Language; flag: string }[] = [
   { code: 'en', flag: '🇬🇧' },
@@ -15,9 +17,14 @@ export const LanguageSwitcher = () => {
   const { t } = useTranslation()
   const { language, setLanguage } = useLanguage()
   const dispatch = useAppDispatch()
+  const { pathname, search, hash } = useLocation()
+  const navigate = useNavigate()
 
+  // Each language has its own URLs: move to this page in the other one.
   const handleSelect = (code: Language) => {
     if (code === language) return
+    const { path } = splitLocale(pathname)
+    navigate(`${localePath(path, code)}${search}${hash}`)
     setLanguage(code)
     dispatch(unlock('polyglot'))
   }

@@ -6,6 +6,9 @@
  * marks every tag with data-rh so react-helmet-async takes them over once
  * the app runs. Keep the two in sync; both read src/data/profile.json.
  *
+ * Each page links itself in both languages (hreflang, English as
+ * x-default) and states its own OpenGraph locale.
+ *
  * The home page also gets a schema.org Person (JSON-LD) for search engines.
  * It carries no data-rh, so react-helmet-async leaves it alone.
  */
@@ -28,6 +31,9 @@ const HTML_ENTITIES = {
 /** Escape a value for HTML text and double-quoted attributes. */
 export const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (char) => HTML_ENTITIES[char])
+
+/** OpenGraph locales, as in src/components/seo/Seo.tsx. */
+const OG_LOCALE = { en: 'en_GB', it: 'it_IT' }
 
 const meta = (attribute, name, content) =>
   `<meta data-rh="true" ${attribute}="${name}" content="${escapeHtml(content)}" />`
@@ -59,22 +65,29 @@ export const personJsonLd = (siteUrl) => ({
 export const jsonLdScript = (data) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 
+const alternate = (hreflang, href) =>
+  `<link data-rh="true" rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}" />`
+
 /**
  * Render the head tags of one route.
  *
  * @param {{ title?: string, description: string, type: string, image?: string }} route
  *   Route meta (see routes.mjs).
  * @param {string} siteUrl Public origin
- * @param {string} path Route path, e.g. /projects/foo
+ * @param {string} path Route path, e.g. /it/projects/foo
+ * @param {{ language?: 'en' | 'it', alternates?: { en: string, it: string } }} [locale]
+ *   The page's language and its paths in both languages (hreflang).
  * @returns {string}
  */
 export const renderSeoTags = (
   { title, description, type, image },
   siteUrl,
   path,
+  { language = 'en', alternates } = {},
 ) => {
   const fullTitle = title ? `${title} — ${profile.name}` : HOME_TITLE
   const canonical = `${siteUrl}${path}`
+  const home = (alternates?.en ?? path) === '/'
   // Images shipped with the site come as paths; OpenGraph needs a full URL.
   const shareImage = image?.startsWith('/')
     ? `${siteUrl}${image}`
@@ -84,13 +97,24 @@ export const renderSeoTags = (
     `<title>${escapeHtml(fullTitle)}</title>`,
     meta('name', 'description', description),
     `<link data-rh="true" rel="canonical" href="${escapeHtml(canonical)}" />`,
+    ...(alternates
+      ? [
+          alternate('en', `${siteUrl}${alternates.en}`),
+          alternate('it', `${siteUrl}${alternates.it}`),
+          alternate('x-default', `${siteUrl}${alternates.en}`),
+        ]
+      : []),
     meta('property', 'og:site_name', SITE_NAME),
     meta('property', 'og:title', fullTitle),
     meta('property', 'og:description', description),
     meta('property', 'og:type', type),
     meta('property', 'og:url', canonical),
-    meta('property', 'og:locale', 'en_GB'),
-    meta('property', 'og:locale:alternate', 'it_IT'),
+    meta('property', 'og:locale', OG_LOCALE[language]),
+    meta(
+      'property',
+      'og:locale:alternate',
+      OG_LOCALE[language === 'it' ? 'en' : 'it'],
+    ),
     meta('property', 'og:image', shareImage),
     ...(image
       ? []
@@ -102,7 +126,7 @@ export const renderSeoTags = (
     meta('name', 'twitter:title', fullTitle),
     meta('name', 'twitter:description', description),
     meta('name', 'twitter:image', shareImage),
-    ...(path === '/' ? [jsonLdScript(personJsonLd(siteUrl))] : []),
+    ...(home ? [jsonLdScript(personJsonLd(siteUrl))] : []),
   ].join('\n    ')
 }
 
@@ -128,4 +152,19 @@ export const injectSeo = (shell, tags) => {
     throw new Error(`index.html must contain ${SEO_START} … ${SEO_END} once`)
   }
   return `${shell.slice(0, start)}${tags}${shell.slice(end + SEO_END.length)}`
+}
+
+/**
+ * Set the page language on the shell's <html> element (the build writes
+ * lang="en"), so crawlers read the Italian pages as Italian.
+ *
+ * @param {string} shell Built index.html
+ * @param {'en' | 'it'} language
+ * @returns {string}
+ */
+export const setHtmlLang = (shell, language) => {
+  if (!/<html lang="[a-z-]+"/.test(shell)) {
+    throw new Error('index.html must open with <html lang="...">')
+  }
+  return shell.replace(/<html lang="[a-z-]+"/, `<html lang="${language}"`)
 }

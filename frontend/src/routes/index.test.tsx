@@ -1,7 +1,9 @@
 import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import type { AuthState } from '@/hooks/useAuth'
 import { renderWithProviders } from '@/test/utils'
+import { LANGUAGE_STORAGE_KEY } from '@/utils/preferredLanguage'
 
 import { AppRoutes } from './index'
 
@@ -54,6 +56,74 @@ describe('AppRoutes', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Privacy Policy' }),
     ).toBeInTheDocument()
+  })
+
+  it('renders the Italian pages under /it', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    const { i18n } = renderWithProviders(<AppRoutes />, {
+      route: '/it/contacts',
+    })
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Contatti' }),
+    ).toBeInTheDocument()
+    expect(i18n.language).toBe('it')
+  })
+
+  it('lazy-loads the Italian detail pages', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    renderWithProviders(<AppRoutes />, { route: '/it/projects/data-pipeline' })
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Pipeline dati' }),
+    ).toBeInTheDocument()
+  })
+
+  it('renders the not found page in Italian under /it', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    renderWithProviders(<AppRoutes />, { route: '/it/nope' })
+
+    expect(await screen.findByText('404')).toBeInTheDocument()
+    expect(
+      screen.getByText('La pagina che cerchi non esiste.'),
+    ).toBeInTheDocument()
+  })
+
+  it('moves to the same page in the other language from the switch', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    const { i18n } = renderWithProviders(<AppRoutes />, {
+      route: '/it/contacts',
+    })
+    await screen.findByRole('heading', { level: 1, name: 'Contatti' })
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'English' })[0])
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Contacts' }),
+    ).toBeInTheDocument()
+    expect(i18n.language).toBe('en')
+  })
+
+  it('sends a visitor who prefers Italian to the Italian page on arrival', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, 'it')
+    renderWithProviders(<AppRoutes />, { route: '/contacts' })
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Contatti' }),
+    ).toBeInTheDocument()
+    localStorage.clear()
+  })
+
+  it('keeps an Italian URL for a visitor who prefers English', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, 'en')
+    renderWithProviders(<AppRoutes />, { route: '/it/contacts' })
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Contatti' }),
+    ).toBeInTheDocument()
+    localStorage.clear()
   })
 
   it('renders the admin dashboard for an administrator', async () => {

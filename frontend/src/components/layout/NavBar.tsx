@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router'
 
+import { LocaleNavLink } from '@/components/ui/LocaleNavLink'
 import { useLearningOpen } from '@/hooks/useLearningOpen'
 import { cn } from '@/utils/cn'
 
@@ -41,7 +41,7 @@ export const NavBar = ({
       )}
     >
       {items.map(({ to, key }) => (
-        <NavLink
+        <LocaleNavLink
           key={to}
           to={to}
           onClick={onNavigate}
@@ -56,7 +56,7 @@ export const NavBar = ({
           }
         >
           {t(key)}
-        </NavLink>
+        </LocaleNavLink>
       ))}
     </nav>
   )

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { Logo } from '@/components/layout/Logo'
 import { ContourArt } from '@/components/projects/AreaArt'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 
 interface NextSideQuestCardProps {
   /** Only the top card of the deck takes focus. */
@@ -29,14 +29,14 @@ export const NextSideQuestCard = ({ interactive }: NextSideQuestCardProps) => {
         <p className="text-sm leading-relaxed text-body">
           {t('home.sideQuests.next.text')}
         </p>
-        <Link
+        <LocaleLink
           to="/contacts"
           tabIndex={interactive ? undefined : -1}
           draggable={false}
           className="flex min-h-11 items-center font-display text-base font-bold uppercase tracking-wider text-highlight hover:text-heading"
         >
           {t('home.sideQuests.next.cta')} →
-        </Link>
+        </LocaleLink>
       </div>
     </div>
   )

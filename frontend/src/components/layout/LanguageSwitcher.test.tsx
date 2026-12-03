@@ -1,11 +1,50 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+import { useLocation } from 'react-router'
+
 import { renderWithProviders } from '@/test/utils'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
 
+/** Prints the current URL, to follow the switch's navigation. */
+const CurrentUrl = () => {
+  const { pathname, search, hash } = useLocation()
+  return <output>{`${pathname}${search}${hash}`}</output>
+}
+
 describe('LanguageSwitcher', () => {
+  it('moves to the same page in Italian, keeping query and hash', async () => {
+    renderWithProviders(
+      <>
+        <LanguageSwitcher />
+        <CurrentUrl />
+      </>,
+      { route: '/projects/x?tab=lab#results' },
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Italiano' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      '/it/projects/x?tab=lab#results',
+    )
+  })
+
+  it('moves an Italian page back to its English URL', async () => {
+    const { i18n } = renderWithProviders(
+      <>
+        <LanguageSwitcher />
+        <CurrentUrl />
+      </>,
+      { route: '/it' },
+    )
+    await i18n.changeLanguage('it')
+
+    await userEvent.click(screen.getByRole('button', { name: 'English' }))
+
+    expect(screen.getByRole('status').textContent).toBe('/')
+  })
+
   it('marks the current language as pressed', () => {
     renderWithProviders(<LanguageSwitcher />)
 

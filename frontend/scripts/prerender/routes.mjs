@@ -1,10 +1,30 @@
 /**
  * The public routes the build pre-renders and lists in the sitemap.
  *
- * Every route carries the meta tags <Seo /> renders for it at runtime, in
- * English (the i18n fallback language: both languages share one URL). Keep
- * STATIC_ROUTES in sync with the <Seo> props of the pages in src/pages.
+ * Every page exists in both languages: English at the unprefixed URL, Italian
+ * under /it (src/utils/localePath.ts). Each route carries the meta tags <Seo />
+ * renders for it at runtime in its language, plus the URLs of the page in
+ * both languages (hreflang). Keep STATIC_ROUTES in sync with the <Seo> props
+ * of the pages in src/pages.
  */
+
+/** Site languages; English is the x-default. */
+export const LANGUAGES = ['en', 'it']
+
+/** URL prefix of the Italian pages (mirrors src/utils/localePath.ts). */
+export const IT_PREFIX = '/it'
+
+/**
+ * A page path in a language.
+ *
+ * @param {string} path Language-neutral path, e.g. /projects
+ * @param {'en' | 'it'} language
+ * @returns {string} e.g. /it/projects
+ */
+export const localePath = (path, language) => {
+  if (language === 'en') return path
+  return path === '/' ? IT_PREFIX : `${IT_PREFIX}${path}`
+}
 
 /** Slugs the backend generates (src/utils/slugify.py). */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -54,7 +74,7 @@ const LEARNING_ROUTE = {
 /**
  * Look up a dotted i18n key.
  *
- * @param {Record<string, unknown>} messages Locale messages (en.json)
+ * @param {Record<string, unknown>} messages Locale messages (en.json, it.json)
  * @param {string} key e.g. about.title
  * @returns {string}
  */
@@ -79,19 +99,18 @@ const withValidSlug = (items, kind) =>
   })
 
 /**
+ * @typedef {'en' | 'it'} Language
  * @typedef {{ title?: string, description: string, type: 'website' | 'article', image?: string }} RouteMeta
- * @typedef {{ path: string, priority: string, lastmod?: string, meta: RouteMeta }} Route
+ * @typedef {{ path: string, language: Language, alternates: Record<Language, string>, priority: string, lastmod?: string, meta: RouteMeta }} Route
  */
 
 /**
- * Build every public route with its sitemap fields and meta tags.
+ * The language-neutral pages, each with its meta in a given language.
  *
- * @param {{ projects: any[], articles: any[], messages: Record<string, unknown> }} input
- *   Published projects (ProjectCard), articles (ArticleSummary) and the
- *   English messages.
- * @returns {Route[]}
+ * @param {{ projects: any[], articles: any[], messages: Record<Language, Record<string, unknown>> }} input
+ * @returns {{ path: string, priority: string, lastmod?: string, meta: (language: Language) => RouteMeta }[]}
  */
-export const buildRoutes = ({ projects, articles, messages }) => {
+const buildPages = ({ projects, articles, messages }) => {
   // The section opens with its first published article (see useLearningOpen).
   const staticRoutes = articles.length
     ? [...STATIC_ROUTES.slice(0, 3), LEARNING_ROUTE, ...STATIC_ROUTES.slice(3)]
@@ -101,34 +120,61 @@ export const buildRoutes = ({ projects, articles, messages }) => {
     ...staticRoutes.map(({ path, priority, title, description }) => ({
       path,
       priority,
-      meta: {
-        title: title && translate(messages, title),
-        description: translate(messages, description),
+      meta: (language) => ({
+        title: title && translate(messages[language], title),
+        description: translate(messages[language], description),
         type: 'website',
-      },
+      }),
     })),
     ...withValidSlug(projects, 'project').map((project) => ({
       path: `/projects/${project.slug}`,
       priority: '0.7',
       lastmod: dateOf(project.updated_at),
-      meta: {
-        title: project.title?.en,
-        description: project.description?.en ?? '',
+      meta: (language) => ({
+        title: project.title?.[language] || project.title?.en,
+        description:
+          project.description?.[language] || project.description?.en || '',
         type: 'article',
         image: project.cover?.src,
-      },
+      }),
     })),
     ...withValidSlug(articles, 'article').map((article) => ({
       path: `/learning/${article.slug}`,
       priority: '0.7',
       lastmod: dateOf(article.updated_at),
-      meta: {
-        title: article.title?.en,
-        description: article.excerpt?.en ?? '',
+      meta: (language) => ({
+        title: article.title?.[language] || article.title?.en,
+        description: article.excerpt?.[language] || article.excerpt?.en || '',
         type: 'article',
-      },
+      }),
     })),
   ]
+}
+
+/**
+ * Build every public route, in every language, with its sitemap fields,
+ * meta tags and hreflang alternates. English routes come first.
+ *
+ * @param {{ projects: any[], articles: any[], messages: Record<Language, Record<string, unknown>> }} input
+ *   Published projects (ProjectCard), articles (ArticleSummary) and the
+ *   messages of each language.
+ * @returns {Route[]}
+ */
+export const buildRoutes = (input) => {
+  const pages = buildPages(input)
+
+  return LANGUAGES.flatMap((language) =>
+    pages.map(({ path, priority, lastmod, meta }) => ({
+      path: localePath(path, language),
+      language,
+      alternates: Object.fromEntries(
+        LANGUAGES.map((other) => [other, localePath(path, other)]),
+      ),
+      priority,
+      ...(lastmod && { lastmod }),
+      meta: meta(language),
+    })),
+  )
 }
 
 /**

@@ -1,6 +1,5 @@
-import { Link } from 'react-router'
-
 import { Card } from '@/components/ui/Card'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { Tag } from '@/components/ui/Tag'
 import { useLanguage } from '@/hooks/useLanguage'
@@ -27,12 +26,12 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         <StatusBadge status={project.status} className="self-start" />
       )}
       <h2 className="text-lg font-semibold text-heading">
-        <Link
+        <LocaleLink
           to={`/projects/${project.slug}`}
           className="hover:text-accent-hover"
         >
           {localize(project.title)}
-        </Link>
+        </LocaleLink>
       </h2>
       <p className="flex-1 text-sm text-body">
         {localize(project.description)}

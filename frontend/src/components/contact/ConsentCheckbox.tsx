@@ -1,7 +1,7 @@
 import { Trans } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { Checkbox } from '@/components/ui/Checkbox'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 
 interface ConsentCheckboxProps {
   checked: boolean
@@ -23,7 +23,7 @@ export const ConsentCheckbox = ({
         i18nKey="contacts.consent"
         components={{
           privacy: (
-            <Link
+            <LocaleLink
               to="/privacy-policy"
               className="text-accent transition-colors hover:text-accent-hover"
             />

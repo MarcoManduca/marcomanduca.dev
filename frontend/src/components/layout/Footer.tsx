@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import profile from '@/data/profile.json'
 
 import { SocialLinks } from './SocialLinks'
@@ -23,9 +23,9 @@ export const Footer = () => {
           className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
         >
           <SocialLinks linkClassName={FOOTER_LINK} />
-          <Link to="/privacy-policy" className={FOOTER_LINK}>
+          <LocaleLink to="/privacy-policy" className={FOOTER_LINK}>
             {t('footer.privacy')}
-          </Link>
+          </LocaleLink>
         </nav>
       </div>
     </footer>

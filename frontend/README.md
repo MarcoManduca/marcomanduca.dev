@@ -12,7 +12,7 @@ plus a protected admin panel backed by the FastAPI REST API (`/api/v1`).
 | State/Data | Redux Toolkit + RTK Query (single injected API slice)               |
 | Routing    | React Router                                                        |
 | Animations | Tailwind keyframes, `motion-safe:` only (reduced-motion aware)      |
-| i18n       | i18next + react-i18next + browser language detector                 |
+| i18n       | i18next + react-i18next; language from the URL (`/it/...`)          |
 | Auth       | react-oidc-context (OIDC against AWS Cognito hosted UI), admin only |
 | Markdown   | react-markdown + lowlight (highlight.js) + remark-math/rehype-katex |
 | SEO        | react-helmet-async                                                  |
@@ -210,8 +210,20 @@ src/
 
 ## i18n
 
-- Languages: Italian and English, auto-detected from the browser
-  (persisted in `localStorage`), fallback **EN**.
+- Languages: English and Italian, each with its own URLs: English at the
+  unprefixed paths (`/projects`, also the `x-default`), Italian under `/it`
+  (`/it/projects`). The public routes are mounted once per language
+  (`routes/index.tsx`) under `routes/LanguageScope.tsx`, which sets the UI
+  language from the URL and renders the pages only once it matches.
+- Internal links go through `LocaleLink` / `LocaleNavLink`
+  (`components/ui/`), which keep the current language
+  (`hooks/useLocalePath.ts`, `utils/localePath.ts`). The language switch
+  moves to the same page in the other language, keeping query and hash.
+- A visitor who lands on an English URL but prefers Italian (the last
+  language shown on this device in `localStorage`, else the browser's) is
+  sent to the Italian page once, on arrival; in-site navigation and Italian
+  URLs never redirect. Outside the public pages (`/admin`) the language
+  comes from `localStorage`, then the browser, fallback **EN**.
 - All UI strings live in `src/i18n/locales/{en,it}.json`.
 - Backend content fields are bilingual objects (`{ it, en }`); the
   `useLanguage().localize()` helper picks the current language with an
@@ -279,20 +291,26 @@ docker run -p 8080:8080 -e BACKEND_UPSTREAM=http://backend:8000 marcomanduca-fro
   see the served HTML, so `npm run build` pre-renders every public route:
   `scripts/prerender/` copies the built `index.html` to
   `dist/_routes/<path>.html` with that route's title, description, canonical,
-  OpenGraph and Twitter tags (English, the fallback language), replacing the
-  block between the `<!-- seo:start -->` / `<!-- seo:end -->` markers. On AWS
+  hreflang alternates, OpenGraph and Twitter tags, replacing the block
+  between the `<!-- seo:start -->` / `<!-- seo:end -->` markers. Every page
+  is written in both languages (`_routes/projects.html`,
+  `_routes/it/projects.html`), with `<html lang>` and `og:locale` set to the
+  page's language and the texts from that language (bilingual API fields
+  fall back to English). On AWS
   the CloudFront function serves those pages for the paths the deploy lists
   in its key value store, and the generic shell otherwise (content published
   after the last deploy still works, with generic meta). The tags carry
   `data-rh`, so `Seo` replaces rather than duplicates them at runtime; keep
   `scripts/prerender/html.mjs` in sync with `components/seo/Seo.tsx`.
-- `Seo` component sets title, description, canonical, OpenGraph
+- `Seo` component sets title, description, canonical, the page in both
+  languages (`hreflang` `en`, `it` and `x-default` = English), OpenGraph
   (`en_GB`/`it_IT` locales) and optional `noindex` per page; 404 pages are
-  `noindex`. Detail pages use slug-based URLs. Titles read
+  `noindex` and list no alternates. Detail pages use slug-based URLs. Titles read
   `<page> — Marco Manduca`, the home page `Marco Manduca — Data Scientist`
   (name, role and profile links live in `src/data/profile.json`, read by
   both `Seo` and the pre-render step).
-- The pre-rendered home page also carries a schema.org `Person` (JSON-LD:
+- The pre-rendered home pages (`/` and `/it`) also carry a schema.org
+  `Person` (JSON-LD:
   name, role, GitHub/LinkedIn `sameAs`, alma mater). It has no `data-rh`, so
   `Seo` leaves it alone; non-JS `<script>` data blocks are not subject to the
   CSP `script-src`.
@@ -303,6 +321,7 @@ docker run -p 8080:8080 -e BACKEND_UPSTREAM=http://backend:8000 marcomanduca-fro
   PerplexityBot, …) are allowed, so the site can surface in AI search.
 - The same pre-render step writes `dist/sitemap.xml`: the static routes plus
   the published project and learning pages (with `<lastmod>`), `/learning`
-  itself only once an article is published. It reads the live API and skips
+  itself only once an article is published, each in both languages with its
+  `xhtml:link` hreflang alternates. It reads the live API and skips
   the dynamic pages when it can't (`PRERENDER_STRICT=1`, set by the deploy
   script, makes that an error).

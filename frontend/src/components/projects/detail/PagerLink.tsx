@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { AreaChips } from '@/components/projects/AreaChips'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { ProjectSummary } from '@/types'
 import { cn } from '@/utils/cn'
@@ -26,7 +26,7 @@ export const PagerLink = ({
   const isNext = direction === 'next'
 
   return (
-    <Link
+    <LocaleLink
       to={`/projects/${project.slug}`}
       className={cn(
         'flex items-center gap-4 rounded-2xl bg-surface px-6 py-5 text-heading transition-colors hover:bg-raised',
@@ -52,6 +52,6 @@ export const PagerLink = ({
           {localize(project.title)}
         </span>
       </span>
-    </Link>
+    </LocaleLink>
   )
 }

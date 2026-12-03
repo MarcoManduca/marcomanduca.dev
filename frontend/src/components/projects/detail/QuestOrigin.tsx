@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { QuestIcon } from '@/components/quests/QuestIcon'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { useQuestOrigin } from '@/hooks/useQuestOrigin'
 
 import { LABEL } from './styles'
@@ -19,7 +19,7 @@ export const QuestOrigin = ({ anchor }: QuestOriginProps) => {
   if (!quest) return null
 
   return (
-    <Link
+    <LocaleLink
       to={quest.to}
       className="flex items-center gap-3.5 rounded-2xl border-2 border-edge px-5 py-4 text-heading transition-colors hover:border-highlight"
     >
@@ -38,6 +38,6 @@ export const QuestOrigin = ({ anchor }: QuestOriginProps) => {
       <span aria-hidden="true" className="ml-auto text-xl text-muted">
         →
       </span>
-    </Link>
+    </LocaleLink>
   )
 }

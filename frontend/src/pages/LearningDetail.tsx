@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 
 import { MarkdownRenderer } from '@/components/markdown/MarkdownRenderer'
 import { Seo } from '@/components/seo/Seo'
 import { Badge } from '@/components/ui/Badge'
 import { ErrorState } from '@/components/ui/ErrorState'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { Prose } from '@/components/ui/Prose'
 import { Spinner } from '@/components/ui/Spinner'
 import { Tag } from '@/components/ui/Tag'
@@ -41,12 +42,12 @@ export const LearningDetail = () => {
         description={excerpt(localize(article.content_markdown))}
         type="article"
       />
-      <Link
+      <LocaleLink
         to="/learning"
         className="text-sm text-accent hover:text-accent-hover"
       >
         ← {t('learning.backToLearning')}
-      </Link>
+      </LocaleLink>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-bold text-heading">
           {localize(article.title)}

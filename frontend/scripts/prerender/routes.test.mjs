@@ -1,8 +1,17 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import messages from '../../src/i18n/locales/en.json' with { type: 'json' }
+import en from '../../src/i18n/locales/en.json' with { type: 'json' }
+import it_ from '../../src/i18n/locales/it.json' with { type: 'json' }
 
-import { buildRoutes, routeFile, STATIC_ROUTES, translate } from './routes.mjs'
+import {
+  buildRoutes,
+  localePath,
+  routeFile,
+  STATIC_ROUTES,
+  translate,
+} from './routes.mjs'
+
+const messages = { en, it: it_ }
 
 const project = {
   slug: 'deep-layers',
@@ -18,36 +27,56 @@ const article = {
   updated_at: '2026-08-15T08:00:00+00:00',
 }
 
+const paths = (routes) => routes.map(({ path }) => path)
+
 describe('buildRoutes', () => {
-  it('lists the static routes only when nothing is published', () => {
+  it('lists the static routes in English, then in Italian', () => {
     const routes = buildRoutes({ projects: [], articles: [], messages })
 
-    expect(routes.map(({ path }) => path)).toEqual(
-      STATIC_ROUTES.map(({ path }) => path),
+    expect(paths(routes)).toEqual([
+      ...STATIC_ROUTES.map(({ path }) => path),
+      ...STATIC_ROUTES.map(({ path }) => localePath(path, 'it')),
+    ])
+  })
+
+  it('opens /learning in both languages with the first published article', () => {
+    const routes = buildRoutes({ projects: [], articles: [article], messages })
+
+    expect(paths(routes)).toEqual(
+      expect.arrayContaining(['/learning', '/it/learning']),
     )
   })
 
-  it('opens /learning with the first published article', () => {
-    const routes = buildRoutes({ projects: [], articles: [article], messages })
+  it('takes the static meta from the messages of each language', () => {
+    const routes = buildRoutes({ projects: [], articles: [], messages })
+    const about = (language) =>
+      routes.find(
+        (route) =>
+          route.language === language && route.alternates.en === '/about-me',
+      )
 
-    expect(routes.map(({ path }) => path)).toContain('/learning')
-  })
-
-  it('takes the static meta from the English messages', () => {
-    const [, about] = buildRoutes({ projects: [], articles: [], messages })
-
-    expect(about.meta).toEqual({
-      title: messages.about.title,
-      description: messages.about.subtitle,
+    expect(about('en').meta).toEqual({
+      title: en.about.title,
+      description: en.about.subtitle,
       type: 'website',
+    })
+    expect(about('it')).toMatchObject({
+      path: '/it/about-me',
+      meta: { title: it_.about.title, description: it_.about.subtitle },
     })
   })
 
-  it('builds a project page from its card', () => {
+  it('builds a project page in both languages from its card', () => {
     const routes = buildRoutes({ projects: [project], articles: [], messages })
+    const alternates = {
+      en: '/projects/deep-layers',
+      it: '/it/projects/deep-layers',
+    }
 
-    expect(routes.at(-1)).toEqual({
-      path: '/projects/deep-layers',
+    expect(routes.find(({ path }) => path === alternates.en)).toEqual({
+      path: alternates.en,
+      language: 'en',
+      alternates,
       priority: '0.7',
       lastmod: '2026-09-01',
       meta: {
@@ -57,16 +86,31 @@ describe('buildRoutes', () => {
         image: '/images/projects/deep-layers/cover.webp',
       },
     })
+    expect(routes.at(-1)).toMatchObject({
+      path: alternates.it,
+      language: 'it',
+      alternates,
+      meta: { title: 'Strati', description: 'Descrizione' },
+    })
+  })
+
+  it('falls back to the English text where the Italian one is missing', () => {
+    const routes = buildRoutes({
+      projects: [{ ...project, title: { en: 'Deep Layers' } }],
+      articles: [],
+      messages,
+    })
+
+    expect(routes.at(-1).meta.title).toBe('Deep Layers')
   })
 
   it('builds an article page from its summary excerpt', () => {
     const routes = buildRoutes({ projects: [], articles: [article], messages })
 
-    expect(routes.at(-1)).toEqual({
-      path: '/learning/intro',
-      priority: '0.7',
+    expect(routes.at(-1)).toMatchObject({
+      path: '/it/learning/intro',
       lastmod: '2026-08-15',
-      meta: { title: 'Intro', description: 'Excerpt', type: 'article' },
+      meta: { title: 'Introduzione', description: 'Estratto', type: 'article' },
     })
   })
 
@@ -81,9 +125,20 @@ describe('buildRoutes', () => {
         messages,
       })
 
-      expect(routes).toHaveLength(STATIC_ROUTES.length)
+      expect(routes).toHaveLength(STATIC_ROUTES.length * 2)
     },
   )
+})
+
+describe('localePath', () => {
+  it.each([
+    ['/', 'en', '/'],
+    ['/projects', 'en', '/projects'],
+    ['/', 'it', '/it'],
+    ['/projects', 'it', '/it/projects'],
+  ])('maps %s in %s to %s', (path, language, expected) => {
+    expect(localePath(path, language)).toBe(expected)
+  })
 })
 
 describe('translate', () => {
@@ -91,12 +146,13 @@ describe('translate', () => {
     STATIC_ROUTES.flatMap(({ title, description }) =>
       [title, description].filter(Boolean),
     ),
-  )('resolves the static route key %s', (key) => {
-    expect(translate(messages, key)).toEqual(expect.any(String))
+  )('resolves the static route key %s in both languages', (key) => {
+    expect(translate(en, key)).toEqual(expect.any(String))
+    expect(translate(it_, key)).toEqual(expect.any(String))
   })
 
   it('throws on a missing key', () => {
-    expect(() => translate(messages, 'nope.missing')).toThrow(
+    expect(() => translate(en, 'nope.missing')).toThrow(
       'Missing i18n key: nope.missing',
     )
   })
@@ -107,6 +163,8 @@ describe('routeFile', () => {
     ['/', '_routes/index.html'],
     ['/about-me', '_routes/about-me.html'],
     ['/projects/deep-layers', '_routes/projects/deep-layers.html'],
+    ['/it', '_routes/it.html'],
+    ['/it/projects/deep-layers', '_routes/it/projects/deep-layers.html'],
   ])('maps %s to %s', (path, file) => {
     expect(routeFile(path)).toBe(file)
   })
