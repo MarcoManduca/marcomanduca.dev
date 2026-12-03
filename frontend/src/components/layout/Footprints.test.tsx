@@ -98,7 +98,11 @@ describe('Footprints', () => {
     const { floor, card, prints } = renderPage()
     vi.mocked(document.elementFromPoint).mockReturnValue(floor)
     const step = (target: HTMLElement, index: number) =>
-      fireEvent.pointerMove(target, { clientX: index * STRIDE, clientY: 100 })
+      fireEvent.pointerMove(target, {
+        clientX: index * STRIDE,
+        clientY: 100,
+        pointerType: 'mouse',
+      })
 
     step(floor, 0)
     step(floor, 1)

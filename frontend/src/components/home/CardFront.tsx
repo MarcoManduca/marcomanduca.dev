@@ -97,8 +97,9 @@ export const CardFront = () => {
             {t('home.heroRole')}
           </p>
           <h1 className="text-4xl font-extrabold uppercase leading-[0.92] text-heading sm:text-[2.75rem]">
-            Marco
-            <br />
+            {/* The space keeps the accessible name "Marco Manduca": a line
+                break alone joins the two words for some screen readers. */}
+            Marco <br />
             Manduca
           </h1>
         </div>
