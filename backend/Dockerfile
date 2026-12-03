@@ -3,7 +3,7 @@
 # inspect python:<tag>).
 
 # --- Build stage: install locked dependencies into an isolated prefix --------
-FROM python:3.12.16-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS builder
+FROM python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
 
 WORKDIR /build
 
@@ -14,7 +14,7 @@ COPY requirements.lock ./
 RUN pip install --no-cache-dir --require-hashes --prefix=/install -r requirements.lock
 
 # --- Runtime stage: slim image, non-root user, no build tooling --------------
-FROM python:3.12.16-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS runtime
+FROM python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 
 # AWS Lambda Web Adapter: lets the unmodified Uvicorn server run on Lambda
 # behind API Gateway (HTTP API) and CloudFront: it translates the Lambda event
@@ -26,13 +26,14 @@ COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.8.4@sha256:e2653f741cd15
 ENV AWS_LWA_PORT=8000
 ENV AWS_LWA_READINESS_CHECK_PATH=/api/v1/health
 
-# zlib CVE-2026-85091 (gz_vacate heap overflow): Debian fixed it in
-# trixie-security (+deb13u1), but the official python image still ships +b1.
-# Upgrade only that package, pinned for reproducible builds. Drop this layer
-# once the base image includes the fix (dpkg-query -W zlib1g in the image).
+# zstd CVE-2026-124851 (uninitialized buffer read): Debian fixed it in
+# trixie-security (+deb13u1), but the official python image still ships the
+# unpatched build. Upgrade only that package, pinned for reproducible builds.
+# Drop this layer once the base image includes the fix (dpkg-query -W libzstd1
+# in the image).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends --only-upgrade \
-        zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
+        libzstd1=1.5.7+dfsg-1+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN addgroup --system app && adduser --system --ingroup app app
