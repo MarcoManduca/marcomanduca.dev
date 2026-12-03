@@ -28,4 +28,3 @@ variable "dmarc_report_email" {
   type        = string
   default     = null
 }
-
