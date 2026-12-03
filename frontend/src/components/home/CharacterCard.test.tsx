@@ -90,7 +90,7 @@ describe('CharacterCard', () => {
     expect(cardControl()).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('unlocks the curious figurine on the first flip', async () => {
+  it('unlocks the curious achievement on the first flip', async () => {
     const { store } = renderWithProviders(<CharacterCard />)
 
     await userEvent.click(cardControl())

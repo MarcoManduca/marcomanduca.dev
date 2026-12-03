@@ -165,7 +165,7 @@ describe('ProjectDetail', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('counts the opened project towards the explorer figurine', async () => {
+  it('counts the opened project towards the explorer achievement', async () => {
     const { store } = renderDetail('data-pipeline')
 
     await findTitle('Data pipeline')

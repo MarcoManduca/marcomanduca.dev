@@ -8,7 +8,7 @@ const SWIPE_THRESHOLD = 40
 
 /**
  * Flip state of the character card, toggled by a tap/click or a horizontal
- * swipe. The first flip unlocks the "curious" figurine.
+ * swipe. The first flip unlocks the "curious" achievement.
  */
 export const useCardFlip = () => {
   const dispatch = useAppDispatch()

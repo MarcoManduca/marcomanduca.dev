@@ -109,10 +109,10 @@
     }
   },
   "game": {
-    "collection": "Collection",
+    "title": "Achievements",
     "unlocked": "Unlocked",
     "locked": "Locked",
-    "toast": "Figurine unlocked: {{name}}",
+    "toast": "Achievement unlocked: {{name}}",
     "dismiss": "Dismiss notification",
     "achievements": {
       "firstStep": {
@@ -141,7 +141,8 @@
       },
       "levelUp": {
         "name": "Level Up",
-        "hint": "Leave {{goal}} footprints with the mouse"
+        "hint": "Leave {{goal}} footprints with the mouse",
+        "hintScroll": "Walk {{goal}} steps by scrolling the pages"
       }
     }
   },
@@ -518,7 +519,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "subtitle": "How your personal data is handled when you use this website.",
-    "lastUpdated": "Last updated: 26 September 2026",
+    "lastUpdated": "Last updated: 4 December 2026",
     "sections": [
       {
         "heading": "Data Controller",
@@ -555,7 +556,7 @@
       },
       {
         "heading": "Cookies and local storage",
-        "body": "This website does not use profiling or third-party tracking cookies. It only uses your browser's local storage to remember your preferences (language and theme) and your game mode progress (figurines collected and projects visited). This data stays on your device, is never sent to the server and can be deleted at any time from your browser settings."
+        "body": "This website does not use profiling or third-party tracking cookies. It only uses your browser's local storage to remember your preferences (language and theme) and your game mode progress (achievements unlocked and projects visited). This data stays on your device, is never sent to the server and can be deleted at any time from your browser settings."
       },
       {
         "heading": "Changes to this policy",

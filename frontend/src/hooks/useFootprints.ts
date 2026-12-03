@@ -21,7 +21,8 @@ export const MAX_FOOTPRINTS = 14
  * empty background (`isFloor`), so no print ever slips under a card. Prints
  * are placed in the pixels of the layer behind `layerRef`, so they stay put
  * on the page when it scrolls. Every print shown counts towards the Level Up
- * figurine. Touch and pen never walk, and nothing walks under reduced motion.
+ * achievement. Touch and pen never walk, and nothing walks under reduced motion
+ * (there, useScrollSteps counts the steps instead).
  */
 export const useFootprints = () => {
   const dispatch = useAppDispatch()

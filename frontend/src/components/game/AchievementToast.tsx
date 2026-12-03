@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks'
 
 const TOAST_DURATION_MS = 5000
 
-/** Announces a newly unlocked figurine, then fades out on its own. */
+/** Announces a newly unlocked achievement, then fades out on its own. */
 export const AchievementToast = () => {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()

@@ -12,7 +12,7 @@ describe('AchievementToast', () => {
     })
 
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Figurine unlocked: Polyglot',
+      'Achievement unlocked: Polyglot',
     )
 
     await userEvent.click(

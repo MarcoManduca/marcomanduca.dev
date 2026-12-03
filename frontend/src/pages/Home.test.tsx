@@ -60,9 +60,9 @@ describe('Home', () => {
     expect(links[0]).toHaveAccessibleName('All projects →')
   })
 
-  it('always shows the figurine collection', () => {
+  it('always shows the achievements', () => {
     renderWithProviders(<Home />)
 
-    expect(screen.getByRole('heading', { name: 'Collection' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Achievements' })).toBeVisible()
   })
 })

@@ -47,8 +47,12 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   and the whole print, toe to heel, rest on the empty background
   (`utils/isFloor.ts`: no text, control or media, and no surface with a
   background or border around it), so none slips under a card. Every print
-  shown counts towards the _Level Up_ figurine. Mouse only; off under reduced
-  motion.
+  shown counts towards the _Level Up_ achievement. Mouse only; off under
+  reduced motion. On touch screens (`(hover: none)`) and under reduced
+  motion the walk is scrolling instead (`hooks/useScrollSteps.ts`): every
+  60 px scrolled, up or down, is one step, jumps longer than the viewport
+  (route changes, in-page links) are skipped, and the Level Up hint says
+  so.
 - **Home.** Flippable character card (full-art illustration on the front: a
   day scene in the light theme, a night one in the dark theme, only the
   active one requested; level badge and name box on plates themed like the
@@ -56,7 +60,7 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   description on the back; 3D turn, instant under reduced motion; leans
   toward the mouse pointer, the foil sheen sliding after it), with the CV /
   LinkedIn / contact shortcuts under it (`components/home/HeroActions.tsx`),
-  then quest log, stats, side quests and figurine collection. From `lg` the
+  then quest log, stats, side quests and achievements. From `lg` the
   card column and the quest log stretch to the same row height, so card and
   CTAs line up with the quest log at the top and at the bottom (CTAs and
   "Full journey" pinned there). The back lists the skills (AI: Claude Code
@@ -132,11 +136,11 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   `about.education` in the locale files; an entry may add its study plan
   (`plan`, folded under the course count) and a certification earned along
   the way (`certificate`, linked to the issuer's public verification page).
-- **Game mode.** Always on. Seven figurines unlocked by exploring (first
+- **Game mode.** Always on. Seven achievements unlocked by exploring (first
   visit, card flip, 3 projects, language switch, theme switch, contact
-  message, 1000 footprints), shown in the Home _Collection_ with
+  message, 1000 footprints), shown in the Home _Achievements_ shelf with
   their hint from the start, a counter on those earned with a goal
-  (`utils/achievements.ts`) and a toast on each unlock. Progress (figurines,
+  (`utils/achievements.ts`) and a toast on each unlock. Progress (achievements,
   projects opened, footprints shown) lives in the `game` Redux slice,
   persisted to `localStorage` only (never sent to the backend).
 - **Header.** On phones the language and theme switches live in the menu
