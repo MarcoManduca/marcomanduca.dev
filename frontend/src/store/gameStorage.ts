@@ -12,7 +12,7 @@ const isString = (value: unknown): value is string => typeof value === 'string'
 const isCount = (value: unknown): value is number =>
   Number.isInteger(value) && (value as number) >= 0
 
-/** Eclipse was saved as `secret` while it was a hidden figurine. */
+/** Eclipse was saved as `secret` while it was a hidden achievement. */
 const renamed = (value: unknown) => (value === 'secret' ? 'eclipse' : value)
 
 /**

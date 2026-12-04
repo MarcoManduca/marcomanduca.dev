@@ -10,7 +10,7 @@ describe('ThemeToggle', () => {
     document.documentElement.dataset.theme = 'dark'
   })
 
-  it('switches theme and unlocks the secret figurine', async () => {
+  it('switches theme and unlocks the secret achievement', async () => {
     const { store } = renderWithProviders(<ThemeToggle />)
 
     await userEvent.click(

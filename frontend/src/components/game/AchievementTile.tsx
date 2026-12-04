@@ -1,18 +1,18 @@
 import { useTranslation } from 'react-i18next'
 
-import { useFigurineProgress } from '@/hooks/useFigurineProgress'
+import { useAchievementProgress } from '@/hooks/useAchievementProgress'
 import type { AchievementId } from '@/types'
-import { ACHIEVEMENT_GOALS } from '@/utils/achievements'
+import { ACHIEVEMENT_GOALS, achievementHintKey } from '@/utils/achievements'
 import { cn } from '@/utils/cn'
 
-interface FigurineTileProps {
+interface AchievementTileProps {
   id: AchievementId
   unlocked: boolean
 }
 
-export const FigurineTile = ({ id, unlocked }: FigurineTileProps) => {
+export const AchievementTile = ({ id, unlocked }: AchievementTileProps) => {
   const { t } = useTranslation()
-  const progress = useFigurineProgress(id)
+  const progress = useAchievementProgress(id)
   const goal = ACHIEVEMENT_GOALS[id]
   const showProgress = goal !== undefined && progress !== undefined && !unlocked
 
@@ -30,7 +30,7 @@ export const FigurineTile = ({ id, unlocked }: FigurineTileProps) => {
         {showProgress && ` ${Math.min(progress, goal)}/${goal}`}
       </span>
       <span className={cn('text-xs', unlocked ? 'opacity-80' : 'text-muted')}>
-        {t(`game.achievements.${id}.hint`, { goal })}
+        {t(`game.achievements.${id}.${achievementHintKey(id)}`, { goal })}
       </span>
       <span className="sr-only">
         {t(unlocked ? 'game.unlocked' : 'game.locked')}

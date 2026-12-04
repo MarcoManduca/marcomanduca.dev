@@ -40,12 +40,12 @@ describe('PublicLayout', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
 
-  it('unlocks the first figurine on arrival and announces it', async () => {
+  it('unlocks the first achievement on arrival and announces it', async () => {
     const { store } = renderLayout()
 
     expect(store.getState().game.unlocked).toEqual(['firstStep'])
     expect(
-      await screen.findByText('Figurine unlocked: First step'),
+      await screen.findByText('Achievement unlocked: First step'),
     ).toBeInTheDocument()
   })
 

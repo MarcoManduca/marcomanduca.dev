@@ -3,20 +3,20 @@ import { act, screen, within } from '@testing-library/react'
 import { leaveFootprint } from '@/store/gameSlice'
 import { renderWithProviders } from '@/test/utils'
 
-import { FigurineShelf } from './FigurineShelf'
+import { AchievementShelf } from './AchievementShelf'
 
 const tile = (name: RegExp) =>
   screen
     .getAllByRole('listitem')
     .find((item) => name.test(item.textContent ?? ''))
 
-describe('FigurineShelf', () => {
-  it('lists every figurine with the collection count', () => {
-    renderWithProviders(<FigurineShelf />, {
+describe('AchievementShelf', () => {
+  it('lists every achievement with the unlocked count', () => {
+    renderWithProviders(<AchievementShelf />, {
       game: { unlocked: ['firstStep', 'contact'] },
     })
 
-    expect(screen.getByRole('heading', { name: 'Collection' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Achievements' })).toBeVisible()
     expect(screen.getAllByRole('listitem')).toHaveLength(7)
     expect(screen.getByText('2/7')).toBeInTheDocument()
     expect(screen.queryByText('Reader')).not.toBeInTheDocument()
@@ -26,8 +26,8 @@ describe('FigurineShelf', () => {
     expect(within(tile(/Polyglot/)!).getByText('Locked')).toBeInTheDocument()
   })
 
-  it('shows the progress of the figurines earned with a goal', () => {
-    renderWithProviders(<FigurineShelf />, {
+  it('shows the progress of the achievements earned with a goal', () => {
+    renderWithProviders(<AchievementShelf />, {
       game: { visitedProjects: ['a'], footprints: 420 },
     })
 
@@ -38,8 +38,8 @@ describe('FigurineShelf', () => {
     ).toBeInTheDocument()
   })
 
-  it('names every figurine and its hint before it is unlocked', () => {
-    renderWithProviders(<FigurineShelf />)
+  it('names every achievement and its hint before it is unlocked', () => {
+    renderWithProviders(<AchievementShelf />)
 
     expect(
       within(tile(/Eclipse/)!).getByText('Switch the site theme'),
@@ -47,8 +47,8 @@ describe('FigurineShelf', () => {
     expect(within(tile(/Eclipse/)!).getByText('Locked')).toBeInTheDocument()
   })
 
-  it('drops the progress once a goal figurine is unlocked', () => {
-    renderWithProviders(<FigurineShelf />, {
+  it('drops the progress once a goal achievement is unlocked', () => {
+    renderWithProviders(<AchievementShelf />, {
       game: { unlocked: ['levelUp'], footprints: 1000 },
     })
 
@@ -57,7 +57,7 @@ describe('FigurineShelf', () => {
   })
 
   it('follows the footprints left while it is on screen', () => {
-    const { store } = renderWithProviders(<FigurineShelf />, {
+    const { store } = renderWithProviders(<AchievementShelf />, {
       game: { footprints: 420 },
     })
 
@@ -66,5 +66,19 @@ describe('FigurineShelf', () => {
     })
 
     expect(screen.getByText('Level Up 421/1000')).toBeInTheDocument()
+  })
+
+  it('asks touch screens to walk by scrolling for Level Up', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(hover: none)',
+    }))
+    renderWithProviders(<AchievementShelf />)
+
+    expect(
+      within(tile(/Level Up/)!).getByText(
+        'Walk 1000 steps by scrolling the pages',
+      ),
+    ).toBeInTheDocument()
+    vi.unstubAllGlobals()
   })
 })

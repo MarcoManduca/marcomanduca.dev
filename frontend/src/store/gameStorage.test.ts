@@ -42,7 +42,7 @@ describe('gameStorage', () => {
     })
   })
 
-  it('drops unknown figurines and malformed fields', () => {
+  it('drops unknown achievements and malformed fields', () => {
     localStorage.setItem(
       'game',
       JSON.stringify({
@@ -60,7 +60,7 @@ describe('gameStorage', () => {
     })
   })
 
-  it('drops the retired Reader figurine from an older save', () => {
+  it('drops the retired Reader achievement from an older save', () => {
     localStorage.setItem(
       'game',
       JSON.stringify({ unlocked: ['reader', 'polyglot'] }),

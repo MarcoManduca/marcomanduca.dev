@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { FigurineShelf } from '@/components/game/FigurineShelf'
+import { AchievementShelf } from '@/components/game/AchievementShelf'
 import { CharacterCard } from '@/components/home/CharacterCard'
 import { HeroActions } from '@/components/home/HeroActions'
 import { SideQuestsSection } from '@/components/home/sideQuests/SideQuestsSection'
@@ -30,7 +30,7 @@ export const Home = () => {
         <StatsSection />
         <SideQuestsSection />
       </div>
-      <FigurineShelf />
+      <AchievementShelf />
     </div>
   )
 }

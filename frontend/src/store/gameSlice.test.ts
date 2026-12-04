@@ -12,7 +12,7 @@ import {
 const reduce = gameSlice.reducer
 
 describe('gameSlice', () => {
-  it('unlocks a figurine once and flags it for the toast', () => {
+  it('unlocks an achievement once and flags it for the toast', () => {
     const once = reduce(initialGameState, unlock('contact'))
     const twice = reduce({ ...once, lastUnlocked: null }, unlock('contact'))
 

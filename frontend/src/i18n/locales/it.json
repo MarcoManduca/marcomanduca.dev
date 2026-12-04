@@ -109,10 +109,10 @@
     }
   },
   "game": {
-    "collection": "Collezione",
-    "unlocked": "Sbloccata",
+    "title": "Achievement",
+    "unlocked": "Sbloccato",
     "locked": "Da sbloccare",
-    "toast": "Figurina sbloccata: {{name}}",
+    "toast": "Achievement sbloccato: {{name}}",
     "dismiss": "Chiudi notifica",
     "achievements": {
       "firstStep": {
@@ -141,7 +141,8 @@
       },
       "levelUp": {
         "name": "Level Up",
-        "hint": "Lascia {{goal}} orme con il mouse"
+        "hint": "Lascia {{goal}} orme con il mouse",
+        "hintScroll": "Percorri {{goal}} passi scorrendo le pagine"
       }
     }
   },
@@ -518,7 +519,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "subtitle": "Come vengono trattati i tuoi dati personali quando usi questo sito.",
-    "lastUpdated": "Ultimo aggiornamento: 26 settembre 2026",
+    "lastUpdated": "Ultimo aggiornamento: 4 dicembre 2026",
     "sections": [
       {
         "heading": "Titolare del trattamento",
@@ -555,7 +556,7 @@
       },
       {
         "heading": "Cookie e archiviazione locale",
-        "body": "Questo sito non utilizza cookie di profilazione o di tracciamento di terze parti. Utilizza solo l'archiviazione locale del tuo browser per ricordare le tue preferenze (lingua e tema) e i progressi della modalità gioco (figurine raccolte e progetti visitati). Questi dati restano sul tuo dispositivo, non vengono mai inviati al server e puoi cancellarli in qualsiasi momento dalle impostazioni del browser."
+        "body": "Questo sito non utilizza cookie di profilazione o di tracciamento di terze parti. Utilizza solo l'archiviazione locale del tuo browser per ricordare le tue preferenze (lingua e tema) e i progressi della modalità gioco (achievement sbloccati e progetti visitati). Questi dati restano sul tuo dispositivo, non vengono mai inviati al server e puoi cancellarli in qualsiasi momento dalle impostazioni del browser."
       },
       {
         "heading": "Modifiche a questa policy",

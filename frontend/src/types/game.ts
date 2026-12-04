@@ -1,4 +1,4 @@
-/** Collectible "figurines" earned by exploring the site. */
+/** Achievements earned by exploring the site. */
 export const ACHIEVEMENT_IDS = [
   'firstStep',
   'curious',
@@ -13,9 +13,9 @@ export type AchievementId = (typeof ACHIEVEMENT_IDS)[number]
 
 export interface GameState {
   unlocked: AchievementId[]
-  /** Distinct project slugs opened, towards the explorer figurine. */
+  /** Distinct project slugs opened, towards the explorer achievement. */
   visitedProjects: string[]
-  /** Footprints shown so far, towards the Level Up figurine. */
+  /** Footprints shown (or steps scrolled on touch) towards Level Up. */
   footprints: number
   /** Most recent unlock, shown as a toast until dismissed. Not persisted. */
   lastUnlocked: AchievementId | null

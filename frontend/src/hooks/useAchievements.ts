@@ -2,11 +2,11 @@ import { useAppSelector } from '@/store/hooks'
 import { ACHIEVEMENT_IDS } from '@/types'
 
 /**
- * Figurines collected so far, for the collection shelf. Only the unlocked
+ * Achievements unlocked so far, for the achievement shelf. Only the unlocked
  * list is selected: footprints change on every stride of the mouse, and the
- * shelf must not re-render for them (see useFigurineProgress).
+ * shelf must not re-render for them (see useAchievementProgress).
  */
-export const useCollection = () => {
+export const useAchievements = () => {
   const unlocked = useAppSelector((state) => state.game.unlocked)
 
   return {

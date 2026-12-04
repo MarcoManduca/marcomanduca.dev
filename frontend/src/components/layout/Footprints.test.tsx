@@ -1,6 +1,7 @@
 import { fireEvent } from '@testing-library/react'
 
 import { MAX_FOOTPRINTS } from '@/hooks/useFootprints'
+import { SCROLL_STRIDE } from '@/hooks/useScrollSteps'
 import { renderWithProviders } from '@/test/utils'
 import type { GameState } from '@/types'
 import { FOOTPRINT_GOAL } from '@/utils/achievements'
@@ -165,5 +166,73 @@ describe('Footprints', () => {
     fireEvent.animationEnd(prints()[0])
 
     expect(prints()).toHaveLength(1)
+  })
+})
+
+/** A touch screen: the primary pointer cannot hover. */
+const touchScreen = () =>
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(hover: none)',
+  }))
+
+/** Scrolls the window to `y`, as the browser would on a swipe. */
+const scrollTo = (y: number) => {
+  Object.defineProperty(window, 'scrollY', { value: y, configurable: true })
+  fireEvent.scroll(window)
+}
+
+describe('Footprints on touch screens', () => {
+  afterEach(() => {
+    scrollTo(0)
+    vi.unstubAllGlobals()
+  })
+
+  it('counts a step towards Level Up every stride scrolled, up or down', () => {
+    touchScreen()
+    const { game, prints } = renderPage()
+
+    scrollTo(SCROLL_STRIDE * 2)
+    scrollTo(SCROLL_STRIDE * 3 + 10)
+    scrollTo(SCROLL_STRIDE * 2)
+
+    expect(game().footprints).toBe(4)
+    expect(prints()).toHaveLength(0)
+  })
+
+  it('skips jumps longer than the viewport', () => {
+    touchScreen()
+    const { game } = renderPage()
+
+    scrollTo(window.innerHeight + SCROLL_STRIDE)
+
+    expect(game().footprints).toBe(0)
+  })
+
+  it('unlocks Level Up with the last step of the goal', () => {
+    touchScreen()
+    const { game } = renderPage({ footprints: FOOTPRINT_GOAL - 1 })
+
+    scrollTo(SCROLL_STRIDE)
+
+    expect(game().unlocked).toEqual(['levelUp'])
+  })
+
+  it('counts scrolled steps under reduced motion too', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+    }))
+    const { game } = renderPage()
+
+    scrollTo(SCROLL_STRIDE)
+
+    expect(game().footprints).toBe(1)
+  })
+
+  it('leaves scrolling alone where the mouse walks', () => {
+    const { game } = renderPage()
+
+    scrollTo(SCROLL_STRIDE * 3)
+
+    expect(game().footprints).toBe(0)
   })
 })
