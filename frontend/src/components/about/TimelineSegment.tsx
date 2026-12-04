@@ -4,7 +4,7 @@ import { useSegmentFill } from '@/hooks/useSegmentFill'
 
 interface TimelineSegmentProps {
   /** The entry the segment leaves from. */
-  entry: RefObject<HTMLElement>
+  entry: RefObject<HTMLElement | null>
   /** Whether the entry sits above the active one. */
   passed: boolean
 }

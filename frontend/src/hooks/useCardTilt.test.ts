@@ -1,4 +1,4 @@
-import type { MutableRefObject, PointerEvent } from 'react'
+import type { RefObject, PointerEvent } from 'react'
 
 import { act, renderHook } from '@testing-library/react'
 
@@ -20,8 +20,7 @@ const pointer = (pointerType: string, clientX: number, clientY: number) =>
 const setup = () => {
   const card = document.createElement('div')
   const hook = renderHook(() => useCardTilt<HTMLDivElement>())
-  ;(hook.result.current.tiltRef as MutableRefObject<HTMLDivElement>).current =
-    card
+  ;(hook.result.current.tiltRef as RefObject<HTMLDivElement>).current = card
   const read = (x: string, y: string) => [
     card.style.getPropertyValue(x),
     card.style.getPropertyValue(y),
