@@ -10,16 +10,21 @@ import { useLocation } from 'react-router'
  * - Opening moves focus to the first link inside `menuRef`.
  */
 export const useMobileMenu = () => {
-  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  // The page the menu was opened on: it is open only while that page shows,
+  // so a route change closes it with no effect to run.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
   const containerRef = useRef<HTMLElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const { pathname } = useLocation()
 
-  const close = useCallback(() => setOpen(false), [])
-  const toggle = useCallback(() => setOpen((value) => !value), [])
-
-  useEffect(close, [pathname, close])
+  const setOpen = useCallback(
+    (next: boolean) => setOpenOn(next ? pathname : null),
+    [pathname],
+  )
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const toggle = useCallback(() => setOpen(!open), [setOpen, open])
 
   useEffect(() => {
     if (!open) return
@@ -42,7 +47,7 @@ export const useMobileMenu = () => {
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('mousedown', onPointerDown)
     }
-  }, [open])
+  }, [open, setOpen])
 
   return { open, toggle, close, containerRef, menuRef, toggleRef }
 }
