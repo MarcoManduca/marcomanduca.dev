@@ -3,8 +3,10 @@
 # GitHub Actions are pinned to commit SHAs in ci.yml; Dependabot bumps the SHA
 # and the "# vX.Y.Z" comment together. Action majors are included (deprecated
 # runners otherwise break CI unnoticed); npm/pip majors are ignored and done by
-# hand, since they need real migrations (e.g. Tailwind 4, @types/node tracks
-# the Node runtime major).
+# hand, since they need real migrations. Held back on purpose (Dec 2026):
+# TypeScript 7 until typescript-eslint supports it (peer <6.1), katex until
+# rehype-katex moves past 0.16 (see below), @types/node tracks the Node
+# runtime major (24).
 #
 # Docker images (Dockerfiles and docker-compose.yml) are pinned by tag +
 # digest; Dependabot bumps both. The backend stays on Python 3.12 (the Lambda
