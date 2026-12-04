@@ -104,7 +104,9 @@ See [infra/README.md](infra/README.md) for the full AWS deployment guide, includ
 CI (`.github/workflows/ci.yml`) runs lint, tests with coverage gates,
 Terraform fmt/validate, gitleaks, hadolint, shellcheck, and Trivy IaC + image
 scans.
-Deploys are manual (scripts in `infra/scripts`).
+Deploys run from GitHub Actions (`.github/workflows/deploy.yml`, started by
+hand, keyless AWS access via OIDC) or locally with the same scripts in
+`infra/scripts`; see [infra/README.md](infra/README.md).
 
 ## Documentation
 
