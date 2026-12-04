@@ -17,7 +17,7 @@ export const Header = () => {
   return (
     <header
       ref={containerRef}
-      className="sticky top-0 z-40 border-b border-edge/60 bg-background/85 backdrop-blur"
+      className="sticky top-0 z-40 border-b border-edge/60 bg-background/85 backdrop-blur-sm"
     >
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4">
         <LocaleLink

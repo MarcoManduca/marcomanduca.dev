@@ -30,7 +30,7 @@ export const AchievementToast = () => {
       className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center sm:inset-x-auto sm:right-6"
     >
       {visible && (
-        <div className="pointer-events-auto flex items-center gap-3 rounded-xl bg-gradient-to-br from-brand-yellow to-brand-orange py-2 pl-4 pr-2 text-brand-ink shadow-xl motion-safe:animate-fade-in-up">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-xl bg-linear-to-br from-brand-yellow to-brand-orange py-2 pl-4 pr-2 text-brand-ink shadow-xl motion-safe:animate-fade-in-up">
           <span className="font-display text-lg font-bold uppercase tracking-wide">
             {t('game.toast', {
               name: t(`game.achievements.${lastUnlocked}.name`),

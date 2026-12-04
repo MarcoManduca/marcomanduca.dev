@@ -56,7 +56,7 @@ export const LabSeam = ({ split, onSplit }: LabSeamProps) => {
         aria-valuenow={split}
         aria-valuetext={`${split}%`}
         onKeyDown={onKeyDown}
-        className="absolute top-1/2 -ml-6 -mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-highlight text-background shadow-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-heading"
+        className="absolute top-1/2 -ml-6 -mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-highlight text-background shadow-lg focus-visible:outline-solid focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-heading"
         style={at}
       >
         <StrokeIcon paths={SPLIT_ICON} className="h-5 w-5" />

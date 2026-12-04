@@ -26,11 +26,11 @@ export const ProjectHero = ({ project }: ProjectHeroProps) => {
         <ProjectChips project={project} />
         <h1
           id="project-title"
-          className="text-[44px] font-extrabold leading-[0.95] text-heading [overflow-wrap:anywhere] sm:text-6xl lg:text-7xl"
+          className="text-[44px] font-extrabold leading-[0.95] text-heading wrap-anywhere sm:text-6xl sm:leading-none lg:text-7xl"
         >
           {localize(project.title)}
         </h1>
-        <p className="max-w-[660px] text-lg leading-relaxed text-body sm:text-xl">
+        <p className="max-w-[660px] text-lg leading-relaxed text-body sm:text-xl sm:leading-7">
           {localize(project.description)}
         </p>
         <dl className="flex flex-col gap-1">

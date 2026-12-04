@@ -12,10 +12,9 @@
  *   them when the quest copy changes.
  */
 export const QUEST_CARD_HEIGHT = {
-  active:
-    'min-h-[15.125rem] min-[375px]:min-h-[14.125rem] sm:min-h-[12.125rem]',
-  completed: 'min-h-[9.125rem] sm:min-h-[7.375rem]',
-  nextQuest: 'min-h-[6.375rem] sm:min-h-[7.375rem]',
+  active: 'min-h-60.5 min-[375px]:min-h-56.5 sm:min-h-48.5',
+  completed: 'min-h-36.5 sm:min-h-29.5',
+  nextQuest: 'min-h-25.5 sm:min-h-29.5',
 } as const
 
 /** Quest name: two lines on phones, one from `sm`. */

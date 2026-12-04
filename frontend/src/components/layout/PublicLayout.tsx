@@ -33,7 +33,7 @@ export const PublicLayout = () => {
         key={pathname}
         id={MAIN_CONTENT_ID}
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 focus:outline-none motion-safe:animate-fade-in-up"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 focus:outline-hidden motion-safe:animate-fade-in-up"
       >
         <ErrorBoundary>
           <Suspense fallback={<Spinner />}>

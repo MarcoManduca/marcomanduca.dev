@@ -30,14 +30,14 @@ export const MarkdownImage = ({ src, alt = '', title }: MarkdownImageProps) => {
         aria-label={`${t('common.enlargeImage')}: ${alt}`}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="block w-full cursor-zoom-in rounded-xl border border-edge bg-brand-cream p-3 transition-colors hover:border-highlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        className="block w-full cursor-zoom-in rounded-xl border border-edge bg-brand-cream p-3 transition-colors hover:border-highlight focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-accent"
       >
         <img
           src={src}
           alt={alt}
           loading="lazy"
           decoding="async"
-          className="mx-auto max-h-[32rem] w-auto"
+          className="mx-auto max-h-128 w-auto"
         />
       </button>
       {caption && (

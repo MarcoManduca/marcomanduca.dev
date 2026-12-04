@@ -16,8 +16,8 @@ const toFill = (value: number) =>
  * never reached (arriving on a `#anchor` the page cannot scroll up to).
  */
 export const useSegmentFill = (
-  entry: RefObject<HTMLElement>,
-  segment: RefObject<HTMLElement>,
+  entry: RefObject<HTMLElement | null>,
+  segment: RefObject<HTMLElement | null>,
   passed: boolean,
 ): number => {
   const [fill, setFill] = useState(0)

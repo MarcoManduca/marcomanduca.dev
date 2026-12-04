@@ -7,10 +7,10 @@ plus a protected admin panel backed by the FastAPI REST API (`/api/v1`).
 
 | Concern    | Technology                                                          |
 | ---------- | ------------------------------------------------------------------- |
-| Framework  | React 18 + Vite + TypeScript                                        |
-| Styling    | Tailwind CSS (dark/light themes via CSS variables, `cn()`)          |
+| Framework  | React 19 + Vite 8 + TypeScript 6                                    |
+| Styling    | Tailwind CSS 4 (`@tailwindcss/vite`, CSS-first config), `cn()`      |
 | State/Data | Redux Toolkit + RTK Query (single injected API slice)               |
-| Routing    | React Router                                                        |
+| Routing    | React Router 8                                                      |
 | Animations | Tailwind keyframes, `motion-safe:` only (reduced-motion aware)      |
 | i18n       | i18next + react-i18next; language from the URL (`/it/...`)          |
 | Auth       | react-oidc-context (OIDC against AWS Cognito hosted UI), admin only |
@@ -31,8 +31,10 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
 "Quest Log · Trading Card": the CV presented as a collectible card game.
 
 - **Themes.** Semantic colours (`background`, `surface`, `accent`, `warm`,
-  `highlight`, …) are RGB-channel CSS variables defined per `data-theme` in
-  `src/index.css` and mapped in `tailwind.config.js`. Light ("Adventurers'
+  `highlight`, …) are `--theme-*` CSS variables defined per `data-theme` in
+  `src/index.css` and mapped to utilities by its `@theme inline` block
+  (Tailwind 4 has no JS config; alpha modifiers such as `/50` use
+  `color-mix`). Light ("Adventurers'
   Guild" parchment) is the default; dark is the "Trading Card" night teal
   palette. `public/theme-init.js` picks the theme before first paint
   (external script, as the CSP forbids inline ones): the stored choice, else

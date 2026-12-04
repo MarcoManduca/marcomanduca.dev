@@ -15,6 +15,12 @@ import type { Environment } from 'vitest/runtime'
  * Node 22+ also ships experimental Web Storage globals that are `undefined`
  * without `--localstorage-file`; since jsdom skips globals that already exist,
  * they would hide jsdom's working `localStorage` / `sessionStorage`.
+ *
+ * jsdom has no `AnimationEvent`. Without it, React (which checks once, when
+ * react-dom loads) listens for the old prefixed `webkitAnimationEnd` instead
+ * of `animationend`, so `fireEvent.animationEnd` would never reach a handler.
+ * A plain Event subclass stands in for it, set up here so it exists before
+ * any test file loads react-dom.
  */
 const NativeAbortController = globalThis.AbortController
 const NativeAbortSignal = globalThis.AbortSignal
@@ -28,6 +34,7 @@ const environment: Environment = {
     const jsdom = await builtinEnvironments.jsdom.setup(global, options)
     global.AbortController = NativeAbortController
     global.AbortSignal = NativeAbortSignal
+    global.AnimationEvent ??= class AnimationEvent extends global.Event {}
     return {
       teardown(teardownGlobal) {
         return jsdom.teardown(teardownGlobal)

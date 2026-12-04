@@ -1,20 +1,195 @@
 /* Fonts (self-hosted) */
-@import '@fontsource/barlow/400.css';
-@import '@fontsource/barlow/500.css';
-@import '@fontsource/barlow/600.css';
-@import '@fontsource/barlow/700.css';
-@import '@fontsource/barlow-condensed/600.css';
-@import '@fontsource/barlow-condensed/700.css';
-@import '@fontsource/barlow-condensed/800.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/barlow/400.css' layer(base);
+@import '@fontsource/barlow/500.css' layer(base);
+@import '@fontsource/barlow/600.css' layer(base);
+@import '@fontsource/barlow/700.css' layer(base);
+@import '@fontsource/barlow-condensed/600.css' layer(base);
+@import '@fontsource/barlow-condensed/700.css' layer(base);
+@import '@fontsource/barlow-condensed/800.css' layer(base);
+@import '@fontsource/jetbrains-mono/400.css' layer(base);
+@import '@fontsource/jetbrains-mono/600.css' layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Theme tokens as RGB channels (see tailwind.config.js). The light theme is
+ * Semantic colours follow the active `data-theme` on <html>: each theme
+ * block below sets the --theme-* values, and `inline` makes every utility
+ * read them directly (alpha modifiers like `/50` use color-mix).
+ *   dark  — "Trading Card": night teal surfaces, cyan/orange/yellow accents
+ *   light — "Adventurers' Guild": parchment surfaces, ink/wax/ochre accents
+ * `brand` holds the fixed logo colours, the same in both themes.
+ */
+@theme inline {
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-raised: var(--theme-raised);
+  --color-edge: var(--theme-edge);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-deep: var(--theme-accent-deep);
+  --color-warm: var(--theme-warm);
+  --color-warm-hover: var(--theme-warm-hover);
+  --color-highlight: var(--theme-highlight);
+  --color-body: var(--theme-body);
+  --color-heading: var(--theme-heading);
+  --color-muted: var(--theme-muted);
+  --color-success: var(--theme-success);
+  --color-danger: var(--theme-danger);
+  --color-card: var(--theme-card);
+  --color-card-ink: var(--theme-card-ink);
+  --color-card-accent: var(--theme-card-accent);
+  --color-card-muted: var(--theme-card-muted);
+}
+
+@theme {
+  --color-brand-yellow: #f4df6d;
+  --color-brand-orange: #f38c30;
+  --color-brand-teal: #03728b;
+  --color-brand-cyan: #03a9c1;
+  --color-brand-cream: #f4f0f0;
+  --color-brand-ink: #0d1b1f;
+
+  --background-image-holo: linear-gradient(
+    115deg,
+    transparent 37.5%,
+    rgb(255 255 255 / 0.22) 45%,
+    rgb(244 223 109 / 0.18) 49%,
+    rgb(3 169 193 / 0.18) 53%,
+    transparent 60%
+  );
+
+  --font-sans: Barlow, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --animate-fade-in-up: fade-in-up 0.3s ease-out both;
+  --animate-fade-in-scale: fade-in-scale 0.5s ease-out both;
+  --animate-footprint: footprint 1.8s ease-out both;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in-scale {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes footprint {
+    0% {
+      opacity: 0;
+    }
+    8%,
+    45% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind 4 gives buttons the default cursor; keep the v3 pointer. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility markdown {
+  /* Typography for markdown content rendered by MarkdownRenderer */
+  @apply leading-relaxed text-body;
+  & h1 {
+    @apply mb-3 mt-8 font-semibold text-heading;
+  }
+  & h2 {
+    @apply mb-3 mt-8 font-semibold text-heading;
+  }
+  & h3 {
+    @apply mb-3 mt-8 font-semibold text-heading;
+  }
+  & h4 {
+    @apply mb-3 mt-8 font-semibold text-heading;
+  }
+  & h1 {
+    @apply text-3xl normal-case;
+  }
+  & h2 {
+    @apply text-2xl;
+  }
+  & h3 {
+    @apply text-xl;
+  }
+  & p {
+    @apply my-4;
+  }
+  & a {
+    @apply text-accent underline-offset-2 hover:text-accent-hover hover:underline;
+  }
+  & ul {
+    @apply my-4 list-disc pl-6;
+  }
+  & ol {
+    @apply my-4 list-decimal pl-6;
+  }
+  & blockquote {
+    @apply my-4 border-l-4 border-accent/50 pl-4 italic text-muted;
+  }
+  & code {
+    @apply rounded-sm bg-surface px-1.5 py-0.5 font-mono text-sm hyphens-none;
+  }
+  & pre {
+    @apply my-4 overflow-x-auto rounded-lg border border-edge bg-brand-ink p-4 text-left text-brand-cream hyphens-none;
+  }
+  & pre code {
+    @apply bg-transparent p-0;
+  }
+  & img {
+    @apply rounded-md;
+  }
+  & table {
+    @apply my-4 w-full border-collapse text-sm;
+  }
+  & th {
+    @apply border border-edge px-3 py-2 text-left;
+  }
+  & td {
+    @apply border border-edge px-3 py-2 text-left;
+  }
+}
+
+/*
+ * Theme colours (mapped to utilities by `@theme inline` above). The light theme is
  * the default (`:root`); public/theme-init.js sets `data-theme` before first
  * paint from the stored choice, else dark only for an OS set to dark. The
  * dark block comes second so it wins over `:root` at equal specificity.
@@ -23,48 +198,48 @@
   :root,
   [data-theme='light'] {
     color-scheme: light;
-    --color-background: 239 227 200; /* #EFE3C8 */
-    --color-surface: 246 237 215; /* #F6EDD7 */
-    --color-raised: 251 245 230; /* #FBF5E6 */
-    --color-edge: 201 183 143; /* #C9B78F */
-    --color-accent: 10 98 117; /* #0A6275 */
-    --color-accent-hover: 156 74 18; /* #9C4A12 */
-    --color-accent-deep: 11 58 68; /* #0B3A44 */
-    --color-warm: 156 74 18; /* #9C4A12 */
-    --color-warm-hover: 126 58 12; /* #7E3A0C */
-    --color-highlight: 122 90 18; /* #7A5A12 */
-    --color-body: 46 58 51; /* #2E3A33 */
-    --color-heading: 11 58 68; /* #0B3A44 */
-    --color-muted: 110 94 62; /* #6E5E3E */
-    --color-success: 40 94 50; /* #285E32, 4.5:1 under a 15% success tint */
-    --color-danger: 168 50 42; /* #A8322A */
-    --color-card: 251 245 230; /* #FBF5E6 */
-    --color-card-ink: 11 58 68; /* #0B3A44 */
-    --color-card-accent: 156 74 18; /* #9C4A12 */
-    --color-card-muted: 110 94 62; /* #6E5E3E */
+    --theme-background: #efe3c8;
+    --theme-surface: #f6edd7;
+    --theme-raised: #fbf5e6;
+    --theme-edge: #c9b78f;
+    --theme-accent: #0a6275;
+    --theme-accent-hover: #9c4a12;
+    --theme-accent-deep: #0b3a44;
+    --theme-warm: #9c4a12;
+    --theme-warm-hover: #7e3a0c;
+    --theme-highlight: #7a5a12;
+    --theme-body: #2e3a33;
+    --theme-heading: #0b3a44;
+    --theme-muted: #6e5e3e;
+    --theme-success: #285e32; /* 4.5:1 under a 15% success tint */
+    --theme-danger: #a8322a;
+    --theme-card: #fbf5e6;
+    --theme-card-ink: #0b3a44;
+    --theme-card-accent: #9c4a12;
+    --theme-card-muted: #6e5e3e;
   }
 
   [data-theme='dark'] {
     color-scheme: dark;
-    --color-background: 13 27 31; /* #0D1B1F */
-    --color-surface: 19 40 46; /* #13282E */
-    --color-raised: 26 52 59; /* #1A343B */
-    --color-edge: 38 68 76; /* #26444C */
-    --color-accent: 3 169 193; /* #03A9C1 */
-    --color-accent-hover: 47 195 214; /* #2FC3D6 */
-    --color-accent-deep: 3 114 139; /* #03728B */
-    --color-warm: 243 140 48; /* #F38C30 */
-    --color-warm-hover: 247 164 85; /* #F7A455 */
-    --color-highlight: 244 223 109; /* #F4DF6D */
-    --color-body: 201 216 220; /* #C9D8DC */
-    --color-heading: 244 240 240; /* #F4F0F0 */
-    --color-muted: 127 154 161; /* #7F9AA1 */
-    --color-success: 52 211 153; /* #34D399 */
-    --color-danger: 248 113 113; /* #F87171 */
-    --color-card: 244 240 240; /* #F4F0F0 */
-    --color-card-ink: 13 27 31; /* #0D1B1F */
-    --color-card-accent: 168 80 26; /* #A8501A */
-    --color-card-muted: 63 90 97; /* #3F5A61 */
+    --theme-background: #0d1b1f;
+    --theme-surface: #13282e;
+    --theme-raised: #1a343b;
+    --theme-edge: #26444c;
+    --theme-accent: #03a9c1;
+    --theme-accent-hover: #2fc3d6;
+    --theme-accent-deep: #03728b;
+    --theme-warm: #f38c30;
+    --theme-warm-hover: #f7a455;
+    --theme-highlight: #f4df6d;
+    --theme-body: #c9d8dc;
+    --theme-heading: #f4f0f0;
+    --theme-muted: #7f9aa1;
+    --theme-success: #34d399;
+    --theme-danger: #f87171;
+    --theme-card: #f4f0f0;
+    --theme-card-ink: #0d1b1f;
+    --theme-card-accent: #a8501a;
+    --theme-card-muted: #3f5a61;
   }
 
   body {
@@ -79,61 +254,5 @@
 
   h1 {
     @apply uppercase;
-  }
-}
-
-@layer components {
-  /* Typography for markdown content rendered by MarkdownRenderer */
-  .markdown {
-    @apply leading-relaxed text-body;
-  }
-  .markdown h1,
-  .markdown h2,
-  .markdown h3,
-  .markdown h4 {
-    @apply mb-3 mt-8 font-semibold text-heading;
-  }
-  .markdown h1 {
-    @apply text-3xl normal-case;
-  }
-  .markdown h2 {
-    @apply text-2xl;
-  }
-  .markdown h3 {
-    @apply text-xl;
-  }
-  .markdown p {
-    @apply my-4;
-  }
-  .markdown a {
-    @apply text-accent underline-offset-2 hover:text-accent-hover hover:underline;
-  }
-  .markdown ul {
-    @apply my-4 list-disc pl-6;
-  }
-  .markdown ol {
-    @apply my-4 list-decimal pl-6;
-  }
-  .markdown blockquote {
-    @apply my-4 border-l-4 border-accent/50 pl-4 italic text-muted;
-  }
-  .markdown code {
-    @apply rounded bg-surface px-1.5 py-0.5 font-mono text-sm hyphens-none;
-  }
-  .markdown pre {
-    @apply my-4 overflow-x-auto rounded-lg border border-edge bg-brand-ink p-4 text-left text-brand-cream hyphens-none;
-  }
-  .markdown pre code {
-    @apply bg-transparent p-0;
-  }
-  .markdown img {
-    @apply rounded-md;
-  }
-  .markdown table {
-    @apply my-4 w-full border-collapse text-sm;
-  }
-  .markdown th,
-  .markdown td {
-    @apply border border-edge px-3 py-2 text-left;
   }
 }

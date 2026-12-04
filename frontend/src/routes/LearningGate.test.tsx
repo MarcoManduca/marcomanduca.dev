@@ -91,7 +91,10 @@ describe('LearningGate', () => {
       )
       renderLearning(route)
 
-      await waitFor(() => expect(requested).toEqual(['list', 'big-o-notation']))
+      // Both are in flight while the list is still held back.
+      await waitFor(() =>
+        expect([...requested].sort()).toEqual(['big-o-notation', 'list']),
+      )
       releaseList()
 
       expect(await screen.findByText('Article page')).toBeInTheDocument()

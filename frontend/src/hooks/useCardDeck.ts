@@ -33,7 +33,7 @@ export const useCardDeck = (count: number) => {
   const [thrown, setThrown] = useState<Direction | null>(null)
   const startX = useRef<number | null>(null)
   const dragged = useRef(false)
-  const timer = useRef<number>()
+  const timer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 

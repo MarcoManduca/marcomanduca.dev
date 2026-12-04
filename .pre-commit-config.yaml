@@ -30,7 +30,7 @@ repos:
 
   # --- Python ----------------------------------------------------------------
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.9 # match ruff in backend/requirements-dev.lock (CI)
+    rev: v0.17.6 # match ruff in backend/requirements-dev.lock (CI)
     hooks:
       - id: ruff-check
         args: [--fix]

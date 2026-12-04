@@ -38,7 +38,7 @@ export const DeckCard = ({
     }}
     {...handlers}
     className={cn(
-      'absolute left-0 top-0 origin-bottom rounded-[22px] bg-gradient-to-br p-1.5 shadow-2xl shadow-black/40 motion-safe:transition-[transform,filter,opacity] motion-safe:duration-[450ms] motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]',
+      'absolute left-0 top-0 origin-bottom rounded-[22px] bg-linear-to-br p-1.5 shadow-2xl shadow-black/40 motion-safe:transition-[transform,filter,opacity] motion-safe:duration-450 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]',
       frameClassName,
       isTop
         ? 'cursor-grab touch-pan-y select-none active:cursor-grabbing'

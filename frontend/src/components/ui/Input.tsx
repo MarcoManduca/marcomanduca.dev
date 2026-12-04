@@ -20,7 +20,7 @@ export const Input = ({ label, className, id, ...props }: InputProps) => {
         id={inputId}
         className={cn(
           'rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-body',
-          'placeholder:text-muted focus:border-accent focus:outline-none',
+          'placeholder:text-muted focus:border-accent focus:outline-hidden',
           className,
         )}
         {...props}

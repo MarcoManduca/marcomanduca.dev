@@ -13,7 +13,7 @@ import { CardFront } from './CardFront'
 // the card's 3D space as siblings of the face, level with it, and Safari's
 // depth sort drops them behind the portrait as the card leans.
 const FACE =
-  'relative isolate flex h-full flex-col overflow-hidden rounded-[20px] [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [grid-area:1/1]'
+  'relative isolate flex h-full flex-col overflow-hidden rounded-[20px] [-webkit-backface-visibility:hidden] backface-hidden [grid-area:1/1]'
 
 /**
  * Trading-card profile that flips with a 3D turn on click, tap or horizontal
@@ -31,17 +31,17 @@ export const CharacterCard = () => {
       aria-label={t('home.card.label')}
       className="mx-auto w-full max-w-[420px] lg:-rotate-2"
     >
-      <div className="group relative [perspective:1600px]">
+      <div className="group relative perspective-[1600px]">
         <CardFlipHint />
         {/* Lean toward the pointer (useCardTilt), around the flip. */}
         <div
           ref={tiltRef}
-          className="relative [transform-style:preserve-3d] [transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] motion-reduce:[transform:none]"
+          className="relative transform-3d transform-[rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] motion-reduce:transform-none"
         >
           <div
             className={cn(
-              'relative grid aspect-[5/7] rounded-[26px] bg-gradient-to-br from-brand-yellow via-brand-orange to-brand-teal p-2 shadow-2xl shadow-black/40 transition-transform duration-700 ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none',
-              flipped && '[transform:rotateY(180deg)]',
+              'relative grid aspect-5/7 rounded-[26px] bg-linear-to-br from-brand-yellow via-brand-orange to-brand-teal p-2 shadow-2xl shadow-black/40 transition-transform duration-700 ease-in-out transform-3d motion-reduce:transition-none',
+              flipped && 'transform-[rotateY(180deg)]',
             )}
           >
             <div aria-hidden={flipped} className={cn(FACE, 'bg-brand-teal')}>
@@ -51,7 +51,7 @@ export const CharacterCard = () => {
               aria-hidden={!flipped}
               className={cn(
                 FACE,
-                'gap-4 bg-surface p-5 [transform:rotateY(180deg)] max-[359px]:gap-3 max-[359px]:p-4 sm:gap-5 sm:p-6 lg:p-5 xl:p-6',
+                'gap-4 bg-surface p-5 transform-[rotateY(180deg)] max-[359px]:gap-3 max-[359px]:p-4 sm:gap-5 sm:p-6 lg:p-5 xl:p-6',
               )}
             >
               <CardBack />
@@ -67,7 +67,7 @@ export const CharacterCard = () => {
           onClick={flip}
           {...swipeHandlers}
           {...tiltHandlers}
-          className="absolute inset-0 touch-pan-y rounded-[26px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+          className="absolute inset-0 touch-pan-y rounded-[26px] focus-visible:outline-solid focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-highlight"
         />
       </div>
     </article>

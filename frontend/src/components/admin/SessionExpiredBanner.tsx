@@ -19,7 +19,7 @@ export const SessionExpiredBanner = ({
   return (
     <div
       role="alert"
-      className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-3 bg-warm/15 px-4 py-3 text-center text-sm text-heading backdrop-blur"
+      className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-3 bg-warm/15 px-4 py-3 text-center text-sm text-heading backdrop-blur-sm"
     >
       <p>{t('auth.sessionExpired')}</p>
       <Button onClick={onSignIn}>{t('auth.signInAgain')}</Button>

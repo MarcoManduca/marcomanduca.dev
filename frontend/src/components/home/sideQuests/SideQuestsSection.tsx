@@ -63,7 +63,7 @@ export const SideQuestsSection = () => {
       <div className="flex items-baseline justify-between gap-4">
         <h2
           id="side-quests-title"
-          className="text-2xl font-extrabold uppercase text-heading sm:text-[28px]"
+          className="text-2xl font-extrabold uppercase text-heading sm:text-[28px] sm:leading-8"
         >
           {t('home.sideQuests.title')}
         </h2>

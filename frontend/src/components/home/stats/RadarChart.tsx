@@ -54,7 +54,7 @@ export const RadarChart = ({ stats, points, active }: RadarChartProps) => {
         points={points.map(({ x, y }) => `${x},${y}`).join(' ')}
         strokeWidth={2}
         strokeLinejoin="round"
-        className="fill-highlight/[0.12] stroke-highlight"
+        className="fill-highlight/12 stroke-highlight"
       />
       {points.map((point, index) => (
         <circle

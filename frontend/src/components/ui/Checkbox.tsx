@@ -21,8 +21,8 @@ export const Checkbox = ({ label, className, id, ...props }: CheckboxProps) => {
         id={checkboxId}
         type="checkbox"
         className={cn(
-          'mt-0.5 h-4 w-4 shrink-0 rounded border-edge bg-surface text-accent',
-          'focus:outline-none focus:ring-2 focus:ring-accent',
+          'mt-0.5 h-4 w-4 shrink-0 rounded-sm border-edge bg-surface text-accent',
+          'focus:outline-hidden focus:ring-2 focus:ring-accent',
           className,
         )}
         {...props}

@@ -4,7 +4,7 @@ import { useSegmentFill } from '@/hooks/useSegmentFill'
 
 interface TimelineSegmentProps {
   /** The entry the segment leaves from. */
-  entry: RefObject<HTMLElement>
+  entry: RefObject<HTMLElement | null>
   /** Whether the entry sits above the active one. */
   passed: boolean
 }
@@ -22,10 +22,10 @@ export const TimelineSegment = ({ entry, passed }: TimelineSegmentProps) => {
     <span
       ref={segment}
       aria-hidden="true"
-      className="absolute -bottom-[58px] left-[4px] top-[34px] w-0.5 overflow-hidden rounded-full bg-edge"
+      className="absolute bottom-[-58px] left-[4px] top-[34px] w-0.5 overflow-hidden rounded-full bg-edge"
     >
       <span
-        className="block h-full origin-top bg-gradient-to-b from-highlight to-warm"
+        className="block h-full origin-top bg-linear-to-b from-highlight to-warm"
         style={{ transform: `scaleY(${fill})` }}
       />
     </span>
