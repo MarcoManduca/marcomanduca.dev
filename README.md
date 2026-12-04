@@ -62,6 +62,21 @@ npm run dev
 - Backend API docs: http://localhost:8000/docs
 - DynamoDB Local: http://localhost:8001
 
+## Git hooks
+
+Formatting, linting, secret scanning and the commit message format
+(`<type>: <gitmoji> <description>`, max 75 characters) run at commit time via
+[pre-commit](https://pre-commit.com) (`.pre-commit-config.yaml`). Install the
+hooks once per clone:
+
+```bash
+pre-commit install   # pre-commit + commit-msg hooks
+```
+
+The eslint hook uses the frontend's own ESLint (`cd frontend && npm install`
+first) and hadolint runs in Docker. Mark test fixtures that look like secrets
+with an inline `pragma: allowlist secret` comment.
+
 ## Testing
 
 ```bash
