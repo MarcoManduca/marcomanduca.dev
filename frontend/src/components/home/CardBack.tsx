@@ -57,7 +57,7 @@ export const CardBack = () => {
 
       <section className="flex flex-col gap-2 border-t-2 border-edge pt-3 sm:pt-4">
         <h2 className={SECTION_TITLE}>{t('home.card.descriptionTitle')}</h2>
-        <p className="text-sm leading-relaxed text-body sm:text-base">
+        <p className="text-sm leading-relaxed text-body sm:text-base sm:leading-6">
           {t('home.card.description')}
         </p>
       </section>

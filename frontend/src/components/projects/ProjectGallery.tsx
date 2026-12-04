@@ -37,7 +37,7 @@ export const ProjectGallery = ({ media }: ProjectGalleryProps) => {
               alt={localize(item.alt)}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] w-full rounded-xl border border-edge object-cover object-top"
+              className="aspect-4/3 w-full rounded-xl border border-edge object-cover object-top"
             />
             {item.caption && (
               <figcaption className="text-[15px] text-muted">

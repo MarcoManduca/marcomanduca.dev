@@ -21,7 +21,7 @@ export const AchievementTile = ({ id, unlocked }: AchievementTileProps) => {
       className={cn(
         'flex min-h-20 flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-center',
         unlocked
-          ? 'bg-gradient-to-br from-brand-yellow to-brand-orange text-brand-ink'
+          ? 'bg-linear-to-br from-brand-yellow to-brand-orange text-brand-ink'
           : 'border-2 border-dashed border-edge text-muted',
       )}
     >

@@ -64,7 +64,7 @@ export const SideQuestDeck = ({
       tabIndex={0}
       onKeyDown={onKeyDown}
       className={cn(
-        'relative mx-auto w-full max-w-[406px] rounded-[22px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-highlight',
+        'relative mx-auto w-full max-w-[406px] rounded-[22px] focus-visible:outline-solid focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-highlight',
         DECK_HEIGHT,
       )}
     >

@@ -34,14 +34,13 @@ const PORTRAIT_SIZES =
 
 // The foil and the text over it get layers of their own; like the face, they
 // turn away when the card flips.
-const FRONT_LAYER =
-  '[-webkit-backface-visibility:hidden] [backface-visibility:hidden]'
+const FRONT_LAYER = '[-webkit-backface-visibility:hidden] backface-hidden'
 
 // Holographic sheen on a layer twice the card size (clipped by the face), so
 // it can slide after the lean (`--foil-*`, set by useCardTilt); centred, it
 // matches the flat card. It moves by transform, like the lean: the browser
 // shifts the painted layer instead of repainting the gradient every frame.
-const FOIL = `${FRONT_LAYER} absolute -inset-1/2 bg-holo translate-x-[var(--foil-x,0%)] translate-y-[var(--foil-y,0%)] will-change-transform motion-reduce:transform-none`
+const FOIL = `${FRONT_LAYER} absolute -inset-1/2 bg-holo translate-x-(--foil-x,0%) translate-y-(--foil-y,0%) will-change-transform motion-reduce:transform-none`
 
 // Level badge and name box: one layer over the foil. No full-height fade:
 // the illustration stays bright and the text sits on small plates themed

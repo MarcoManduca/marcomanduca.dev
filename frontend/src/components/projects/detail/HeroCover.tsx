@@ -14,11 +14,11 @@ export const HeroCover = ({ project }: HeroCoverProps) => {
   return (
     <div
       className={cn(
-        'rounded-[22px] bg-gradient-to-br p-1.5 shadow-2xl lg:rotate-[1.5deg]',
+        'rounded-[22px] bg-linear-to-br p-1.5 shadow-2xl lg:rotate-[1.5deg]',
         areaStyle(area).frame,
       )}
     >
-      <div className="aspect-[4/3] overflow-hidden rounded-[17px] bg-surface">
+      <div className="aspect-4/3 overflow-hidden rounded-[17px] bg-surface">
         <ProjectCover project={project} />
       </div>
     </div>

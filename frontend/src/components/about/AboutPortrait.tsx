@@ -27,7 +27,7 @@ export const AboutPortrait = ({ className }: AboutPortraitProps) => {
   return (
     <div
       className={cn(
-        'w-full max-w-[15rem] rounded-[22px] bg-gradient-to-br from-brand-yellow via-brand-orange to-brand-teal p-1.5 shadow-xl shadow-black/20 xl:relative xl:min-h-[12rem]',
+        'w-full max-w-60 rounded-[22px] bg-linear-to-br from-brand-yellow via-brand-orange to-brand-teal p-1.5 shadow-xl shadow-black/20 xl:relative xl:min-h-48',
         className,
       )}
     >
@@ -40,7 +40,7 @@ export const AboutPortrait = ({ className }: AboutPortraitProps) => {
         height={525}
         loading="lazy"
         decoding="async"
-        className="aspect-[4/5] w-full rounded-[17px] object-cover object-[center_30%] xl:absolute xl:inset-1.5 xl:aspect-auto xl:h-[calc(100%-0.75rem)] xl:w-[calc(100%-0.75rem)]"
+        className="aspect-4/5 w-full rounded-[17px] object-cover object-[center_30%] xl:absolute xl:inset-1.5 xl:aspect-auto xl:h-[calc(100%-0.75rem)] xl:w-[calc(100%-0.75rem)]"
       />
     </div>
   )

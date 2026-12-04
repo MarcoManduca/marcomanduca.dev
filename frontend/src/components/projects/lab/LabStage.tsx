@@ -29,7 +29,7 @@ export const LabStage = ({ sample, layer, split, onSplit }: LabStageProps) => {
     <div
       ref={stageRef}
       {...drag}
-      className="relative aspect-[4/3] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-edge bg-background"
+      className="relative aspect-4/3 cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-edge bg-background"
     >
       <img
         src={safeMediaUrl(sample.base.src)}

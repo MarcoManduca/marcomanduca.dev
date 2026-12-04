@@ -47,7 +47,7 @@ export const ImageLightbox = ({ src, alt, onClose }: ImageLightboxProps) => {
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-3 top-3 rounded-lg px-3 py-1 font-display text-sm font-bold uppercase tracking-wider text-brand-ink hover:bg-brand-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-ink"
+        className="absolute right-3 top-3 rounded-lg px-3 py-1 font-display text-sm font-bold uppercase tracking-wider text-brand-ink hover:bg-brand-ink/10 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-brand-ink"
       >
         {t('common.close')}
       </button>

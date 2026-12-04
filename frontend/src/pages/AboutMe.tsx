@@ -45,7 +45,7 @@ export const AboutMe = () => {
           </h1>
           <p className="mt-2 text-muted">{t('about.subtitle')}</p>
         </div>
-        <AboutPortrait className="w-full max-w-[26.25rem] self-center [grid-area:photo] sm:float-right sm:mb-3 sm:ml-4 sm:mt-6 sm:w-40 sm:max-w-[15rem] xl:float-none xl:m-0 xl:w-full xl:self-stretch" />
+        <AboutPortrait className="w-full max-w-105 self-center [grid-area:photo] sm:float-right sm:mb-3 sm:ml-4 sm:mt-6 sm:w-40 sm:max-w-60 xl:float-none xl:m-0 xl:w-full xl:self-stretch" />
         <div className="[grid-area:bio] sm:mt-6 xl:mt-0">
           <Prose className="leading-relaxed">
             <p>{t('about.bio')}</p>

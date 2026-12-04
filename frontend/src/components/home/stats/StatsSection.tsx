@@ -24,7 +24,7 @@ export const StatsSection = () => {
     >
       <h2
         id="stats-title"
-        className="text-2xl font-extrabold uppercase text-heading sm:text-[28px]"
+        className="text-2xl font-extrabold uppercase text-heading sm:text-[28px] sm:leading-8"
       >
         {t('home.stats.title')}
       </h2>
