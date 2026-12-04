@@ -150,3 +150,9 @@ variable "origin_verify_secret_previous" {
   default     = ""
   sensitive   = true
 }
+
+variable "github_repository" {
+  description = "GitHub repository (owner/name) whose deploy workflow may assume the deploy role (modules/github_deploy)."
+  type        = string
+  default     = "MarcoManduca/marcomanduca.dev"
+}

@@ -12,7 +12,7 @@
 #
 # Every action is pinned to a full commit SHA (tag in the trailing comment);
 # Dependabot (.github/dependabot.yml) proposes the updates.
-# No deploy automation here: deploys run manually via infra/scripts/*.sh.
+# No deploys here: see deploy.yml (started by hand, requires a green CI run).
 #
 # The backend installs the same pins the Lambda image ships
 # (requirements.lock, via the constrained requirements-dev.lock), so tests and

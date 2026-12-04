@@ -100,7 +100,8 @@ infra/
         ├── email/             # SES domain identity, DKIM, MAIL FROM (SPF) and DMARC records
         ├── backend/           # ECR, Lambda + API Gateway HTTP API (throttled, access-logged), origin secret, IAM, logs
         ├── cdn/               # CloudFront distribution, edge functions + routes KVS, headers policies, OACs, bucket policies
-        └── monitoring/        # monthly budget, SNS alert topic, CloudWatch alarms, ECR scan alerts
+        ├── monitoring/        # monthly budget, SNS alert topic, CloudWatch alarms, ECR scan alerts
+        └── github_deploy/     # GitHub OIDC provider + least-privilege deploy role for deploy.yml
 ```
 
 ---
@@ -423,8 +424,9 @@ Notes:
 
 | Task                       | Command                                                            |
 |----------------------------|--------------------------------------------------------------------|
-| Deploy backend             | `./infra/scripts/deploy-backend.sh` (env vars from terraform output) |
-| Deploy frontend            | `./infra/scripts/deploy-frontend.sh` (env vars from terraform output) |
+| Deploy (CI)                | GitHub → Actions → **Deploy** → Run workflow (`all`, `backend` or `frontend`), see below |
+| Deploy backend (local)     | `./infra/scripts/deploy-backend.sh` (env vars from terraform output) |
+| Deploy frontend (local)    | `./infra/scripts/deploy-frontend.sh` (env vars from terraform output) |
 | Tail backend logs          | `aws logs tail /aws/lambda/marcomanduca-dev-backend --follow`      |
 | Infrastructure change      | edit Terraform → `terraform plan` → `terraform apply`              |
 | Roll back backend          | `IMAGE_TAG=<older-sha> ./infra/scripts/deploy-backend.sh` (no rebuild; the image must still be in ECR, which keeps the last 10; tags are 12-character SHAs, older images keep their 7-character tags) |
@@ -498,5 +500,38 @@ unset TF_VAR_origin_verify_secret_previous
 terraform apply
 ```
 
-Follow-up (not implemented): deploy automation (GitHub Actions with OIDC
-role assumption) — deploys are manual via the scripts today.
+## Deploy from GitHub Actions
+
+`.github/workflows/deploy.yml` runs the same two scripts from GitHub, started
+by hand (Actions → **Deploy** → Run workflow, target `all`, `backend` or
+`frontend`). It refuses to deploy anything but `main`, and a commit without a
+green CI run. The backend builds natively on an arm64 runner, the frontend
+deploys after it (its pre-render reads the live API), and a smoke test checks
+the health endpoint, `/`, `/it` and the sitemap at the end.
+
+AWS access is keyless. `modules/github_deploy` creates the account's GitHub
+OIDC provider and the `<project>-github-deploy` role. Only jobs of this
+repository's `production` environment can assume it, and its policy allows
+exactly what the scripts do: push to the backend ECR repository, update the
+backend function, sync the frontend bucket, update the routes key value store
+and invalidate the distribution.
+
+One-time setup:
+
+1. `terraform apply` (adds the OIDC provider, the role and its policy).
+2. GitHub → Settings → Environments → **New environment** `production`:
+   - Deployment branches and tags: **Selected branches** → `main`.
+   - Optional: **Required reviewers** → yourself, to approve each deploy.
+3. In that environment, add one **variable** (not secret: none of them is
+   sensitive) per entry of:
+
+   ```bash
+   terraform output -json github_deploy_variables
+   ```
+
+   (`AWS_DEPLOY_ROLE_ARN`, `AWS_REGION`, `ECR_REPOSITORY_URL`,
+   `FUNCTION_NAME`, `FRONTEND_BUCKET`, `DISTRIBUTION_ID`, `ROUTES_KVS_ARN`
+   and the four `VITE_COGNITO_*` build settings).
+
+The local scripts keep working as before; a rollback
+(`IMAGE_TAG=<older-sha>`) stays a local command.

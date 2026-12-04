@@ -75,3 +75,20 @@ output "alerts_topic_arn" {
   description = "SNS topic for CloudWatch alarms (confirm the email subscription after apply)."
   value       = module.monitoring.alerts_topic_arn
 }
+
+output "github_deploy_variables" {
+  description = "Variables of the GitHub `production` environment read by .github/workflows/deploy.yml (none is secret)."
+  value = {
+    AWS_DEPLOY_ROLE_ARN       = module.github_deploy.role_arn
+    AWS_REGION                = var.aws_region
+    ECR_REPOSITORY_URL        = module.backend.ecr_repository_url
+    FUNCTION_NAME             = module.backend.function_name
+    FRONTEND_BUCKET           = module.storage.frontend_bucket_name
+    DISTRIBUTION_ID           = module.cdn.distribution_id
+    ROUTES_KVS_ARN            = module.cdn.routes_kvs_arn
+    VITE_COGNITO_AUTHORITY    = "https://cognito-idp.${var.aws_region}.amazonaws.com/${module.auth.user_pool_id}"
+    VITE_COGNITO_CLIENT_ID    = module.auth.client_id
+    VITE_COGNITO_REDIRECT_URI = "https://${var.domain_name}/admin/callback"
+    VITE_COGNITO_DOMAIN       = "https://${module.auth.hosted_ui_domain}"
+  }
+}

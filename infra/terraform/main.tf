@@ -6,6 +6,7 @@
 #   storage / database / auth ──> backend (IAM scoping + env vars)
 #   storage + backend + acm ──> cdn (origins, bucket policies, certificate, aliases)
 #   backend ──> monitoring (budget, SNS alerts, CloudWatch alarms, ECR scan alerts)
+#   backend + storage + cdn ──> github_deploy (OIDC role for the deploy workflow)
 
 locals {
   ses_sender_email = "noreply@${var.domain_name}"
@@ -160,4 +161,17 @@ module "monitoring" {
   function_name       = module.backend.function_name
   api_id              = module.backend.api_id
   ecr_repository_name = module.backend.ecr_repository_name
+}
+
+module "github_deploy" {
+  source = "./modules/github_deploy"
+
+  project_name      = var.project_name
+  github_repository = var.github_repository
+
+  ecr_repository_name = module.backend.ecr_repository_name
+  function_name       = module.backend.function_name
+  frontend_bucket_arn = module.storage.frontend_bucket_arn
+  distribution_id     = module.cdn.distribution_id
+  routes_kvs_arn      = module.cdn.routes_kvs_arn
 }
