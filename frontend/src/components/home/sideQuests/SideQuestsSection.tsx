@@ -1,9 +1,9 @@
 import { useId } from 'react'
 
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { areaStyle } from '@/components/projects/areaStyles'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { Spinner } from '@/components/ui/Spinner'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useSideQuests } from '@/hooks/useSideQuests'
@@ -67,12 +67,12 @@ export const SideQuestsSection = () => {
         >
           {t('home.sideQuests.title')}
         </h2>
-        <Link
+        <LocaleLink
           to="/projects"
           className="font-display text-[15px] font-bold uppercase tracking-wider text-highlight hover:text-heading sm:text-base"
         >
           {t('home.sideQuests.all')} →
-        </Link>
+        </LocaleLink>
       </div>
       {isLoading ? (
         <Spinner className={DECK_HEIGHT} />

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { LearningArticleSummary } from '@/types'
@@ -20,12 +20,12 @@ export const ArticleCard = ({ article }: ArticleCardProps) => {
     <Card className="flex h-full flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <h2 className="text-lg font-semibold text-heading">
-          <Link
+          <LocaleLink
             to={`/learning/${article.slug}`}
             className="hover:text-accent-hover"
           >
             {localize(article.title)}
-          </Link>
+          </LocaleLink>
         </h2>
         <Badge tone="green">
           {t(`learningCategories.${article.category}`)}

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { useQuests } from '@/hooks/useQuests'
 import type { QuestTab } from '@/types'
 import { questPanelId, questTabId } from '@/utils/questTabIds'
@@ -45,12 +45,12 @@ export const QuestLog = () => {
       </div>
 
       {/* The projects are one section down, behind the side quests deck. */}
-      <Link
+      <LocaleLink
         to="/about-me"
         className="mt-auto self-end font-display text-[15px] font-bold uppercase tracking-wider text-highlight hover:text-heading sm:text-base"
       >
         {t('home.quests.fullPath')} →
-      </Link>
+      </LocaleLink>
     </section>
   )
 }

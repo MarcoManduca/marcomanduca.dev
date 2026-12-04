@@ -8,6 +8,7 @@ import {
   renderSeoTags,
   SEO_END,
   SEO_START,
+  setHtmlLang,
 } from './html.mjs'
 
 const SITE = 'https://marcomanduca.dev'
@@ -84,6 +85,44 @@ describe('renderSeoTags', () => {
     expect(page).not.toContain('application/ld+json')
   })
 
+  it('links an Italian page in both languages and states its locale', () => {
+    const tags = renderSeoTags(
+      { title: 'Progetti', description: 'd', type: 'website' },
+      SITE,
+      '/it/projects',
+      { language: 'it', alternates: { en: '/projects', it: '/it/projects' } },
+    )
+
+    expect(tags).toContain(
+      `<link data-rh="true" rel="alternate" hreflang="en" href="${SITE}/projects" />`,
+    )
+    expect(tags).toContain(
+      `<link data-rh="true" rel="alternate" hreflang="it" href="${SITE}/it/projects" />`,
+    )
+    expect(tags).toContain(
+      `<link data-rh="true" rel="alternate" hreflang="x-default" href="${SITE}/projects" />`,
+    )
+    expect(tags).toContain('property="og:locale" content="it_IT"')
+    expect(tags).toContain('property="og:locale:alternate" content="en_GB"')
+    expect(tags).toContain(
+      `<link data-rh="true" rel="canonical" href="${SITE}/it/projects" />`,
+    )
+  })
+
+  it('describes the owner on the Italian home page too', () => {
+    const tags = renderSeoTags(
+      { description: 'd', type: 'website' },
+      SITE,
+      '/it',
+      {
+        language: 'it',
+        alternates: { en: '/', it: '/it' },
+      },
+    )
+
+    expect(tags).toContain('application/ld+json')
+  })
+
   it('sizes only the default share image', () => {
     const tags = renderSeoTags({ description: 'd', type: 'website' }, SITE, '/')
 
@@ -148,5 +187,17 @@ describe('injectSeo', () => {
     ['a repeated end marker', `${SEO_START}${SEO_END}${SEO_END}`],
   ])('rejects a shell with %s', (_case, shell) => {
     expect(() => injectSeo(shell, '')).toThrow(/seo:start/)
+  })
+})
+
+describe('setHtmlLang', () => {
+  it('sets the page language on the html element', () => {
+    const html = setHtmlLang('<html lang="en" data-theme="light">', 'it')
+
+    expect(html).toBe('<html lang="it" data-theme="light">')
+  })
+
+  it('rejects a shell without a language', () => {
+    expect(() => setHtmlLang('<html>', 'it')).toThrow(/html lang/)
   })
 })

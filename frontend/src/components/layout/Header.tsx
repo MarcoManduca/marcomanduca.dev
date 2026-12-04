@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { useMobileMenu } from '@/hooks/useMobileMenu'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -20,14 +20,14 @@ export const Header = () => {
       className="sticky top-0 z-40 border-b border-edge/60 bg-background/85 backdrop-blur"
     >
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4">
-        <Link
+        <LocaleLink
           to="/"
           onClick={close}
           className="flex items-center gap-3 font-display text-xl font-extrabold uppercase tracking-wide text-heading hover:text-highlight"
         >
           <Logo className="h-7 w-9" />
           <span>Marco Manduca</span>
-        </Link>
+        </LocaleLink>
 
         {/* Desktop navigation and settings */}
         <div className="hidden lg:block">

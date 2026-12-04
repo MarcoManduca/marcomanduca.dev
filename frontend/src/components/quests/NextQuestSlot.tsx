@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { cn } from '@/utils/cn'
 
 import { QUEST_CARD_HEIGHT, QUEST_TITLE } from './questCardLayout'
@@ -10,7 +10,7 @@ export const NextQuestSlot = () => {
   const { t } = useTranslation()
 
   return (
-    <Link
+    <LocaleLink
       to="/contacts"
       className={cn(
         'group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border-2 border-dashed border-edge px-4 py-3.5 text-muted transition-colors hover:border-warm/70 sm:gap-[18px] sm:px-5 sm:py-[18px]',
@@ -37,6 +37,6 @@ export const NextQuestSlot = () => {
       >
         →
       </span>
-    </Link>
+    </LocaleLink>
   )
 }

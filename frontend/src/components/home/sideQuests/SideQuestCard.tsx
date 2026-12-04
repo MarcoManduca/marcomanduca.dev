@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { AreaChips } from '@/components/projects/AreaChips'
 import { ProjectCover } from '@/components/projects/ProjectCover'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { Tag } from '@/components/ui/Tag'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { ProjectSummary } from '@/types'
@@ -55,14 +55,14 @@ export const SideQuestCard = ({
         ))}
       </div>
       <div className="mt-auto flex shrink-0 items-center justify-between gap-3">
-        <Link
+        <LocaleLink
           to={`/projects/${project.slug}`}
           tabIndex={tabIndex}
           draggable={false}
           className="flex min-h-11 items-center font-display text-base font-bold uppercase tracking-wider text-highlight hover:text-heading"
         >
           {t('home.sideQuests.open')} →
-        </Link>
+        </LocaleLink>
         {github && <SourceCodeLink href={github} tabIndex={tabIndex} />}
       </div>
     </div>

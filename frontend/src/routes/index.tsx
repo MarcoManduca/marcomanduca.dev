@@ -11,7 +11,9 @@ import { Home } from '@/pages/Home'
 import { Learning } from '@/pages/Learning'
 import { NotFound } from '@/pages/NotFound'
 import { Projects } from '@/pages/Projects'
+import { IT_PREFIX } from '@/utils/localePath'
 
+import { LanguageScope } from './LanguageScope'
 import { LearningGate } from './LearningGate'
 
 // Public detail pages pull in the markdown renderer and are rarely the entry
@@ -35,23 +37,34 @@ const AdminRoutes = lazy(() =>
   import('./AdminRoutes').then((m) => ({ default: m.AdminRoutes })),
 )
 
+// The public pages, with paths relative to their language's root: mounted
+// once at `/` (English) and once at `/it` (Italian), see LanguageScope.
+const publicPages = (
+  <Route element={<PublicLayout />}>
+    <Route index element={<Home />} />
+    <Route path="about-me" element={<AboutMe />} />
+    <Route path="projects" element={<Projects />} />
+    <Route path="projects/:slug" element={<ProjectDetail />} />
+    <Route element={<LearningGate />}>
+      <Route path="learning" element={<Learning />} />
+      <Route path="learning/:slug" element={<LearningDetail />} />
+    </Route>
+    <Route path="contacts" element={<Contacts />} />
+    <Route path="privacy-policy" element={<PrivacyPolicy />} />
+    <Route path="*" element={<NotFound />} />
+  </Route>
+)
+
 // Pages sit behind their layout's error boundary; this outer one is the last
 // resort for the layouts themselves (e.g. the admin chunk failing to load).
 export const AppRoutes = () => (
   <ErrorBoundary>
     <Routes>
-      <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about-me" element={<AboutMe />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route element={<LearningGate />}>
-          <Route path="/learning" element={<Learning />} />
-          <Route path="/learning/:slug" element={<LearningDetail />} />
-        </Route>
-        <Route path="/contacts" element={<Contacts />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="*" element={<NotFound />} />
+      <Route path={IT_PREFIX} element={<LanguageScope language="it" />}>
+        {publicPages}
+      </Route>
+      <Route path="/" element={<LanguageScope language="en" />}>
+        {publicPages}
       </Route>
       <Route
         path="/admin/*"

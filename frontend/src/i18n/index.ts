@@ -19,8 +19,12 @@ void i18n
     interpolation: {
       escapeValue: false,
     },
+    // The URL decides on the public pages (`/it/...` is Italian, see
+    // routes/LanguageScope); elsewhere (admin) the last language shown on
+    // this device, else the browser's.
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['path', 'localStorage', 'navigator'],
+      lookupFromPathIndex: 0,
       caches: ['localStorage'],
     },
   })

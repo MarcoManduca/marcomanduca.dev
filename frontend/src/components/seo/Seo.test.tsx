@@ -68,4 +68,34 @@ describe('Seo', () => {
       ),
     )
   })
+
+  it('links the page in both languages, English as x-default', async () => {
+    renderWithProviders(<Seo title="Progetti" description="Tutti" />, {
+      route: '/it/projects',
+    })
+
+    const alternate = (lang: string) =>
+      document.head
+        .querySelector(`link[rel="alternate"][hreflang="${lang}"]`)
+        ?.getAttribute('href')
+    await waitFor(() =>
+      expect(alternate('it')).toBe('https://marcomanduca.dev/it/projects'),
+    )
+    expect(alternate('en')).toBe('https://marcomanduca.dev/projects')
+    expect(alternate('x-default')).toBe('https://marcomanduca.dev/projects')
+    expect(
+      document.head.querySelector('link[rel="canonical"]'),
+    ).toHaveAttribute('href', 'https://marcomanduca.dev/it/projects')
+  })
+
+  it('links no alternates on a noindex page', async () => {
+    renderWithProviders(<Seo description="Missing" noindex />, {
+      route: '/it/nope',
+    })
+
+    await waitFor(() =>
+      expect(metaContent('meta[name="robots"]')).toBe('noindex'),
+    )
+    expect(document.head.querySelector('link[rel="alternate"]')).toBeNull()
+  })
 })

@@ -5,6 +5,7 @@ import profile from '@/data/profile.json'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { Language } from '@/types'
 import { SITE_URL } from '@/utils/env'
+import { localePath, splitLocale } from '@/utils/localePath'
 
 interface SeoProps {
   title?: string
@@ -29,7 +30,10 @@ const OG_LOCALE: Record<Language, string> = {
   it: 'it_IT',
 }
 
-/** Per-page meta tags: title, description, canonical and OpenGraph. */
+/**
+ * Per-page meta tags: title, description, canonical, the page in the other
+ * language (hreflang, English as x-default) and OpenGraph.
+ */
 export const Seo = ({
   title,
   description,
@@ -42,6 +46,8 @@ export const Seo = ({
 
   const fullTitle = title ? `${title} — ${profile.name}` : HOME_TITLE
   const canonical = `${SITE_URL}${pathname}`
+  const { path } = splitLocale(pathname)
+  const urlIn = (lang: Language) => `${SITE_URL}${localePath(path, lang)}`
   const alternateLanguage: Language = language === 'it' ? 'en' : 'it'
   // Images shipped with the site come as paths; OpenGraph needs a full URL.
   const shareImage = image?.startsWith('/')
@@ -55,6 +61,11 @@ export const Seo = ({
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
       {noindex && <meta name="robots" content="noindex" />}
+      {!noindex && <link rel="alternate" hrefLang="en" href={urlIn('en')} />}
+      {!noindex && <link rel="alternate" hrefLang="it" href={urlIn('it')} />}
+      {!noindex && (
+        <link rel="alternate" hrefLang="x-default" href={urlIn('en')} />
+      )}
 
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />

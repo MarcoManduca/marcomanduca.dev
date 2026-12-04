@@ -15,8 +15,10 @@ import { useGetArticleBySlugQuery } from '@/services/learningApi'
  */
 export const LearningGate = () => {
   const { isOpen, isLoading, isError, refetch } = useLearningOpen()
-  const article = useMatch('/learning/:slug')
-  useGetArticleBySlugQuery(article?.params.slug ?? skipToken)
+  const english = useMatch('/learning/:slug')
+  const italian = useMatch('/it/learning/:slug')
+  const slug = (english ?? italian)?.params.slug
+  useGetArticleBySlugQuery(slug ?? skipToken)
 
   if (isLoading) return <Spinner />
   if (isError) return <ErrorState onRetry={() => void refetch()} />

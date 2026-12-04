@@ -20,6 +20,7 @@ const renderLearning = (route = '/learning') =>
         <Route element={<LearningGate />}>
           <Route path="/learning" element={<p>Learning page</p>} />
           <Route path="/learning/:slug" element={<p>Article page</p>} />
+          <Route path="/it/learning/:slug" element={<p>Article page</p>} />
         </Route>
       </Routes>
     </>,
@@ -69,28 +70,31 @@ describe('LearningGate', () => {
     expect(await screen.findByText('Learning page')).toBeInTheDocument()
   })
 
-  it('requests an article together with the list, not after it', async () => {
-    const requested: string[] = []
-    let releaseList: () => void = () => {}
-    const listHeld = new Promise<void>((resolve) => {
-      releaseList = resolve
-    })
-    server.use(
-      http.get(`${API_URL}/learning`, async () => {
-        requested.push('list')
-        await listHeld
-        return HttpResponse.json(articleSummariesFixture)
-      }),
-      http.get(`${API_URL}/learning/:slug`, ({ params }) => {
-        requested.push(String(params.slug))
-        return HttpResponse.json({})
-      }),
-    )
-    renderLearning('/learning/big-o-notation')
+  it.each(['/learning/big-o-notation', '/it/learning/big-o-notation'])(
+    'requests the article of %s together with the list',
+    async (route) => {
+      const requested: string[] = []
+      let releaseList: () => void = () => {}
+      const listHeld = new Promise<void>((resolve) => {
+        releaseList = resolve
+      })
+      server.use(
+        http.get(`${API_URL}/learning`, async () => {
+          requested.push('list')
+          await listHeld
+          return HttpResponse.json(articleSummariesFixture)
+        }),
+        http.get(`${API_URL}/learning/:slug`, ({ params }) => {
+          requested.push(String(params.slug))
+          return HttpResponse.json({})
+        }),
+      )
+      renderLearning(route)
 
-    await waitFor(() => expect(requested).toEqual(['list', 'big-o-notation']))
-    releaseList()
+      await waitFor(() => expect(requested).toEqual(['list', 'big-o-notation']))
+      releaseList()
 
-    expect(await screen.findByText('Article page')).toBeInTheDocument()
-  })
+      expect(await screen.findByText('Article page')).toBeInTheDocument()
+    },
+  )
 })

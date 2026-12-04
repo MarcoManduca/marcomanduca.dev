@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { Seo } from '@/components/seo/Seo'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 
 export const NotFound = () => {
   const { t } = useTranslation()
@@ -17,12 +17,12 @@ export const NotFound = () => {
         {t('notFound.title')}
       </h1>
       <p className="text-muted">{t('notFound.message')}</p>
-      <Link
+      <LocaleLink
         to="/"
         className="rounded-lg bg-warm px-5 py-2.5 text-sm font-medium text-background hover:bg-warm-hover"
       >
         {t('notFound.backHome')}
-      </Link>
+      </LocaleLink>
     </div>
   )
 }

@@ -1,5 +1,4 @@
-import { Link } from 'react-router'
-
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import { useQuestFacts } from '@/hooks/useQuestFacts'
 import type { Quest } from '@/types'
 import { cn } from '@/utils/cn'
@@ -23,7 +22,7 @@ export const QuestCard = ({ quest }: QuestCardProps) => {
 
   return (
     <li>
-      <Link
+      <LocaleLink
         to={quest.to}
         className={cn(
           'group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5 rounded-2xl border-2 border-edge bg-surface px-4 py-3.5 transition-colors sm:gap-x-[18px] sm:gap-y-1.5 sm:px-5 sm:py-[18px]',
@@ -51,7 +50,7 @@ export const QuestCard = ({ quest }: QuestCardProps) => {
           compact={!active}
           className="col-span-3 sm:col-span-1 sm:col-start-2"
         />
-      </Link>
+      </LocaleLink>
     </li>
   )
 }

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import { DownloadCvButton } from '@/components/about/DownloadCvButton'
+import { LocaleLink } from '@/components/ui/LocaleLink'
 import profile from '@/data/profile.json'
 import { cn } from '@/utils/cn'
 
@@ -36,9 +36,12 @@ export const HeroActions = () => {
       >
         LinkedIn ↗
       </a>
-      <Link to="/contacts" className={cn(ACTION, OUTLINE, 'sm:flex-auto')}>
+      <LocaleLink
+        to="/contacts"
+        className={cn(ACTION, OUTLINE, 'sm:flex-auto')}
+      >
         {t('home.hero.contact')}
-      </Link>
+      </LocaleLink>
     </section>
   )
 }
