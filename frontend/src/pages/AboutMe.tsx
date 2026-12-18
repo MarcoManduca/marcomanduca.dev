@@ -78,9 +78,14 @@ export const AboutMe = () => {
       <h2 className="mt-8 text-2xl font-semibold text-heading">
         {t('about.skillsTitle')}
       </h2>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Five groups: two per row with the last one full width, then
+          three and two from lg. */}
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {SKILL_GROUPS.map((group) => (
-          <Card key={group}>
+          <Card
+            key={group}
+            className="sm:last:col-span-2 lg:col-span-2 lg:nth-[n+4]:col-span-3"
+          >
             <h3 className="mb-3 font-semibold text-heading">
               {t(`about.skillGroups.${group}`)}
             </h3>

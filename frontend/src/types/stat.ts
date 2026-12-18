@@ -4,11 +4,10 @@
  */
 export const SKILL_GROUPS = [
   'programming',
-  'statisticsMl',
-  'dataEngineering',
-  'dataViz',
-  'crmStorage',
-  'ai',
+  'aiMl',
+  'cloudDevops',
+  'databases',
+  'biCrm',
 ] as const
 
 export type SkillGroup = (typeof SKILL_GROUPS)[number]

@@ -83,7 +83,8 @@ or team. Each classification answers one question:
 
 The **slug** (URL) is derived from `title.en`. `cards` (the list endpoint)
 carry `title`, `description`, `areas`, `context`, `cover`, up to four
-`metrics` (cards show three) and `technologies`, plus the first `repo` link;
+`metrics` and `technologies`, plus the first `repo` link. Write a metric
+`value` the English way (`0.72`, `1,000+`): Italian pages swap the separators;
 the project page gets everything. `brief` tells the project as a quest
 (objective, final boss, rewards). `links[].kind` is one of `repo` `paper`
 `docs` `live` `video` `dataset`. `license` is **required**: every project

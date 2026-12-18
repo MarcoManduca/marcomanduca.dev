@@ -15,13 +15,15 @@ describe('StatsSection', () => {
     expect(screen.getByRole('heading', { name: 'Statistics' })).toBeVisible()
     expect(
       screen.getAllByRole('button', { name: /: level \d+ of 10$/ }),
-    ).toHaveLength(6)
+    ).toHaveLength(5)
     expect(
-      screen.getByRole('button', { name: 'Programming: level 9 of 10' }),
+      screen.getByRole('button', {
+        name: 'Programming & Back End: level 9 of 10',
+      }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('button', {
-        name: 'Data Visualization: level 10 of 10',
+        name: 'BI & CRM: level 10 of 10',
       }),
     ).toBeInTheDocument()
   })
@@ -30,11 +32,14 @@ describe('StatsSection', () => {
     renderWithProviders(<StatsSection />)
 
     const rows = screen.getAllByRole('listitem')
-    expect(rows).toHaveLength(6)
-    expect(rows[0]).toHaveTextContent(/^Programming$/)
-    expect(rows[1]).toHaveTextContent(/^Statistics & ML$/)
-    expect(rows[4]).toHaveTextContent(/^CRM & Storage$/)
-    expect(rows[5]).toHaveTextContent(/^AI & Agents$/)
+    expect(rows).toHaveLength(5)
+    expect(rows.map((row) => row.textContent)).toEqual([
+      'Programming & Back End',
+      'AI & Machine/Deep Learning',
+      'Cloud & DevOps',
+      'Databases',
+      'BI & CRM',
+    ])
   })
 
   it('shows levels as pips only, never as a score out of ten', () => {
@@ -47,13 +52,13 @@ describe('StatsSection', () => {
   it('shows every tool of a group on hover, and hides them on leave', async () => {
     renderWithProviders(<StatsSection />)
 
-    await userEvent.hover(point('Data Engineering'))
+    await userEvent.hover(point('Cloud & DevOps'))
     expect(screen.getByRole('tooltip')).toHaveTextContent(
-      'AWS Athena · AWS Glue · AWS Lambda · SAS Data Integration · SAS Data Management',
+      'AWS S3 · AWS Athena · AWS Glue · AWS Lambda · Terraform · GitHub Actions · Bitbucket',
     )
-    expect(point('Data Engineering')).toHaveAccessibleDescription(/AWS Athena/)
+    expect(point('Cloud & DevOps')).toHaveAccessibleDescription(/AWS Athena/)
 
-    await userEvent.unhover(point('Data Engineering'))
+    await userEvent.unhover(point('Cloud & DevOps'))
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
   })
 
@@ -70,7 +75,7 @@ describe('StatsSection', () => {
   it('toggles the tooltip with a tap, as touch has no hover', async () => {
     renderWithProviders(<StatsSection />)
     const tap = () =>
-      userEvent.pointer({ keys: '[TouchA]', target: point('CRM & Storage') })
+      userEvent.pointer({ keys: '[TouchA]', target: point('Databases') })
 
     await tap()
     expect(screen.getByRole('tooltip')).toHaveTextContent('PostgreSQL')
@@ -83,29 +88,19 @@ describe('StatsSection', () => {
     renderWithProviders(<StatsSection />)
 
     await userEvent.hover(
-      within(screen.getAllByRole('listitem')[4]).getByText('CRM & Storage'),
+      within(screen.getAllByRole('listitem')[4]).getByText('BI & CRM'),
     )
 
     expect(screen.getByRole('tooltip')).toHaveTextContent('Salesforce')
   })
 
-  it('shows the AI capabilities on the AI & Agents point', async () => {
+  it('shows the AI tools on the AI point', async () => {
     renderWithProviders(<StatsSection />)
 
-    await userEvent.hover(point('AI & Agents'))
+    await userEvent.hover(point('AI & Machine/Deep Learning'))
 
     expect(screen.getByRole('tooltip')).toHaveTextContent(
-      'LLM APIs · RAG & vector DBs · Agents & MCP · Prompt engineering & evals',
-    )
-  })
-
-  it('plots Statistics & ML with its tools', async () => {
-    renderWithProviders(<StatsSection />)
-
-    await userEvent.hover(point('Statistics & ML'))
-
-    expect(screen.getByRole('tooltip')).toHaveTextContent(
-      'R · scikit-learn · TensorFlow · Keras · SciPy',
+      'LLM applications · Claude Code · TensorFlow · Keras · scikit-learn',
     )
   })
 })

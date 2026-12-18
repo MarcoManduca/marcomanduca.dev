@@ -18,7 +18,8 @@ class Metric(BaseModel):
     Attributes
     ----------
     value : str
-        The figure as displayed (``"16"``, ``"2015–18"``, ``"0.91"``).
+        The figure in English notation (``"16"``, ``"2015–18"``, ``"0.91"``,
+        ``"1,000+"``); the site swaps the separators on Italian pages.
     label : LocalizedLabel
         What the figure counts.
     """

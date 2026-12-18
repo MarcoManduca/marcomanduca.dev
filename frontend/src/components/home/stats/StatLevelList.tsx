@@ -31,7 +31,8 @@ export const StatLevelList = ({
           if (event.pointerType === 'mouse') onHide()
         }}
         className={cn(
-          'flex min-w-0 flex-col gap-2 rounded-xl px-3.5 py-3 transition-colors',
+          // An odd last row takes the whole width.
+          'flex min-w-0 flex-col gap-2 rounded-xl px-3.5 py-3 transition-colors last:odd:col-span-2',
           active === index ? 'bg-raised' : 'bg-background/55',
         )}
       >
