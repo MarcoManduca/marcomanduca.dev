@@ -7,6 +7,10 @@ dist/
 # Coverage
 coverage/
 
+# End-to-end tests
+dist-e2e/
+test-results/
+
 # Secrets
 .env
 .env.*

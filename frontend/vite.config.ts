@@ -22,6 +22,8 @@ export default defineConfig({
     environment: './src/test/jsdomUndiciEnvironment.ts',
     globals: true,
     setupFiles: ['src/test/setup.ts'],
+    // e2e/ holds Playwright specs (npm run test:e2e).
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
     css: false,
     env: {
       VITE_API_BASE_URL: 'http://localhost/api/v1',
