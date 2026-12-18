@@ -125,6 +125,18 @@ describe('renderSeoTags', () => {
     expect(tags).toContain('application/ld+json')
   })
 
+  it('keeps the 404 page out of search indexes, with no canonical URL', () => {
+    const tags = renderSeoTags(
+      { title: '404', description: 'd', type: 'website', noindex: true },
+      SITE,
+      '/404',
+    )
+
+    expect(tags).toContain('name="robots" content="noindex"')
+    expect(tags).not.toContain('rel="canonical"')
+    expect(tags).not.toContain('og:url')
+  })
+
   it('sizes only the default share image', () => {
     const tags = renderSeoTags({ description: 'd', type: 'website' }, SITE, '/')
 

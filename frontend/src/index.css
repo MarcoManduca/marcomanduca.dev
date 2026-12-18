@@ -246,6 +246,44 @@
     @apply bg-background font-sans text-body antialiased transition-colors;
   }
 
+  /* The page's text for readers without JS (scripts/prerender/content.mjs):
+     hidden before the first paint when JS runs, then replaced by React. */
+  .js #prerendered {
+    display: none;
+  }
+
+  #prerendered {
+    @apply mx-auto max-w-3xl space-y-4 px-4 py-10;
+
+    & main {
+      @apply space-y-4;
+    }
+
+    & h1 {
+      @apply text-3xl font-bold text-heading;
+    }
+
+    & h2 {
+      @apply pt-4 text-2xl font-semibold text-heading;
+    }
+
+    & h3 {
+      @apply text-lg font-semibold text-heading;
+    }
+
+    & a {
+      @apply text-accent underline;
+    }
+
+    & main ul {
+      @apply list-disc space-y-1 pl-5;
+    }
+
+    & nav ul {
+      @apply flex flex-wrap gap-4;
+    }
+  }
+
   h1,
   h2,
   h3 {

@@ -53,9 +53,20 @@ server {
         try_files /_routes/index.html /index.html;
     }
 
+    location ~ ^(/it)?/(about-me|contacts|privacy-policy|(projects|learning)(/[^/]+)?)$|^/it$|^/admin(/|$) {
+        rewrite ^(.+?)/+$ $1 permanent;
+        try_files /_routes$uri.html /index.html;
+    }
+
+    # Anything else is no route of the app: the 404 page, with its status.
     location / {
         # One canonical form per page: drop trailing slashes (301).
         rewrite ^(.+?)/+$ $1 permanent;
-        try_files /_routes$uri.html /index.html;
+        error_page 404 /_routes/404.html;
+        return 404;
+    }
+
+    location = /_routes/404.html {
+        internal;
     }
 }

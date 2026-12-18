@@ -40,6 +40,14 @@ describe('theme-init.js', () => {
     expect(themeColor()).toBe('#EFE3C8')
   })
 
+  it('marks the document so the pre-rendered text stays hidden', () => {
+    prefersDark(false)
+
+    runThemeInit()
+
+    expect(document.documentElement).toHaveClass('js')
+  })
+
   it('follows an OS set to dark', () => {
     prefersDark(true)
 
