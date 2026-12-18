@@ -26,14 +26,24 @@ COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.8.4@sha256:e2653f741cd15
 ENV AWS_LWA_PORT=8000
 ENV AWS_LWA_READINESS_CHECK_PATH=/api/v1/health
 
-# zstd CVE-2026-124851 (uninitialized buffer read): Debian fixed it in
-# trixie-security (+deb13u1), but the official python image still ships the
-# unpatched build. Upgrade only that package, pinned for reproducible builds.
-# Drop this layer once the base image includes the fix (dpkg-query -W libzstd1
-# in the image).
+# Debian security fixes the official python image does not ship yet:
+#   zstd    CVE-2026-124851 (uninitialized buffer read)
+#   glibc   CVE-2026-136270 (privilege escalation)
+#   openssl CVE-2026-107494, CVE-2026-124709 (QUIC denial of service)
+#   shadow  CVE-2026-150246 (local privilege escalation)
+# Upgrade only those packages, pinned for reproducible builds. Drop a package
+# once the base image includes its fix (dpkg-query -W <package> in the image),
+# and the whole layer once none is left.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends --only-upgrade \
         libzstd1=1.5.7+dfsg-1+deb13u1 \
+        libc6=2.41-12+deb13u6 \
+        libc-bin=2.41-12+deb13u6 \
+        libssl3t64=3.5.10-1~deb13u1 \
+        openssl=3.5.10-1~deb13u1 \
+        openssl-provider-legacy=3.5.10-1~deb13u1 \
+        login.defs=1:4.17.5-0+deb13u1 \
+        passwd=1:4.17.5-0+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN addgroup --system app && adduser --system --ingroup app app
