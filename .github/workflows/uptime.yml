@@ -1,0 +1,36 @@
+# Hourly check of the live site from outside AWS.
+#
+# The CloudWatch alarms only see the backend: a broken DNS record,
+# certificate, distribution or frontend bucket would go unnoticed. This runs
+# the deploy's smoke test on a schedule; when it fails, GitHub emails the
+# owner (Settings → Notifications → Actions). Free on a public repository,
+# unlike a Route 53 health check.
+#
+# GitHub may start scheduled runs late, and turns the schedule off after 60
+# days without repository activity (it emails first; re-enable it from the
+# Actions tab).
+name: Uptime
+
+on:
+  schedule:
+    # Off the full hour, when GitHub's queue is longest.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the live site and API
+        run: ./infra/scripts/smoke-test.sh
