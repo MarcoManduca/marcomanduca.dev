@@ -19,6 +19,11 @@ variable "function_name" {
   type        = string
 }
 
+variable "log_group_name" {
+  description = "Backend Lambda log group (source of the contact-failure metric)."
+  type        = string
+}
+
 variable "api_id" {
   description = "API Gateway HTTP API id (alarm dimension)."
   type        = string

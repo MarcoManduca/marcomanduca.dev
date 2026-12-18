@@ -55,6 +55,7 @@ module "auth" {
   cognito_domain_prefix = var.cognito_domain_prefix
   mfa_configuration     = var.cognito_mfa_configuration
   enable_dev_client     = var.enable_dev_client
+  brand_assets_dir      = "${path.root}/../../frontend/public"
 }
 
 module "email" {
@@ -159,6 +160,7 @@ module "monitoring" {
   monthly_budget_usd = var.monthly_budget_usd
 
   function_name       = module.backend.function_name
+  log_group_name      = module.backend.log_group_name
   api_id              = module.backend.api_id
   ecr_repository_name = module.backend.ecr_repository_name
 }

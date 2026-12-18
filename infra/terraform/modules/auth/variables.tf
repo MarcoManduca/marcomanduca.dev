@@ -24,3 +24,8 @@ variable "enable_dev_client" {
   type        = bool
   default     = false
 }
+
+variable "brand_assets_dir" {
+  description = "Directory with the site's logo and favicons, shown on the sign-in pages."
+  type        = string
+}

@@ -28,3 +28,8 @@ output "ecr_repository_name" {
   description = "ECR repository name (scan-finding alerts)."
   value       = aws_ecr_repository.backend.name
 }
+
+output "log_group_name" {
+  description = "Log group of the backend function (metric filters)."
+  value       = aws_cloudwatch_log_group.backend.name
+}
