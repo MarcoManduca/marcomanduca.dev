@@ -4,7 +4,7 @@ State lives in a small DynamoDB table with a TTL attribute instead of in
 process memory, so the limit is shared across every Lambda execution
 environment and survives cold starts. Two counters are enforced:
 
-* a per-network fixed window (``<ip>#<window_start>``, IPv6 grouped by
+* a per-network fixed window (``<code>#<window_start>``, IPv6 grouped by
   ``/64``), checked on every request before the body is validated, and
 * a site-wide daily cap (``global#<YYYY-MM-DD>``, UTC), which bounds SES
   cost and inbox flooding even when an attacker rotates IPs. It is only
@@ -24,7 +24,9 @@ The limiter fails closed: when DynamoDB is unavailable the request is
 rejected with 503 rather than letting unmetered traffic reach SES.
 
 The caller is identified by ``src.utils.client_ip`` (CloudFront-set viewer
-IP, never ``X-Forwarded-For``).
+IP, never ``X-Forwarded-For``). The address is never stored: the table only
+sees a keyed hash of it that changes with every window
+(``src.utils.pseudonym``), as the privacy policy states.
 """
 
 import logging
@@ -41,6 +43,7 @@ from src.config import get_settings
 from src.models.base import get_dynamodb_resource
 from src.services.errors import EmailDeliveryError
 from src.utils.client_ip import client_ip, network_key
+from src.utils.pseudonym import pseudonymize
 
 logger = logging.getLogger(__name__)
 
@@ -67,15 +70,23 @@ class DynamoRateLimiter:
         Length of the fixed window in seconds.
     daily_max : int
         Maximum number of accepted requests per UTC day, across all keys.
+    secret : str
+        Key of the hash that replaces the caller's network in the table.
     """
 
     def __init__(
-        self, table: Any, max_requests: int, window_seconds: int, daily_max: int
+        self,
+        table: Any,
+        max_requests: int,
+        window_seconds: int,
+        daily_max: int,
+        secret: str,
     ) -> None:
         self._table = table
         self._max_requests = max_requests
         self._window_seconds = window_seconds
         self._daily_max = daily_max
+        self._secret = secret
 
     def allow_key(self, key: str, now: float | None = None) -> bool:
         """Record a hit for ``key`` in its window and report if it is allowed.
@@ -84,7 +95,8 @@ class DynamoRateLimiter:
         ----------
         key : str
             Identifier of the caller (typically its network, see
-            :func:`src.utils.client_ip.network_key`).
+            :func:`src.utils.client_ip.network_key`). Only its hash is
+            stored.
         now : float, optional
             Epoch timestamp override, used by tests to control the clock.
             Defaults to ``time.time()``.
@@ -102,7 +114,8 @@ class DynamoRateLimiter:
         current = time.time() if now is None else now
         window_start = int(current // self._window_seconds) * self._window_seconds
         window_ttl = window_start + self._window_seconds + _TTL_GRACE_SECONDS
-        return self._hit(f"{key}#{window_start}", window_ttl) <= self._max_requests
+        code = pseudonymize(key, str(window_start), self._secret)
+        return self._hit(f"{code}#{window_start}", window_ttl) <= self._max_requests
 
     def allow_daily(self, now: float | None = None) -> bool:
         """Record a hit on the site-wide daily counter and report if allowed.
@@ -195,6 +208,8 @@ def get_contact_limiter() -> DynamoRateLimiter:
             max_requests=settings.contact_rate_limit_max_requests,
             window_seconds=settings.contact_rate_limit_window_seconds,
             daily_max=settings.contact_rate_limit_daily_max,
+            # Mandatory in prod, and a rotation only resets the open windows.
+            secret=settings.origin_verify_secret,
         )
     return _contact_limiter
 
