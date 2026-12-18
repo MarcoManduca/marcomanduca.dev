@@ -56,6 +56,16 @@ Design decisions:
   real API statuses (401/403/404/429…) reach the SPA unchanged and a missing
   asset is a real 404. The same function 301-redirects `www.` to the apex and
   drops trailing slashes (one canonical URL per page).
+- **Real 404s for unknown pages.** A path that is no route of the app (the
+  list is in `site_viewer_request.js`) is rewritten to the pre-rendered
+  `/_routes/404.html`. The deploy uploads that page with the metadata
+  `http-status=404`, and a viewer-response function turns it into the status.
+  The rewrite waits for the deploy to list `/404` in the key value store, so
+  Terraform and frontend can ship in any order.
+- **Sign-in pages in the site's look.** The admin signs in on Cognito managed
+  login (`modules/auth/branding.tf`): the site's colours, light or dark after
+  the browser's setting, and its logo. It needs the Essentials feature plan
+  (the default of new pools, free up to 10k monthly users).
 - **Uploaded images.** The admin uploads to the private media bucket through
   presigned PUT URLs; `/media/images/*` serves `images/*` from it through an
   OAC (a function strips the `/media` prefix, since `/images/` belongs to the
@@ -70,7 +80,8 @@ Design decisions:
 - **Cost guardrails.** API Gateway stage throttling (and Lambda reserved
   concurrency, where the account quota allows one) caps the blast radius of a
   traffic flood; a monthly AWS Budget and CloudWatch alarms (Lambda
-  errors/throttles, API 5xx/4xx spike, SES bounce/complaint rate) email the
+  errors/throttles, API 5xx/4xx spike, SES bounce/complaint rate, every
+  contact message that could not be delivered) email the
   owner, as do CRITICAL/HIGH findings of the ECR scan of every pushed image. API Gateway access logs (no client IPs) record every request,
   including the 429s the stage answers itself.
 
@@ -82,7 +93,8 @@ infra/
 ├── scripts/
 │   ├── create-local-tables.sh # DynamoDB Local table bootstrap
 │   ├── deploy-frontend.sh     # build + s3 sync + route keys + asset prune + invalidation
-│   └── deploy-backend.sh      # docker build/push + lambda update-function-code
+│   ├── deploy-backend.sh      # docker build/push + lambda update-function-code
+│   └── smoke-test.sh          # live site and API answer (after a deploy, and hourly)
 └── terraform/
     ├── bootstrap/             # separate root (local state): the remote-state S3 bucket
     ├── main.tf                # module wiring
@@ -96,7 +108,7 @@ infra/
         ├── acm/               # us-east-1 certificate + DNS validation
         ├── storage/           # S3 frontend + media buckets
         ├── database/          # 4 DynamoDB tables (PAY_PER_REQUEST)
-        ├── auth/              # Cognito user pool (TOTP MFA), SPA client, optional dev client, hosted UI, group
+        ├── auth/              # Cognito user pool (TOTP MFA), SPA client, optional dev client, branded managed login, group
         ├── email/             # SES domain identity, DKIM, MAIL FROM (SPF) and DMARC records
         ├── backend/           # ECR, Lambda + API Gateway HTTP API (throttled, access-logged), origin secret, IAM, logs
         ├── cdn/               # CloudFront distribution, edge functions + routes KVS, headers policies, OACs, bucket policies
@@ -368,7 +380,7 @@ Backend variable names must match the `Settings` fields in
 | Cognito                  | 0              | free tier: 10k MAU                      |
 | SES                      | ~0             | 0.10 per 1 000 emails                   |
 | ECR + CloudWatch logs    | < 1            | 10-image cap, 14-day log retention      |
-| CloudWatch alarms + SNS  | ~0–0.60        | 6 alarms (10 free), email delivery free |
+| CloudWatch alarms + SNS  | ~0–0.70        | 7 alarms (10 free), email delivery free |
 | AWS Budgets              | 0              | first 2 budgets are free                |
 | **Total**                | **~1–2**       | dominated by the Route 53 hosted zone   |
 
@@ -385,7 +397,7 @@ cost of the hosted zone. The trade-off is an occasional ~1–2 s cold start.
 | API Gateway stage throttling      | `api_throttling_rate_limit` (20 rps), `api_throttling_burst_limit` (10) | excess requests get 429 before Lambda runs, as long as the burst stays at or below the Lambda concurrency (reserved, or the account quota with -1); beyond it they end as Lambda throttles (5xx + alarms) |
 | Contact-form daily cap            | `contact_rate_limit_daily_max` (50)                  | global SES send cap in the backend |
 | Monthly budget                    | `monthly_budget_usd` (10)                            | email at 80% actual and 100% forecasted |
-| CloudWatch alarms → SNS email     | `alert_email` (null → `contact_email`)               | Lambda errors/throttles, API 5xx, API 4xx spike, SES bounce/complaint rate; ECR scan findings via EventBridge |
+| CloudWatch alarms → SNS email     | `alert_email` (null → `contact_email`)               | Lambda errors/throttles, API 5xx, API 4xx spike, SES bounce/complaint rate, undelivered contact messages; ECR scan findings via EventBridge |
 
 Budgets and alarms only notify; the first two rows are the actual caps.
 With `backend_reserved_concurrency = -1` (accounts whose concurrency quota is
@@ -448,7 +460,8 @@ the deploy instead of publishing a site without its project pages), then:
 1. upload hashed `assets/` with `Cache-Control: public,max-age=31536000,immutable`
    and this deploy's asset manifest (`_deploys/<UTC timestamp>.txt`);
 2. upload `index.html`, the pre-rendered `_routes/` pages and the other root
-   files with `no-cache`, deleting nothing yet;
+   files with `no-cache`, deleting nothing yet (`_routes/404.html` apart, with
+   the metadata that gives it its 404 status);
 3. make the routes key value store list exactly this build's pages (keys
    added only once their page is in the bucket);
 4. delete stale root files (pages of unpublished content, now keyless);
@@ -460,6 +473,26 @@ the deploy instead of publishing a site without its project pages), then:
 6. invalidate CloudFront.
 
 The key value store API is signed with SigV4A: use AWS CLI v2.
+
+### Uptime check
+
+`.github/workflows/uptime.yml` runs `infra/scripts/smoke-test.sh` every hour
+from GitHub: health endpoint, projects API, `/`, `/it` and the sitemap. The
+CloudWatch alarms only see the backend, so this is what notices a broken DNS
+record, certificate, distribution or frontend bucket. A failed run emails the
+repository owner (GitHub → Settings → Notifications → Actions). GitHub turns
+scheduled workflows off after 60 days without repository activity and emails
+first: re-enable it from the Actions tab.
+
+### Undelivered contact messages
+
+The `contact-failures` alarm fires on the first message SES or the rate
+limiter could not take. Find the cause (no personal data is logged) with:
+
+```bash
+aws logs tail /aws/lambda/marcomanduca-dev-backend --since 1h \
+  --filter-pattern '{ $.level = "ERROR" }'
+```
 
 ### ECR scan alerts
 

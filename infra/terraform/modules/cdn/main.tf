@@ -11,6 +11,8 @@
 #     distribution-wide custom_error_response, so real API statuses
 #     (401/403/404/429...) pass through untouched and a missing asset is a
 #     real 404 (the OAC may ListBucket) instead of index.html with a 200.
+#     A path that is no route of the app gets the pre-rendered 404 page, and a
+#     viewer-response function gives it its status.
 #   - The same function 301-redirects www.<domain> to the apex.
 #   - /api/*: a viewer-request function sets x-viewer-ip (real client IP).
 #   - /media/images/*: a viewer-request function strips "/media" so the URI
@@ -99,6 +101,11 @@ resource "aws_cloudfront_distribution" "this" {
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.site_viewer_request.arn
+    }
+
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.site_viewer_response.arn
     }
   }
 

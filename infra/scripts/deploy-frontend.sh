@@ -5,7 +5,8 @@
 # Steps: npm ci -> npm run build (SPA + pre-rendered route pages + sitemap)
 #        -> upload hashed assets/ (immutable, 1 year) + this deploy's manifest
 #        -> upload everything else (index.html, _routes/, robots.txt, ...)
-#           with no-cache
+#           with no-cache; the 404 page also gets the metadata the
+#           viewer-response function turns into its status
 #        -> sync the pre-rendered route keys into the CloudFront key value
 #           store -> delete stale root files -> prune old hashed assets
 #        -> CloudFront invalidation.
@@ -91,15 +92,28 @@ s3_keys() {
     | tr '\t' '\n' | { grep -v -e '^None$' -e '^$' || true; } | LC_ALL=C sort -u
 }
 
-# sync_root <extra aws s3 sync flags...>: everything but assets/ and the
-# deploy manifests, revalidated on every load.
+# The "not found" page (modules/cdn/functions/site_viewer_response.js).
+NOT_FOUND_PAGE="_routes/404.html"
+
+# sync_root <extra aws s3 sync flags...>: everything but assets/, the deploy
+# manifests and the 404 page, revalidated on every load.
 sync_root() {
   aws s3 sync dist/ "s3://${FRONTEND_BUCKET}/" \
     --region "${AWS_REGION}" \
     --cache-control "no-cache" \
     --exclude "assets/*" \
     --exclude "_deploys/*" \
+    --exclude "${NOT_FOUND_PAGE}" \
     "$@"
+}
+
+# upload_not_found_page: its metadata is what makes the edge answer 404.
+upload_not_found_page() {
+  aws s3 cp "dist/${NOT_FOUND_PAGE}" "s3://${FRONTEND_BUCKET}/${NOT_FOUND_PAGE}" \
+    --region "${AWS_REGION}" \
+    --cache-control "no-cache" \
+    --content-type "text/html" \
+    --metadata "http-status=404"
 }
 
 # route_keys: the key value store keys of this build's pre-rendered pages
@@ -268,6 +282,7 @@ echo "Uploading index.html, pre-rendered pages and other root files (no-cache)..
 # immediately. Nothing is deleted yet: pages of unpublished content still
 # have their route keys until the next step.
 sync_root
+upload_not_found_page
 
 echo "Syncing the pre-rendered routes into the key value store..."
 sync_route_keys

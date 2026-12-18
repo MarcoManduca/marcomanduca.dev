@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { Metric } from '@/types'
 import { cn } from '@/utils/cn'
+import { localizeNumber } from '@/utils/localizeNumber'
 
 /** Desktop columns by number of metrics (the API allows up to four). */
 const COLUMNS = [
@@ -20,7 +21,7 @@ interface ProjectMetricsProps {
 /** The project's key numbers, in one row on desktop. */
 export const ProjectMetrics = ({ metrics }: ProjectMetricsProps) => {
   const { t } = useTranslation()
-  const { localize } = useLanguage()
+  const { language, localize } = useLanguage()
 
   if (metrics.length === 0) return null
 
@@ -38,7 +39,7 @@ export const ProjectMetrics = ({ metrics }: ProjectMetricsProps) => {
             {localize(metric.label)}
           </dt>
           <dd className="font-display text-[40px] font-extrabold leading-none text-heading sm:text-[44px]">
-            {metric.value}
+            {localizeNumber(metric.value, language)}
           </dd>
         </div>
       ))}

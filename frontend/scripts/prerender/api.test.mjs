@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { fetchCollection } from './api.mjs'
+import { fetchCollection, fetchDetails } from './api.mjs'
 
 const API = 'https://example.test/api/v1'
 const respond = (body, status = 200) =>
@@ -57,5 +57,44 @@ describe('fetchCollection', () => {
         strict: true,
       }),
     ).rejects.toThrow(/could not fetch \/projects/)
+  })
+})
+
+describe('fetchDetails', () => {
+  const summaries = [{ slug: 'a' }, { slug: 'b' }]
+
+  it('reads the full item behind every summary, in order', async () => {
+    const fetchImpl = vi.fn(async (url) =>
+      Response.json({ slug: url.split('/').at(-1), body: 'text' }),
+    )
+
+    const items = await fetchDetails(API, '/projects', summaries, { fetchImpl })
+
+    expect(items.map(({ slug }) => slug)).toEqual(['a', 'b'])
+    expect(fetchImpl).toHaveBeenCalledWith(
+      `${API}/projects/a`,
+      expect.any(Object),
+    )
+  })
+
+  it('leaves out an item it cannot read', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const fetchImpl = vi.fn(async (url) =>
+      url.endsWith('/a')
+        ? new Response('{}', { status: 404 })
+        : Response.json({ slug: 'b' }),
+    )
+
+    const items = await fetchDetails(API, '/projects', summaries, { fetchImpl })
+
+    expect(items).toEqual([{ slug: 'b' }])
+  })
+
+  it('throws in strict mode', async () => {
+    const fetchImpl = respond({ detail: 'x' }, 503)
+
+    await expect(
+      fetchDetails(API, '/projects', summaries, { fetchImpl, strict: true }),
+    ).rejects.toThrow('could not fetch /projects/a (HTTP 503)')
   })
 })

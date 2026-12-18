@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 import { Route, Routes } from 'react-router'
@@ -79,6 +79,18 @@ describe('ProjectDetail', () => {
     expect(screen.getByText('The cost ceiling')).toBeInTheDocument()
     expect(screen.getByText('A ready pipeline')).toBeInTheDocument()
     expect(screen.getByText('services')).toBeInTheDocument()
+  })
+
+  it('writes the key numbers the Italian way on the Italian page', async () => {
+    serveProject({
+      metrics: [{ value: '0.72', label: { it: 'AUC', en: 'AUC' } }],
+    })
+    const { i18n } = renderDetail('data-pipeline')
+    expect(await screen.findByText('0.72')).toBeInTheDocument()
+
+    await act(() => i18n.changeLanguage('it'))
+
+    expect(screen.getByText('0,72')).toBeInTheDocument()
   })
 
   it('links the table of contents to the sections of the long read', async () => {

@@ -26,7 +26,11 @@ belonging to the `Administrators` group.
   viewer-request function on `/api/*` overwrites with the real viewer IP
   (`src/utils/client_ip.py`). `X-Forwarded-For` is never trusted. Locally
   (no CloudFront) the socket peer address is used. IPv6 callers are grouped
-  by `/64`, the block a single subscriber usually holds.
+  by `/64`, the block a single subscriber usually holds. The address is
+  never stored: the rate-limit table only holds a keyed hash of it
+  (`src/utils/pseudonym.py`, keyed with `ORIGIN_VERIFY_SECRET`) that changes
+  every window, and uvicorn's access log, which would print addresses, is
+  off in the image.
 - **Origin lock**: CloudFront adds an `X-Origin-Verify` secret; the API
   Gateway endpoint rejects requests without it (constant-time comparison).
   Only `GET /api/v1/health` is exempt: the Lambda Web Adapter readiness

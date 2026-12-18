@@ -63,6 +63,17 @@ export const STATIC_ROUTES = [
   },
 ]
 
+/**
+ * The page CloudFront serves, with a 404 status, for a path that is no route
+ * of the app (modules/cdn/functions/site_viewer_request.js). In English: the
+ * app then shows it in the language of the URL. Not in the sitemap.
+ */
+export const NOT_FOUND_ROUTE = {
+  path: '/404',
+  title: 'notFound.title',
+  description: 'notFound.message',
+}
+
 /** The Learning index, listed once an article is published. */
 const LEARNING_ROUTE = {
   path: '/learning',

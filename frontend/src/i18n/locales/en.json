@@ -61,11 +61,10 @@
       "title": "Statistics",
       "axis": {
         "programming": "Programming",
-        "statisticsMl": "Stats & ML",
-        "dataEngineering": "Data Eng.",
-        "dataViz": "Data Viz",
-        "crmStorage": "CRM & Storage",
-        "ai": "AI & Agents"
+        "aiMl": "AI & ML",
+        "cloudDevops": "Cloud & DevOps",
+        "databases": "Databases",
+        "biCrm": "BI & CRM"
       },
       "point": "{{name}}: level {{level}} of {{max}}",
       "hint": "Tap a point to see its tools"
@@ -169,12 +168,11 @@
     "certificateVerify": "Verify credential",
     "skillsTitle": "Skills",
     "skillGroups": {
-      "programming": "Programming",
-      "statisticsMl": "Statistics & ML",
-      "dataEngineering": "Data Engineering",
-      "dataViz": "Data Visualization",
-      "crmStorage": "CRM & Storage",
-      "ai": "AI & Agents"
+      "programming": "Programming & Back End",
+      "aiMl": "AI & Machine/Deep Learning",
+      "cloudDevops": "Cloud & DevOps",
+      "databases": "Databases",
+      "biCrm": "BI & CRM"
     },
     "experience": [
       {
@@ -223,7 +221,7 @@
         "end": null,
         "period": "September 2025 — Present",
         "degree": "MSc in Data Science",
-        "school": "Università degli Studi di Milano-Bicocca",
+        "school": "University of Milano-Bicocca",
         "department": "Department of Informatics, Systems and Communication (DISCo)",
         "summary": "An English-taught master's degree on the value-driven analysis of big data with cutting-edge statistical techniques and computational models: a solid basis in statistics and computer science, with a multidisciplinary eye on legal, social and economic issues.",
         "facts": [
@@ -280,7 +278,7 @@
         "end": "2025-04",
         "period": "April 2024 — April 2025",
         "degree": "Master in AI & Data Analytics for Business",
-        "school": "Università degli Studi di Milano-Bicocca",
+        "school": "University of Milano-Bicocca",
         "department": "Department of Statistics and Quantitative Methods",
         "summary": "Trains professionals to collect, manage, process and analyse big data with AI, statistics and analytics techniques in support of data-driven decisions. Hands-on with Python, SQL and NoSQL databases and AWS, it ends with a 300-hour project work.",
         "facts": [
@@ -302,6 +300,14 @@
           }
         ],
         "areas": [
+          "Data Engineering",
+          "Big Data & Business Intelligence",
+          "Statistical Modelling",
+          "Machine Learning",
+          "NLP & Generative AI",
+          "Computer Vision"
+        ],
+        "plan": [
           "Big Data Processing and Data Engineering",
           "Statistical Modelling and Machine Learning",
           "AI & Computer Vision",
@@ -317,7 +323,7 @@
         "end": "2019-09",
         "period": "September 2015 — September 2019",
         "degree": "BSc in Statistics",
-        "school": "Università degli Studi di Milano-Bicocca",
+        "school": "University of Milano-Bicocca",
         "department": "Department of Statistics and Quantitative Methods",
         "summary": "The Statistics and Information Management programme pairs statistical methods with computing skills to collect, manage and process qualitative and quantitative data in business, socio-demographic and biomedical settings.",
         "facts": [
@@ -379,31 +385,38 @@
       }
     ],
     "skills": {
-      "programming": ["Python", "R", "SAS Base", "SAS Macro", "SQL", "Git"],
-      "statisticsMl": ["R", "scikit-learn", "TensorFlow", "Keras", "SciPy"],
-      "dataEngineering": [
+      "programming": ["Python", "SQL", "R", "SAS", "FastAPI", "Docker"],
+      "aiMl": [
+        "LLM applications",
+        "Claude Code",
+        "TensorFlow",
+        "Keras",
+        "scikit-learn"
+      ],
+      "cloudDevops": [
+        "AWS S3",
         "AWS Athena",
         "AWS Glue",
         "AWS Lambda",
-        "SAS Data Integration",
-        "SAS Data Management"
+        "Terraform",
+        "GitHub Actions",
+        "Bitbucket"
       ],
-      "dataViz": ["Power BI", "Tableau", "SAS Viya", "Looker Studio"],
-      "crmStorage": [
-        "Salesforce",
-        "AWS S3",
+      "databases": [
+        "PostgreSQL",
+        "Oracle",
+        "DynamoDB",
         "MongoDB",
         "Neo4j",
         "ChromaDB",
-        "Redis",
-        "Oracle",
-        "PostgreSQL"
+        "Redis"
       ],
-      "ai": [
-        "LLM APIs",
-        "RAG & vector DBs",
-        "Agents & MCP",
-        "Prompt engineering & evals"
+      "biCrm": [
+        "Power BI",
+        "Tableau",
+        "SAS Viya",
+        "Looker Studio",
+        "Salesforce"
       ]
     }
   },
@@ -426,7 +439,7 @@
       "classification": "Classification",
       "tryModel": "Try the model",
       "openLab": "Open the lab",
-      "license": "License",
+      "license": "Licence",
       "brief": "Quest sheet",
       "objective": "Objective",
       "boss": "Final Boss",
@@ -522,7 +535,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "subtitle": "How your personal data is handled when you use this website.",
-    "lastUpdated": "Last updated: 4 December 2026",
+    "lastUpdated": "Last updated: 18 December 2026",
     "sections": [
       {
         "heading": "Data Controller",
@@ -530,19 +543,19 @@
       },
       {
         "heading": "What data I collect",
-        "body": "I only collect the data you voluntarily provide through the contact form: your name, your email address and the content of your message. I do not collect any other personal data and I do not use profiling or tracking technologies."
+        "body": "I only collect the data you voluntarily provide through the contact form: your name, your email address and the content of your message. I do not use profiling or tracking technologies. When you send the form, your IP address is used only to limit abuse: the website never stores it in clear text, but turns it at once into a code (a hash with a secret key) that changes every 15 minutes and cannot be traced back to you without that key."
       },
       {
         "heading": "Why I process it and on what basis",
-        "body": "Your data is processed solely to read your message and reply to you. The legal basis is your consent, which you give by ticking the box on the contact form (Art. 6(1)(a) GDPR). Providing the data is optional, but without it I cannot answer you."
+        "body": "Your data is processed solely to read your message and reply to you. The legal basis is your consent, which you give by ticking the box on the contact form (Art. 6(1)(a) GDPR). Providing the data is optional, but without it I cannot answer you. The code derived from the IP address serves my legitimate interest in protecting the form from spam and abuse (Art. 6(1)(f) GDPR)."
       },
       {
         "heading": "Who processes the data",
-        "body": "Contact messages are transmitted and delivered through Amazon Web Services (Amazon SES), which acts as a data processor. The email is processed within the European Union (Ireland, eu-west-1 region). No data is sold or shared with third parties for marketing purposes."
+        "body": "Contact messages are sent through Amazon Web Services (Amazon SES, eu-west-1 region, Ireland), which acts as a data processor, and arrive in a Gmail inbox, Google's email service. Google may also process the data outside the European Union, under the safeguards described in its privacy policy. No data is sold or shared with third parties for marketing purposes."
       },
       {
         "heading": "How long I keep it",
-        "body": "Your message is stored only as an email for the time needed to handle your request and any follow-up correspondence, after which it is deleted. The website itself does not store contact submissions in any database."
+        "body": "Your message is stored only as an email for the time needed to handle your request and any follow-up correspondence, after which it is deleted. The website itself does not store contact submissions in any database. The code derived from the IP address expires after about 15 minutes and is then deleted automatically, normally within a few days."
       },
       {
         "heading": "Your rights",
@@ -559,7 +572,7 @@
       },
       {
         "heading": "Cookies and local storage",
-        "body": "This website does not use profiling or third-party tracking cookies. It only uses your browser's local storage to remember your preferences (language and theme) and your game mode progress (achievements unlocked and projects visited). This data stays on your device, is never sent to the server and can be deleted at any time from your browser settings."
+        "body": "This website does not use profiling or third-party tracking cookies. It only uses your browser's local storage to remember your preferences (language and theme) and your game mode progress (achievements unlocked, projects visited and footprints left). This data stays on your device, is never sent to the server and can be deleted at any time from your browser settings."
       },
       {
         "heading": "Changes to this policy",

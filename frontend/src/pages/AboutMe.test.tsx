@@ -48,8 +48,9 @@ describe('AboutMe', () => {
 
   it('counts the bio years of experience from the first job', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
-    // First job in the CV copy: 2019, so 7 years all through 2026.
-    vi.setSystemTime(new Date(2026, 11, 31))
+    // First job in the CV copy: September 2019, so 7 full years until
+    // August 2027.
+    vi.setSystemTime(new Date(2027, 7, 31))
     renderWithProviders(<AboutMe />)
     vi.useRealTimers()
 
@@ -130,15 +131,20 @@ describe('AboutMe', () => {
     )
   })
 
-  it('leaves out the study plan and certification a course does not list', () => {
+  it('lists the four courses of the Master, with no certification', () => {
     renderWithProviders(<AboutMe />)
 
     const master = document.getElementById('study-2024-04')!
-    expect(within(master).queryByText(/Study plan/)).not.toBeInTheDocument()
+    expect(
+      within(master).getByText('Study plan · 4 courses'),
+    ).toBeInTheDocument()
+    expect(
+      within(master).getByText('Data Analytics and Management for Business'),
+    ).toBeInTheDocument()
     expect(within(master).queryByText('Certification')).not.toBeInTheDocument()
   })
 
-  it('groups the skills like the Home stats, CRM and storage together', () => {
+  it('groups the skills like the CV and the Home stats', () => {
     renderWithProviders(<AboutMe />)
 
     const skills = screen.getByRole('heading', { level: 2, name: 'Skills' })
@@ -147,14 +153,13 @@ describe('AboutMe', () => {
       .getAllByRole('heading', { level: 3 })
       .map((heading) => heading.textContent)
     expect(groups).toEqual([
-      'Programming',
-      'Statistics & ML',
-      'Data Engineering',
-      'Data Visualization',
-      'CRM & Storage',
-      'AI & Agents',
+      'Programming & Back End',
+      'AI & Machine/Deep Learning',
+      'Cloud & DevOps',
+      'Databases',
+      'BI & CRM',
     ])
-    expect(screen.getByText('RAG & vector DBs')).toBeInTheDocument()
+    expect(screen.getByText('Claude Code')).toBeInTheDocument()
   })
 
   it('gives every timeline entry an anchor for the home quests', () => {

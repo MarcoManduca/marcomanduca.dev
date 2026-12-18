@@ -71,8 +71,9 @@ const alternate = (hreflang, href) =>
 /**
  * Render the head tags of one route.
  *
- * @param {{ title?: string, description: string, type: string, image?: string }} route
- *   Route meta (see routes.mjs).
+ * @param {{ title?: string, description: string, type: string, image?: string, noindex?: boolean }} route
+ *   Route meta (see routes.mjs). `noindex` (the 404 page) also drops the
+ *   canonical URL: the page is served for any unknown path.
  * @param {string} siteUrl Public origin
  * @param {string} path Route path, e.g. /it/projects/foo
  * @param {{ language?: 'en' | 'it', alternates?: { en: string, it: string } }} [locale]
@@ -80,7 +81,7 @@ const alternate = (hreflang, href) =>
  * @returns {string}
  */
 export const renderSeoTags = (
-  { title, description, type, image },
+  { title, description, type, image, noindex = false },
   siteUrl,
   path,
   { language = 'en', alternates } = {},
@@ -96,7 +97,9 @@ export const renderSeoTags = (
   return [
     `<title>${escapeHtml(fullTitle)}</title>`,
     meta('name', 'description', description),
-    `<link data-rh="true" rel="canonical" href="${escapeHtml(canonical)}" />`,
+    noindex
+      ? meta('name', 'robots', 'noindex')
+      : `<link data-rh="true" rel="canonical" href="${escapeHtml(canonical)}" />`,
     ...(alternates
       ? [
           alternate('en', `${siteUrl}${alternates.en}`),
@@ -108,7 +111,7 @@ export const renderSeoTags = (
     meta('property', 'og:title', fullTitle),
     meta('property', 'og:description', description),
     meta('property', 'og:type', type),
-    meta('property', 'og:url', canonical),
+    ...(noindex ? [] : [meta('property', 'og:url', canonical)]),
     meta('property', 'og:locale', OG_LOCALE[language]),
     meta(
       'property',

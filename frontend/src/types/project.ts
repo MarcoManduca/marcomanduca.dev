@@ -32,6 +32,7 @@ export type LinkKind = (typeof LINK_KINDS)[number]
 
 /** A key number shown on the card and the project page. */
 export interface Metric {
+  /** English notation (`0.72`, `1,000+`), see `localizeNumber`. */
   value: string
   label: LocalizedText
 }

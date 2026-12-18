@@ -28,8 +28,8 @@ export interface EducationEntry {
   facts: CourseFact[]
   /** Main areas of study. */
   areas: string[]
-  /** Courses of the study plan, when listed. */
-  plan?: string[]
+  /** Courses of the study plan. */
+  plan: string[]
   /** Certification earned along the course. */
   certificate?: Certificate
   /** Official page of the course. */
@@ -65,7 +65,7 @@ export const EducationTimeline = ({
           {entry.certificate && (
             <CourseCertificate certificate={entry.certificate} />
           )}
-          {entry.plan && <CoursePlan courses={entry.plan} />}
+          <CoursePlan courses={entry.plan} />
           <a
             href={entry.url}
             target="_blank"

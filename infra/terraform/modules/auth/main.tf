@@ -128,9 +128,14 @@ resource "aws_cognito_user_pool_client" "dev" {
   prevent_user_existence_errors = "ENABLED"
 }
 
+# Version 2 is managed login, styled in branding.tf (1 is the classic hosted
+# UI). The styles come first: the switch must never leave a client without one.
 resource "aws_cognito_user_pool_domain" "this" {
-  domain       = var.cognito_domain_prefix
-  user_pool_id = aws_cognito_user_pool.this.id
+  domain                = var.cognito_domain_prefix
+  user_pool_id          = aws_cognito_user_pool.this.id
+  managed_login_version = 2
+
+  depends_on = [aws_cognito_managed_login_branding.this]
 }
 
 # Membership in this group is what grants access to /admin (the backend

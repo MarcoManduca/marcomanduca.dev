@@ -138,17 +138,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Check the live site and API
-        run: |
-          site="https://marcomanduca.dev"
-          check() {
-            local path="$1" pattern="$2" body
-            body="$(curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "${site}${path}")"
-            grep -q "${pattern}" <<< "${body}" \
-              || { echo "::error::${path} does not contain ${pattern}"; exit 1; }
-            echo "OK ${path}"
-          }
-          check /api/v1/health '"status":"ok"'
-          check / '<html lang="en"'
-          check /it '<html lang="it"'
-          check /sitemap.xml 'hreflang="it"'
+        run: ./infra/scripts/smoke-test.sh

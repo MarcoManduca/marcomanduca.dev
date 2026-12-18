@@ -61,11 +61,10 @@
       "title": "Statistiche",
       "axis": {
         "programming": "Programmazione",
-        "statisticsMl": "Statistica & ML",
-        "dataEngineering": "Data Eng.",
-        "dataViz": "Data Viz",
-        "crmStorage": "CRM & Storage",
-        "ai": "AI & Agenti"
+        "aiMl": "AI & ML",
+        "cloudDevops": "Cloud & DevOps",
+        "databases": "Database",
+        "biCrm": "BI & CRM"
       },
       "point": "{{name}}: livello {{level}} su {{max}}",
       "hint": "Tocca un punto per vedere gli strumenti"
@@ -74,7 +73,7 @@
       "title": "Quest secondarie",
       "all": "Tutti i progetti",
       "deck": "mazzo di carte",
-      "number": "SQ: {{index}}/{{total}}",
+      "number": "QS: {{index}}/{{total}}",
       "current": "Carta {{index}} di {{total}}: {{title}}",
       "hint": "Trascina la carta per sfogliare il mazzo",
       "hintKeys": ", oppure usa le frecce sinistra e destra",
@@ -82,7 +81,7 @@
       "code": "Codice su GitHub",
       "next": {
         "label": "Carta coperta",
-        "title": "[Prossima side quest]",
+        "title": "[Prossima quest secondaria]",
         "text": "Hai un progetto da propormi?",
         "cta": "Scrivimi"
       }
@@ -169,12 +168,11 @@
     "certificateVerify": "Verifica la credenziale",
     "skillsTitle": "Competenze",
     "skillGroups": {
-      "programming": "Programmazione",
-      "statisticsMl": "Statistica & ML",
-      "dataEngineering": "Data Engineering",
-      "dataViz": "Data Visualization",
-      "crmStorage": "CRM & Storage",
-      "ai": "AI & Agenti"
+      "programming": "Programmazione & Back end",
+      "aiMl": "AI & Machine/Deep Learning",
+      "cloudDevops": "Cloud & DevOps",
+      "databases": "Database",
+      "biCrm": "BI & CRM"
     },
     "experience": [
       {
@@ -302,6 +300,14 @@
           }
         ],
         "areas": [
+          "Data Engineering",
+          "Big Data & Business Intelligence",
+          "Modelli statistici",
+          "Machine Learning",
+          "NLP & Generative AI",
+          "Computer Vision"
+        ],
+        "plan": [
           "Big Data Processing and Data Engineering",
           "Statistical Modelling and Machine Learning",
           "AI & Computer Vision",
@@ -379,31 +385,38 @@
       }
     ],
     "skills": {
-      "programming": ["Python", "R", "SAS Base", "SAS Macro", "SQL", "Git"],
-      "statisticsMl": ["R", "scikit-learn", "TensorFlow", "Keras", "SciPy"],
-      "dataEngineering": [
+      "programming": ["Python", "SQL", "R", "SAS", "FastAPI", "Docker"],
+      "aiMl": [
+        "Applicazioni LLM",
+        "Claude Code",
+        "TensorFlow",
+        "Keras",
+        "scikit-learn"
+      ],
+      "cloudDevops": [
+        "AWS S3",
         "AWS Athena",
         "AWS Glue",
         "AWS Lambda",
-        "SAS Data Integration",
-        "SAS Data Management"
+        "Terraform",
+        "GitHub Actions",
+        "Bitbucket"
       ],
-      "dataViz": ["Power BI", "Tableau", "SAS Viya", "Looker Studio"],
-      "crmStorage": [
-        "Salesforce",
-        "AWS S3",
+      "databases": [
+        "PostgreSQL",
+        "Oracle",
+        "DynamoDB",
         "MongoDB",
         "Neo4j",
         "ChromaDB",
-        "Redis",
-        "Oracle",
-        "PostgreSQL"
+        "Redis"
       ],
-      "ai": [
-        "API LLM",
-        "RAG & vector DB",
-        "Agenti & MCP",
-        "Prompt engineering & valutazione"
+      "biCrm": [
+        "Power BI",
+        "Tableau",
+        "SAS Viya",
+        "Looker Studio",
+        "Salesforce"
       ]
     }
   },
@@ -522,7 +535,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "subtitle": "Come vengono trattati i tuoi dati personali quando usi questo sito.",
-    "lastUpdated": "Ultimo aggiornamento: 4 dicembre 2026",
+    "lastUpdated": "Ultimo aggiornamento: 18 dicembre 2026",
     "sections": [
       {
         "heading": "Titolare del trattamento",
@@ -530,19 +543,19 @@
       },
       {
         "heading": "Quali dati raccolgo",
-        "body": "Raccolgo soltanto i dati che fornisci volontariamente tramite il modulo di contatto: nome, indirizzo email e il contenuto del messaggio. Non raccolgo altri dati personali e non utilizzo tecnologie di profilazione o tracciamento."
+        "body": "Raccolgo soltanto i dati che fornisci volontariamente tramite il modulo di contatto: nome, indirizzo email e il contenuto del messaggio. Non utilizzo tecnologie di profilazione o tracciamento. Quando invii il modulo, il tuo indirizzo IP viene usato solo per limitare gli abusi: il sito non lo salva mai in chiaro, ma lo trasforma subito in un codice (hash con chiave segreta) che cambia ogni 15 minuti e che non permette di risalire a te senza quella chiave."
       },
       {
         "heading": "Perché tratto i dati e su quale base",
-        "body": "I tuoi dati vengono trattati esclusivamente per leggere il tuo messaggio e risponderti. La base giuridica è il tuo consenso, prestato spuntando la casella nel modulo di contatto (art. 6, par. 1, lett. a, GDPR). Il conferimento dei dati è facoltativo, ma senza di essi non posso risponderti."
+        "body": "I tuoi dati vengono trattati esclusivamente per leggere il tuo messaggio e risponderti. La base giuridica è il tuo consenso, prestato spuntando la casella nel modulo di contatto (art. 6, par. 1, lett. a, GDPR). Il conferimento dei dati è facoltativo, ma senza di essi non posso risponderti. Il codice ricavato dall'indirizzo IP serve al mio legittimo interesse a proteggere il modulo da spam e abusi (art. 6, par. 1, lett. f, GDPR)."
       },
       {
         "heading": "Chi tratta i dati",
-        "body": "I messaggi di contatto vengono trasmessi e recapitati tramite Amazon Web Services (Amazon SES), che agisce come responsabile del trattamento. L'email è trattata all'interno dell'Unione Europea (Irlanda, regione eu-west-1). Nessun dato viene venduto o condiviso con terzi per finalità di marketing."
+        "body": "I messaggi di contatto vengono inviati tramite Amazon Web Services (Amazon SES, regione eu-west-1, Irlanda), che agisce come responsabile del trattamento, e arrivano in una casella Gmail, il servizio di posta di Google. Google può trattare i dati anche fuori dall'Unione Europea, con le garanzie descritte nella sua informativa sulla privacy. Nessun dato viene venduto o condiviso con terzi per finalità di marketing."
       },
       {
         "heading": "Per quanto tempo li conservo",
-        "body": "Il tuo messaggio viene conservato solo come email per il tempo necessario a gestire la tua richiesta e l'eventuale corrispondenza successiva, dopodiché viene eliminato. Il sito non memorizza i messaggi di contatto in alcun database."
+        "body": "Il tuo messaggio viene conservato solo come email per il tempo necessario a gestire la tua richiesta e l'eventuale corrispondenza successiva, dopodiché viene eliminato. Il sito non memorizza i messaggi di contatto in alcun database. Il codice ricavato dall'indirizzo IP scade dopo circa 15 minuti e viene poi cancellato automaticamente, di norma entro pochi giorni."
       },
       {
         "heading": "I tuoi diritti",
@@ -559,7 +572,7 @@
       },
       {
         "heading": "Cookie e archiviazione locale",
-        "body": "Questo sito non utilizza cookie di profilazione o di tracciamento di terze parti. Utilizza solo l'archiviazione locale del tuo browser per ricordare le tue preferenze (lingua e tema) e i progressi della modalità gioco (achievement sbloccati e progetti visitati). Questi dati restano sul tuo dispositivo, non vengono mai inviati al server e puoi cancellarli in qualsiasi momento dalle impostazioni del browser."
+        "body": "Questo sito non utilizza cookie di profilazione o di tracciamento di terze parti. Utilizza solo l'archiviazione locale del tuo browser per ricordare le tue preferenze (lingua e tema) e i progressi della modalità gioco (achievement sbloccati, progetti visitati e orme lasciate). Questi dati restano sul tuo dispositivo, non vengono mai inviati al server e puoi cancellarli in qualsiasi momento dalle impostazioni del browser."
       },
       {
         "heading": "Modifiche a questa policy",

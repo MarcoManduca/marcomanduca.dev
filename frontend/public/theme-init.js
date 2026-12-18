@@ -25,6 +25,8 @@
     theme = prefersDark ? 'dark' : 'light'
   }
   document.documentElement.setAttribute('data-theme', theme)
+  // JS runs: hide the pre-rendered text the app replaces (src/index.css).
+  document.documentElement.classList.add('js')
   var themeColor = document.querySelector('meta[name="theme-color"]')
   if (themeColor) {
     themeColor.setAttribute(

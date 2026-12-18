@@ -13,3 +13,5 @@ coverage/
 
 # OS
 .DS_Store
+dist-e2e
+test-results
