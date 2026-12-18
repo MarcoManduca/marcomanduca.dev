@@ -17,7 +17,7 @@ plus a protected admin panel backed by the FastAPI REST API (`/api/v1`).
 | Markdown   | react-markdown + lowlight (highlight.js) + remark-math/rehype-katex |
 | SEO        | react-helmet-async                                                  |
 | Fonts      | @fontsource Barlow, Barlow Condensed, JetBrains Mono (self-hosted)  |
-| Tests      | Vitest + React Testing Library + MSW (jsdom)                        |
+| Tests      | Vitest + React Testing Library + MSW (jsdom); Playwright (e2e)      |
 
 No dependencies beyond the agreed list. `oidc-client-ts` is the peer
 dependency required by `react-oidc-context`; both load only with the admin
@@ -58,7 +58,8 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
 - **Home.** Flippable character card (full-art illustration on the front: a
   day scene in the light theme, a night one in the dark theme, only the
   active one requested; level badge and name box on plates themed like the
-  page; the level = calendar years since the first job's `start`; skills and
+  page; the level = completed years since the first job's `start`, the same
+  count as the About bio and the CV (`utils/yearsSince.ts`); skills and
   description on the back; 3D turn, instant under reduced motion; leans
   toward the mouse pointer, the foil sheen sliding after it), with the CV /
   LinkedIn / contact shortcuts under it (`components/home/HeroActions.tsx`),
@@ -80,7 +81,7 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   with clamped text from `sm`, and from the tallest card of either language on
   phones (re-measure them when the quest copy changes).
 - **Stats and side quests.** Side by side from `lg`, stacked on phones.
-  _Stats_ plots the six CV skill groups on a radar (`utils/radarGeometry.ts`),
+  _Stats_ plots the five CV skill groups on a radar (`utils/radarGeometry.ts`),
   the same groups and order as the About page skills (`SKILL_GROUPS` in
   `types/stat.ts`), with their levels in `utils/statLevels.ts`. Levels are
   drawn (radar, pips), never printed as a score. Each point shows the group's
@@ -135,9 +136,9 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   with the rail filled up to it, until the reader scrolls. Education cards
   also describe the course (department, summary, class or level, duration,
   credits, language, areas of study and a link to the official page), from
-  `about.education` in the locale files; an entry may add its study plan
-  (`plan`, folded under the course count) and a certification earned along
-  the way (`certificate`, linked to the issuer's public verification page).
+  `about.education` in the locale files, plus the study plan (`plan`, folded
+  under the course count); an entry may add a certification earned along the
+  way (`certificate`, linked to the issuer's public verification page).
 - **Game mode.** Always on. Seven achievements unlocked by exploring (first
   visit, card flip, 3 projects, language switch, theme switch, contact
   message, 1000 footprints), shown in the Home _Achievements_ shelf with
@@ -160,6 +161,7 @@ npm run preview           # Preview the production build
 npm test                  # Run all tests once
 npm run test:watch        # Watch mode
 npm run test:coverage     # Coverage (v8, 80% line threshold)
+npm run test:e2e          # Playwright: main journeys on the production build
 npm run lint              # ESLint (flat config + typescript-eslint)
 npm run format            # Prettier
 npm run prerender         # Write dist/_routes/** + dist/sitemap.xml (after vite build)
@@ -263,6 +265,15 @@ src/
   `fetch`); handlers live in `src/test/mocks/handlers.ts`.
 - Behavior-first queries (`getByRole`, `getByLabelText`) and `userEvent`.
 - Coverage: v8 provider, 80% line threshold (`npm run test:coverage`).
+- **End to end** (`e2e/`, Playwright): every public page in both languages
+  (no console errors, no horizontal overflow), menu, language and theme
+  switches, the contact form, the 404 page, and the admin sign-in redirect
+  and panel, on a desktop and a phone viewport. They run the production build
+  (`vite build --mode e2e`, so `.env.production` is never read) with the API
+  and Cognito mocked in the browser (`e2e/support/`). Once per machine:
+  `npx playwright install chromium`, or use the installed Chrome with
+  `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. `@playwright/test` is the only
+  dependency it needs: jsdom has no layout, navigation or real redirects.
 
 ## Docker
 
@@ -271,7 +282,7 @@ serve (non-root, listens on **8080**), both pinned by digest. nginx stays on the
 stable branch (even minors): Dependabot only proposes its patch releases, and
 the yearly move to the next stable is done by hand. nginx mirrors the CloudFront
 routing (a route's pre-rendered page from `dist/_routes/`, else the SPA shell;
-a missing file with an extension is a real 404) and proxies `/api/` to the backend; the upstream is templated via
+a missing file or a path that is no route of the app is a real 404) and proxies `/api/` to the backend; the upstream is templated via
 the `BACKEND_UPSTREAM` env var (default `http://backend:8000`), so it works out
 of the box with compose. Security headers (CSP, Permissions-Policy,
 Referrer-Policy, …) live in `nginx/security-headers.conf`, mirroring the
@@ -304,6 +315,19 @@ docker run -p 8080:8080 -e BACKEND_UPSTREAM=http://backend:8000 marcomanduca-fro
   after the last deploy still works, with generic meta). The tags carry
   `data-rh`, so `Seo` replaces rather than duplicates them at runtime; keep
   `scripts/prerender/html.mjs` in sync with `components/seo/Seo.tsx`.
+- The same pages carry the **text** of the route
+  (`scripts/prerender/content.mjs` and its templates in `content/`): the CV,
+  the projects with their long read, the privacy policy, as plain semantic
+  HTML inside `#root`, from the same locale files and API content as the app.
+  Crawlers and AI assistants that do not run JS would otherwise find an empty
+  body. With JS it is never seen: `theme-init.js` adds the `js` class before
+  the first paint, `index.css` hides the block, and React replaces it. When a
+  page gains content worth finding, add it to its template too.
+- `dist/_routes/404.html` is the not-found page, `noindex`. CloudFront serves
+  it with a 404 status for any path that is no route of the app (see
+  `infra/README.md`); an unknown project or article slug still gets the shell,
+  since it may have been published after the last deploy. A new public route
+  must be added to `site_viewer_request.js` and `nginx/default.conf.template`.
 - `Seo` component sets title, description, canonical, the page in both
   languages (`hreflang` `en`, `it` and `x-default` = English), OpenGraph
   (`en_GB`/`it_IT` locales) and optional `noindex` per page; 404 pages are

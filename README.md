@@ -85,6 +85,9 @@ cd backend && pytest --cov=src --cov-report=term-missing   # CI: tests/unit + te
 
 # Frontend
 cd frontend && npx vitest run --coverage
+
+# Main journeys in a real browser (mocked API, production build)
+cd frontend && npm run test:e2e
 ```
 
 Coverage threshold: 80% (enforced in CI).
@@ -102,11 +105,13 @@ See [infra/README.md](infra/README.md) for the full AWS deployment guide, includ
 5. Deploying backend (Lambda) and frontend (S3 + CloudFront invalidation)
 
 CI (`.github/workflows/ci.yml`) runs lint, tests with coverage gates,
+end-to-end tests,
 Terraform fmt/validate, gitleaks, hadolint, shellcheck, and Trivy IaC + image
 scans.
 Deploys run from GitHub Actions (`.github/workflows/deploy.yml`, started by
 hand, keyless AWS access via OIDC) or locally with the same scripts in
-`infra/scripts`; see [infra/README.md](infra/README.md).
+`infra/scripts`; see [infra/README.md](infra/README.md). An hourly workflow
+(`.github/workflows/uptime.yml`) checks that the live site answers.
 
 ## Documentation
 
