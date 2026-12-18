@@ -308,7 +308,7 @@ docker run -p 8080:8080 -e BACKEND_UPSTREAM=http://backend:8000 marcomanduca-fro
   languages (`hreflang` `en`, `it` and `x-default` = English), OpenGraph
   (`en_GB`/`it_IT` locales) and optional `noindex` per page; 404 pages are
   `noindex` and list no alternates. Detail pages use slug-based URLs. Titles read
-  `<page> — Marco Manduca`, the home page `Marco Manduca — Data Scientist`
+  `<page> — Marco Manduca`, the home page `Marco Manduca — AI & Data Professional`
   (name, role and profile links live in `src/data/profile.json`, read by
   both `Seo` and the pre-render step).
 - The pre-rendered home pages (`/` and `/it`) also carry a schema.org

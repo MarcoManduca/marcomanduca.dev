@@ -56,7 +56,9 @@ describe('renderSeoTags', () => {
       '/',
     )
 
-    expect(tags).toContain('<title>Marco Manduca — Data Scientist</title>')
+    expect(tags).toContain(
+      '<title>Marco Manduca — AI &amp; Data Professional</title>',
+    )
     expect(tags).toContain('property="og:site_name" content="marcomanduca.dev"')
   })
 
@@ -75,7 +77,7 @@ describe('renderSeoTags', () => {
     expect(personJsonLd(SITE)).toMatchObject({
       '@type': 'Person',
       name: 'Marco Manduca',
-      jobTitle: 'Data Scientist',
+      jobTitle: 'AI & Data Professional',
       url: `${SITE}/`,
       sameAs: [
         'https://github.com/MarcoManduca',
