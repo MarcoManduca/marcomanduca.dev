@@ -183,19 +183,22 @@
         "period": "November 2020 — Present",
         "role": "Business Data Analyst",
         "company": "AdKaora (Mondadori Digital)",
-        "description": "Part of the Business Intelligence team, managing the entire data lifecycle:",
+        "description": "AI solutions for business teams, data products and engineering:",
         "highlights": [
-          "Data collection: extraction and validation of data from digital platforms via APIs, ensuring accuracy and timeliness.",
-          "Process automation: ETL pipelines on AWS (S3, Athena, Lambda, Glue) to cut manual work and optimise data flows.",
-          "Data governance: documentation of analytical processes, business metrics and BI team standards.",
-          "SQL & Python analytics: scripts and queries for advanced extractions, anomaly detection, trend analysis and reporting.",
-          "Dashboards & reporting: interactive Power BI dashboards for digital performance, traffic, engagement and campaign KPIs."
+          "Sales assistant: built a tool that retrieves client history and figures from email, Slack, Notion and Power BI, designed to save sales hours of manual searching.",
+          "Ad creative generation: built a workflow that turns briefs and web research into copy and images with CTAs for performance campaigns, to replace manual Canva work.",
+          "AI Semantic Layer: defined the knowledge base for an AI skill that queries Athena.",
+          "Publisher revenue platform: designed the data layer behind the charts of a web product that lets publishers monitor their revenue.",
+          "Applications and workflows: build web applications and workflows with Claude Code, with infrastructure managed in Terraform.",
+          "Data pipelines: automated ETL on AWS (S3, Athena, Lambda, Glue), with extraction and validation of data from digital platform APIs.",
+          "Analytics and reporting: Python and SQL analyses (anomaly detection, trends) and Power BI dashboards on campaign KPIs for technical and business stakeholders.",
+          "Data governance: documentation of processes, business metrics and BI team standards."
         ],
         "quest": {
           "guild": "AdKaora (Mondadori Digital)",
-          "objective": "Turn data into dashboards and insights",
-          "boss": "Automate the ETL pipelines on AWS",
-          "rewards": "Python · SQL · AWS · Power BI"
+          "objective": "Build AI solutions for business teams",
+          "boss": "Connect AI to every company data source",
+          "rewards": "Python · AWS · Claude Code"
         }
       },
       {
@@ -204,10 +207,10 @@
         "period": "September 2019 — November 2020",
         "role": "Business Intelligence Consultant",
         "company": "InfoEdge (Lutech)",
-        "description": "SAS consultant at UniCredit Services, focused on reporting and development on SAS Viya:",
+        "description": "SAS consultant at UniCredit Services:",
         "highlights": [
-          "Reporting & data management: development and maintenance of SAS Viya reports with back-end and front-end data management, integrated into operational dashboards.",
-          "Compliance & data governance: led a cross-functional project monitoring report access, ensuring GDPR compliance and data quality."
+          "Reporting: developed and maintained SAS Viya reports, covering back-end and front-end data management, for business users' operational dashboards.",
+          "Compliance: led a cross-functional project to monitor report access, ensuring GDPR compliance and data quality."
         ],
         "quest": {
           "guild": "InfoEdge (Lutech) · UniCredit Services"
