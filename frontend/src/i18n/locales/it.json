@@ -152,10 +152,10 @@
   },
   "about": {
     "title": "Chi sono",
-    "subtitle": "Data Scientist con oltre 5 anni sull'intero ciclo di vita del dato.",
+    "subtitle": "Professionista AI & Data: creo soluzioni AI per i team di business.",
     "downloadCv": "Scarica il CV",
     "cvError": "Impossibile aprire il CV. Riprova più tardi.",
-    "bio": "Data Scientist con oltre cinque anni di esperienza sull'intero ciclo di vita del dato — dalla raccolta e validazione fino alle dashboard operative e agli insight strategici per team commerciali e C-level. Unisco solide basi statistiche (Laurea triennale in Statistica, Laurea magistrale in Data Science in corso) a un approccio pratico e orientato ai risultati. Lavoro principalmente con Python, SQL e strumenti cloud su AWS, con esperienza in automazione dei processi e algoritmi di Machine/Deep Learning. Appassionato di AI e tecnologie emergenti, mi piace tradurre dati complessi in strategie chiare e attuabili per interlocutori tecnici e non.",
+    "bio": "Professionista AI & Data con {{years}} anni di esperienza in data e business intelligence. Progetto e sviluppo in autonomia soluzioni AI per i team di business, dal recupero di informazioni dalle fonti aziendali alla generazione di contenuti, con Python, AWS e sviluppo agentico con Claude Code. Background in statistica e consulenza, con una Laurea magistrale in Data Science in corso.",
     "portraitAlt": "Foto di Marco Manduca",
     "experienceTitle": "Esperienza",
     "educationTitle": "Formazione",

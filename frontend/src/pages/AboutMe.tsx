@@ -17,6 +17,7 @@ import { Tag } from '@/components/ui/Tag'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
 import { SKILL_GROUPS } from '@/types'
 import { timelineAnchor } from '@/utils/timelineAnchor'
+import { yearsSince } from '@/utils/yearsSince'
 
 export const AboutMe = () => {
   const { t } = useTranslation()
@@ -48,7 +49,11 @@ export const AboutMe = () => {
         <AboutPortrait className="w-full max-w-105 self-center [grid-area:photo] sm:float-right sm:mb-3 sm:ml-4 sm:mt-6 sm:w-40 sm:max-w-60 xl:float-none xl:m-0 xl:w-full xl:self-stretch" />
         <div className="[grid-area:bio] sm:mt-6 xl:mt-0">
           <Prose className="leading-relaxed">
-            <p>{t('about.bio')}</p>
+            <p>
+              {t('about.bio', {
+                years: yearsSince(experience.map(({ start }) => start)),
+              })}
+            </p>
           </Prose>
           <div className="mt-6">
             <DownloadCvButton />

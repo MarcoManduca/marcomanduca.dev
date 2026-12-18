@@ -152,10 +152,10 @@
   },
   "about": {
     "title": "About me",
-    "subtitle": "Data Scientist with 5+ years across the full data lifecycle.",
+    "subtitle": "AI & Data professional building AI solutions for business teams.",
     "downloadCv": "Download CV",
     "cvError": "Could not open the CV. Please try again later.",
-    "bio": "Data Scientist with over five years of experience across the full data lifecycle — from data collection and validation to operational dashboards and strategic insights for commercial and C-level teams. I pair a strong statistical foundation (BSc in Statistics, MSc in Data Science in progress) with a practical, result-driven mindset. I work mainly with Python, SQL and cloud tooling on AWS, with experience in process automation and Machine/Deep Learning. Passionate about AI and emerging technologies, I enjoy turning complex data into clear, actionable strategies for both technical and non-technical stakeholders.",
+    "bio": "AI & Data professional with {{years}} years of experience in data and business intelligence. I independently design and build AI solutions for business teams, from retrieval across company sources to content generation, using Python, AWS and agentic development with Claude Code. Background in statistics and consulting, with an MSc in Data Science in progress.",
     "portraitAlt": "Photo of Marco Manduca",
     "experienceTitle": "Experience",
     "educationTitle": "Education",
