@@ -30,7 +30,7 @@ describe('Seo', () => {
     renderWithProviders(<Seo description="Home" />)
 
     await waitFor(() =>
-      expect(document.title).toBe('Marco Manduca — Data Scientist'),
+      expect(document.title).toBe('Marco Manduca — AI & Data Professional'),
     )
     expect(metaContent('meta[property="og:site_name"]')).toBe(
       'marcomanduca.dev',

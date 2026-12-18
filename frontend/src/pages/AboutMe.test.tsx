@@ -46,6 +46,18 @@ describe('AboutMe', () => {
     ).toBeInTheDocument()
   })
 
+  it('counts the bio years of experience from the first job', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    // First job in the CV copy: 2019, so 7 years all through 2026.
+    vi.setSystemTime(new Date(2026, 11, 31))
+    renderWithProviders(<AboutMe />)
+    vi.useRealTimers()
+
+    expect(
+      screen.getByText(/^AI & Data professional with 7 years of experience/),
+    ).toBeInTheDocument()
+  })
+
   it('lists experience, education and individual skills', () => {
     renderWithProviders(<AboutMe />)
 
