@@ -101,7 +101,7 @@ locals {
           error = { backgroundColor = c.raised, borderColor = c.danger }
         }
       })
-      favicon = { enabledTypes = ["ICO", "SVG"] }
+      favicon = { enabledTypes = ["ICO"] }
       form = merge(
         {
           backgroundImage = { enabled = false }
@@ -144,11 +144,12 @@ locals {
     }
   }
 
-  # The site's own files; "DYNAMIC" shows them in both colour modes.
+  # "DYNAMIC" shows them in both colour modes. No SVG: Cognito validates it
+  # against a strict list of elements and rejects the site's files, so the logo
+  # is a PNG rendered from frontend/public/logo/color.svg.
   branding_assets = {
-    FORM_LOGO   = { file = "logo/color.svg", extension = "SVG" }
-    FAVICON_SVG = { file = "favicon.svg", extension = "SVG" }
-    FAVICON_ICO = { file = "favicon.ico", extension = "ICO" }
+    FORM_LOGO   = { path = "${path.module}/assets/logo.png", extension = "PNG" }
+    FAVICON_ICO = { path = "${var.brand_assets_dir}/favicon.ico", extension = "ICO" }
   }
 
   # Every client needs its own style: managed login serves no page without one.
@@ -172,7 +173,7 @@ resource "aws_cognito_managed_login_branding" "this" {
       category   = asset.key
       color_mode = "DYNAMIC"
       extension  = asset.value.extension
-      bytes      = filebase64("${var.brand_assets_dir}/${asset.value.file}")
+      bytes      = filebase64(asset.value.path)
     }
   }
 }

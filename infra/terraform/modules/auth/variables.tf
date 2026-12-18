@@ -26,6 +26,6 @@ variable "enable_dev_client" {
 }
 
 variable "brand_assets_dir" {
-  description = "Directory with the site's logo and favicons, shown on the sign-in pages."
+  description = "Directory with the site's favicon, shown on the sign-in pages."
   type        = string
 }
