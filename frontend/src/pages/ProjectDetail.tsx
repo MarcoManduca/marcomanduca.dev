@@ -47,7 +47,7 @@ export const ProjectDetail = () => {
     [markdown],
   )
 
-  if (isLoading) return <Spinner />
+  if (isLoading) return <Spinner className="min-h-screen" />
   if (isError && !isNotFoundError(error)) {
     return <ErrorState onRetry={() => void refetch()} />
   }

@@ -29,7 +29,7 @@ export const LearningDetail = () => {
     refetch,
   } = useGetArticleBySlugQuery(slug)
 
-  if (isLoading) return <Spinner />
+  if (isLoading) return <Spinner className="min-h-screen" />
   if (isError && !isNotFoundError(error)) {
     return <ErrorState onRetry={() => void refetch()} />
   }

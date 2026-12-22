@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ProjectFilters } from '@/components/projects/ProjectFilters'
 import { Seo } from '@/components/seo/Seo'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { Spinner } from '@/components/ui/Spinner'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useGetProjectsQuery } from '@/services/projectsApi'
@@ -17,7 +18,7 @@ const MIN_PROJECTS_FOR_FILTERS = 6
 export const Projects = () => {
   const { t } = useTranslation()
   const { localize } = useLanguage()
-  const { data, isLoading, isError } = useGetProjectsQuery()
+  const { data, isLoading, isError, refetch } = useGetProjectsQuery()
   const showFilters = (data?.length ?? 0) >= MIN_PROJECTS_FOR_FILTERS
   const { data: technologies = [] } = useGetTechnologiesQuery(undefined, {
     skip: !showFilters,
@@ -43,8 +44,8 @@ export const Projects = () => {
           />
         </div>
       )}
-      {isLoading && <Spinner />}
-      {isError && <p className="mt-8 text-danger">{t('common.error')}</p>}
+      {isLoading && <Spinner className="min-h-screen" />}
+      {isError && !data && <ErrorState onRetry={() => void refetch()} />}
       {data && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {filtered.map((project) => (

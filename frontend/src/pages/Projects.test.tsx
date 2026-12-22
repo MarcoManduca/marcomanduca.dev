@@ -75,6 +75,32 @@ describe('Projects', () => {
     expect(within(withoutCover).queryByRole('img')).not.toBeInTheDocument()
   })
 
+  it('stretches the title link over the whole card', async () => {
+    renderWithProviders(<Projects />)
+    const link = await screen.findByRole('link', { name: 'Data pipeline' })
+
+    expect(link).toHaveClass('after:absolute', 'after:inset-0')
+    expect(link.closest('h2')!.parentElement).toHaveClass('relative')
+  })
+
+  it('offers a retry when the projects fail to load', async () => {
+    server.use(
+      http.get(
+        `${API_URL}/projects`,
+        () => HttpResponse.json({ detail: 'down' }, { status: 500 }),
+        { once: true },
+      ),
+    )
+    renderWithProviders(<Projects />)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Retry' }))
+
+    expect(
+      await screen.findByRole('link', { name: 'Data pipeline' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   describe('with enough projects to filter', () => {
     beforeEach(() => {
       server.use(
