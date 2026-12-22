@@ -6,7 +6,8 @@
 #        -> upload hashed assets/ (immutable, 1 year) + this deploy's manifest
 #        -> upload everything else (index.html, _routes/, robots.txt, ...)
 #           with no-cache; the 404 page also gets the metadata the
-#           viewer-response function turns into its status
+#           viewer-response function turns into its status, and the Markdown
+#           pages their charset
 #        -> sync the pre-rendered route keys into the CloudFront key value
 #           store -> delete stale root files -> prune old hashed assets
 #        -> CloudFront invalidation.
@@ -94,16 +95,39 @@ s3_keys() {
 
 # The "not found" page (modules/cdn/functions/site_viewer_response.js).
 NOT_FOUND_PAGE="_routes/404.html"
+# Commit of the code that is live: content updates rebuild that one, never
+# newer code (.github/workflows/publish-content.yml).
+RELEASE_FILE="_release/commit.txt"
 
-# sync_root <extra aws s3 sync flags...>: everything but assets/, the deploy
-# manifests and the 404 page, revalidated on every load.
+# sync_text <extra aws s3 sync flags...>: the Markdown pages and llms.txt.
+# Their charset is stated because the Italian ones have accents, and plain
+# text opens in the browser instead of downloading.
+sync_text() {
+  aws s3 sync dist/ "s3://${FRONTEND_BUCKET}/" \
+    --region "${AWS_REGION}" \
+    --cache-control "no-cache" \
+    --content-type "text/plain; charset=utf-8" \
+    --exclude "*" \
+    --include "*.md" \
+    --include "llms.txt" \
+    "$@"
+}
+
+# sync_root <extra aws s3 sync flags...>: the rest, revalidated on every load.
+# Left out: assets/, the deploy manifests, the released commit, the 404 page,
+# the texts above and the lab models of a local build (media/, which the site
+# serves from the media bucket).
 sync_root() {
   aws s3 sync dist/ "s3://${FRONTEND_BUCKET}/" \
     --region "${AWS_REGION}" \
     --cache-control "no-cache" \
     --exclude "assets/*" \
     --exclude "_deploys/*" \
+    --exclude "${RELEASE_FILE}" \
     --exclude "${NOT_FOUND_PAGE}" \
+    --exclude "*.md" \
+    --exclude "llms.txt" \
+    --exclude "media/*" \
     "$@"
 }
 
@@ -282,6 +306,7 @@ echo "Uploading index.html, pre-rendered pages and other root files (no-cache)..
 # immediately. Nothing is deleted yet: pages of unpublished content still
 # have their route keys until the next step.
 sync_root
+sync_text
 upload_not_found_page
 
 echo "Syncing the pre-rendered routes into the key value store..."
@@ -289,9 +314,17 @@ sync_route_keys
 
 echo "Deleting stale root files..."
 sync_root --delete
+sync_text --delete
 
 echo "Pruning hashed assets of builds older than ${ASSET_RETENTION_DAYS} days..."
 prune_assets
+
+echo "Recording the released commit..."
+git -C "${REPO_ROOT}" rev-parse HEAD \
+  | aws s3 cp - "s3://${FRONTEND_BUCKET}/${RELEASE_FILE}" \
+    --region "${AWS_REGION}" \
+    --content-type "text/plain" \
+    --cache-control "no-cache"
 
 echo "Invalidating CloudFront cache..."
 aws cloudfront create-invalidation \

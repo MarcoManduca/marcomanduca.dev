@@ -1,0 +1,79 @@
+# Rebuild the site's pages after a content change.
+#
+# Started by AWS when a published project or article changes
+# (infra/terraform/modules/content_publish), or by hand. It rebuilds the
+# commit that is already live, recorded in the frontend bucket by
+# deploy-frontend.sh, so saving content never releases newer code from main.
+#
+# It uses the `production` environment like deploy.yml: with required
+# reviewers there, each content update waits for an approval too.
+#
+# Every action is pinned to a full commit SHA (tag in the trailing comment).
+
+name: Publish content
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with deploy.yml: one deploy at a time. GitHub keeps only the newest
+# waiting run, so a burst of saves ends in one or two rebuilds.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: publish-content-${{ github.run_id }}
+
+      - name: Find the live commit
+        id: live
+        env:
+          FRONTEND_BUCKET: ${{ vars.FRONTEND_BUCKET }}
+        run: |
+          commit="$(aws s3 cp "s3://${FRONTEND_BUCKET}/_release/commit.txt" -)"
+          if [[ ! "${commit}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::No released commit on record: run a full deploy first."
+            exit 1
+          fi
+          echo "commit=${commit}" >> "${GITHUB_OUTPUT}"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.live.outputs.commit }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Rebuild and publish the site
+        env:
+          FRONTEND_BUCKET: ${{ vars.FRONTEND_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
+          ROUTES_KVS_ARN: ${{ vars.ROUTES_KVS_ARN }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          VITE_COGNITO_AUTHORITY: ${{ vars.VITE_COGNITO_AUTHORITY }}
+          VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
+          VITE_COGNITO_REDIRECT_URI: ${{ vars.VITE_COGNITO_REDIRECT_URI }}
+          VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}
+        run: ./infra/scripts/deploy-frontend.sh
+
+      - name: Check the live site and API
+        run: ./infra/scripts/smoke-test.sh

@@ -39,3 +39,7 @@ contact_rate_limit_daily_max = 50
 # Cognito: TOTP MFA required; dev client (localhost callbacks) off in prod.
 cognito_mfa_configuration = "ON"
 enable_dev_client         = false
+
+# Rebuild the site when content changes in /admin. Needs a GitHub token in
+# TF_VAR_content_publish_github_token (infra/README.md).
+enable_content_publish = false

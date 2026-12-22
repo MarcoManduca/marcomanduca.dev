@@ -7,6 +7,7 @@
 #   storage + backend + acm ──> cdn (origins, bucket policies, certificate, aliases)
 #   backend ──> monitoring (budget, SNS alerts, CloudWatch alarms, ECR scan alerts)
 #   backend + storage + cdn ──> github_deploy (OIDC role for the deploy workflow)
+#   database + monitoring ──> content_publish (site rebuild on content changes)
 
 locals {
   ses_sender_email = "noreply@${var.domain_name}"
@@ -107,6 +108,7 @@ module "backend" {
     SES_SENDER_EMAIL        = local.ses_sender_email
     SES_RECIPIENT_EMAIL     = var.contact_email
     CORS_ORIGINS            = "https://${var.domain_name}"
+    SITE_URL                = "https://${var.domain_name}"
 
     CONTACT_RATE_LIMIT_DAILY_MAX = tostring(var.contact_rate_limit_daily_max)
   }
@@ -176,4 +178,17 @@ module "github_deploy" {
   frontend_bucket_arn = module.storage.frontend_bucket_arn
   distribution_id     = module.cdn.distribution_id
   routes_kvs_arn      = module.cdn.routes_kvs_arn
+}
+
+# Off until a GitHub token exists (infra/README.md, "Publish content
+# automatically"): without it a content change waits for the next deploy.
+module "content_publish" {
+  source = "./modules/content_publish"
+  count  = var.enable_content_publish ? 1 : 0
+
+  project_name      = var.project_name
+  github_repository = var.github_repository
+  github_token      = var.content_publish_github_token
+  stream_arns       = module.database.content_stream_arns
+  alerts_topic_arn  = module.monitoring.alerts_topic_arn
 }
