@@ -57,6 +57,7 @@ describe('renderContent', () => {
     const html = renderContent('/about-me', context())
 
     expect(html).toContain('with 7 years of experience')
+    expect(html).toContain('<h4>AI solutions</h4><ul><li>Sales assistant')
     expect(html).toContain('Business Data Analyst · AdKaora')
     expect(html).toContain('Master in AI &amp; Data Analytics for Business')
     expect(html).toContain('Databases: PostgreSQL, Oracle, DynamoDB')

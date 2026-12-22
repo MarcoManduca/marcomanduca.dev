@@ -68,6 +68,24 @@ describe('AboutMe', () => {
     expect(screen.getByText('Power BI')).toBeInTheDocument()
   })
 
+  it('groups the current job by theme, and leaves a single group untitled', () => {
+    renderWithProviders(<AboutMe />)
+
+    const current = within(document.getElementById('work-2020-11')!)
+    expect(
+      current
+        .getAllByRole('heading', { level: 4 })
+        .map(({ textContent }) => textContent),
+    ).toEqual(['AI solutions', 'Data products and engineering'])
+    const [ai, data] = current.getAllByRole('list')
+    expect(ai).toHaveTextContent('Sales assistant')
+    expect(data).toHaveTextContent('Data pipelines')
+
+    const previous = within(document.getElementById('work-2019-09')!)
+    expect(previous.queryByRole('heading', { level: 4 })).toBeNull()
+    expect(previous.getByText(/^Compliance:/)).toBeInTheDocument()
+  })
+
   it('describes each course with its facts, areas of study and official page', () => {
     renderWithProviders(<AboutMe />)
 
@@ -215,9 +233,13 @@ describe('AboutMe', () => {
   it('shows the real photo next to the bio', () => {
     renderWithProviders(<AboutMe />)
 
-    expect(
-      screen.getByRole('img', { name: 'Photo of Marco Manduca' }),
-    ).toHaveAttribute('srcset', expect.stringContaining('about-portrait-680'))
+    const photo = screen.getByRole('img', { name: 'Photo of Marco Manduca' })
+    expect(photo).toHaveAttribute(
+      'srcset',
+      expect.stringContaining('about-portrait-680'),
+    )
+    expect(photo).toHaveAttribute('fetchpriority', 'high')
+    expect(photo).not.toHaveAttribute('loading', 'lazy')
   })
 
   it('renders the CV download button', () => {

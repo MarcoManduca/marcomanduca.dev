@@ -34,8 +34,11 @@ export const home = (context) => {
 const experienceEntry = (entry) => [
   h('h3', null, `${entry.role} · ${entry.company}`),
   h('p', null, entry.period),
-  h('p', null, entry.description),
-  list(entry.highlights),
+  entry.description && h('p', null, entry.description),
+  ...entry.groups.flatMap(({ title, highlights }) => [
+    title && h('h4', null, title),
+    list(highlights),
+  ]),
 ]
 
 const certificate = ({ name, url }) => h('p', null, h('a', { href: url }, name))

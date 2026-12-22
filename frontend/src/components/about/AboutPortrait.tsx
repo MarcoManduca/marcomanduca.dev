@@ -10,7 +10,7 @@ interface AboutPortraitProps {
 }
 
 /**
- * The real photo, beside the bio: the Home card is illustrated, so this is
+ * The real photo, beside the bio and above the fold (so it loads first): the Home card is illustrated, so this is
  * where a visitor checking the CV sees the person. Framed in the same foil
  * gradient as the character card.
  *
@@ -38,8 +38,7 @@ export const AboutPortrait = ({ className }: AboutPortraitProps) => {
         alt={t('about.portraitAlt')}
         width={420}
         height={525}
-        loading="lazy"
-        decoding="async"
+        fetchPriority="high"
         className="aspect-4/5 w-full rounded-[17px] object-cover object-[center_30%] xl:absolute xl:inset-1.5 xl:aspect-auto xl:h-[calc(100%-0.75rem)] xl:w-[calc(100%-0.75rem)]"
       />
     </div>
