@@ -3,6 +3,7 @@
 #   default behavior : SPA assets from the private frontend bucket (OAC)
 #   /api/*           : FastAPI via the API Gateway HTTP API (secret header)
 #   /media/images/*  : uploaded images from the private media bucket (OAC)
+#   /media/models/*  : models of the project labs, from the same bucket
 #
 # Extras (see functions.tf / headers.tf):
 #   - SPA deep links: a viewer-request CloudFront Function on the DEFAULT
@@ -16,7 +17,7 @@
 #   - The same function 301-redirects www.<domain> to the apex.
 #   - /api/*: a viewer-request function sets x-viewer-ip (real client IP).
 #   - /media/images/*: a viewer-request function strips "/media" so the URI
-#     is the bucket key. Only images/* is readable; cv/ stays behind
+#     is the bucket key. Only images/* and models/* are readable; cv/ stays behind
 #     presigned URLs.
 
 data "aws_cloudfront_cache_policy" "caching_optimized" {
@@ -128,19 +129,25 @@ resource "aws_cloudfront_distribution" "this" {
 
   # Uploaded images: keys carry a random UUID, so they never change and can
   # be cached like the hashed SPA assets.
-  ordered_cache_behavior {
-    path_pattern               = "/media/images/*"
-    target_origin_id           = "media-s3"
-    viewer_protocol_policy     = "redirect-to-https"
-    allowed_methods            = ["GET", "HEAD"]
-    cached_methods             = ["GET", "HEAD"]
-    cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
-    compress                   = true
+  # Same for the project labs' models, whose names carry a version
+  # (tools/lab-model).
+  dynamic "ordered_cache_behavior" {
+    for_each = toset(["/media/images/*", "/media/models/*"])
 
-    function_association {
-      event_type   = "viewer-request"
-      function_arn = aws_cloudfront_function.media_viewer_request.arn
+    content {
+      path_pattern               = ordered_cache_behavior.value
+      target_origin_id           = "media-s3"
+      viewer_protocol_policy     = "redirect-to-https"
+      allowed_methods            = ["GET", "HEAD"]
+      cached_methods             = ["GET", "HEAD"]
+      cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
+      response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+      compress                   = true
+
+      function_association {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.media_viewer_request.arn
+      }
     }
   }
 
@@ -222,14 +229,17 @@ resource "aws_s3_bucket_policy" "frontend" {
   policy = data.aws_iam_policy_document.frontend_bucket.json
 }
 
-# The distribution may read the uploaded images (images/* only: the CV under
+# The distribution may read images/* and models/* only (the CV under
 # cv/ stays private, reachable only through presigned URLs), and every request
 # must use TLS. Without ListBucket a missing image is a 403, which is fine.
 data "aws_iam_policy_document" "media_bucket" {
   statement {
-    sid       = "AllowCloudFrontOACImages"
-    actions   = ["s3:GetObject"]
-    resources = ["${var.media_bucket_arn}/images/*"]
+    sid     = "AllowCloudFrontOACImages"
+    actions = ["s3:GetObject"]
+    resources = [
+      "${var.media_bucket_arn}/images/*",
+      "${var.media_bucket_arn}/models/*",
+    ]
 
     principals {
       type        = "Service"

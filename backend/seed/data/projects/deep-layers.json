@@ -156,6 +156,10 @@
   "lab": {
     "kind": "image-compare",
     "model": "resunet_nll",
+    "inference": {
+      "model_url": "/media/models/resunet-nll-v1.onnx",
+      "download_mb": 40
+    },
     "samples": [
       {
         "id": "gt01",

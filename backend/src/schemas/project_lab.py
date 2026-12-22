@@ -89,6 +89,25 @@ class LabSample(BaseModel):
     _unique_layers = field_validator("layers")(_require_unique_ids)
 
 
+class LabInference(BaseModel):
+    """The lab's model as a file visitors run in their browser.
+
+    Attributes
+    ----------
+    model_url : str
+        ONNX file under ``/media/models/`` (see ``tools/lab-model``). Only
+        the site itself: the page's CSP blocks downloads from elsewhere.
+    download_mb : int
+        Size announced before the download, runtime included.
+    """
+
+    model_url: Annotated[
+        str,
+        Field(pattern=r"^/media/models/[a-z0-9][a-z0-9.-]*\.onnx$", max_length=200),
+    ]
+    download_mb: int = Field(gt=0, le=200)
+
+
 class ProjectLab(BaseModel):
     """Interactive demo of a project, shown only when present.
 
@@ -98,12 +117,15 @@ class ProjectLab(BaseModel):
         Which demo the page embeds.
     model : str or None
         Name of the model behind the outputs, shown as a tag.
+    inference : LabInference or None
+        Lets visitors run the model on their own photo, when present.
     samples : list[LabSample]
         One to six examples, with distinct ids.
     """
 
     kind: LabKind = LabKind.IMAGE_COMPARE
     model: str | None = Field(default=None, min_length=1, max_length=64)
+    inference: LabInference | None = None
     samples: list[LabSample] = Field(min_length=1, max_length=6)
 
     _unique_samples = field_validator("samples")(_require_unique_ids)

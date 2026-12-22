@@ -22,7 +22,9 @@ locals {
     "font-src 'self' data:",
     # Inline styles are needed by KaTeX; scripts are hashed Vite bundles.
     "style-src 'self' 'unsafe-inline'",
-    "script-src 'self'",
+    # wasm-unsafe-eval: the project lab runs its model with ONNX Runtime, a
+    # WebAssembly module. It allows compiling WebAssembly, not eval() of JS.
+    "script-src 'self' 'wasm-unsafe-eval'",
     join(" ", concat(["connect-src 'self'"], var.cognito_origins, local.media_origins)),
     "object-src 'none'",
     "base-uri 'self'",

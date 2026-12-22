@@ -30,6 +30,9 @@ coverage/
 # Local-only design assets (logo versions, not built/deployed)
 frontend/design/
 
+# Lab model files (tools/lab-model exports them; production serves them from S3)
+frontend/public/media/
+
 # Local-only plans for ideas evaluated but not scheduled
 docs/future-development/
 

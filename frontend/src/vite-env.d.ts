@@ -1,5 +1,11 @@
 /// <reference types="vite/client" />
 
+/** URL of a file gzipped by the build (vite/gzipAsset.ts). */
+declare module '*?gzip' {
+  const url: string
+  export default url
+}
+
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL?: string
   readonly VITE_COGNITO_AUTHORITY?: string
