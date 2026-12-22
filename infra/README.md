@@ -312,6 +312,8 @@ and sets up sender authentication:
 
 - a custom **MAIL FROM** domain `mail.<domain>` (MX + SPF records), so SPF
   passes aligned with the From domain, not only DKIM;
+- an **SPF** record on the bare domain, `v=spf1 -all`: no server sends with
+  it as envelope sender. Extend it before giving the domain mailboxes;
 - a **DMARC** record (`_dmarc.<domain>`) with `p=quarantine` by default
   (`dmarc_policy`): mail claiming to be from the domain that passes neither
   aligned SPF nor DKIM, i.e. spoofing, goes to spam. SES is the only sender
@@ -319,7 +321,8 @@ and sets up sender authentication:
   always aligns. Aggregate reports are off unless `dmarc_report_email` is
   set; receivers only send them to another domain that authorizes it.
 
-Check after the apply: `dig +short TXT _dmarc.<domain>` and, in the SES
+Check after the apply: `dig +short TXT <domain>`,
+`dig +short TXT _dmarc.<domain>` and, in the SES
 console, the identity's custom MAIL FROM status "Success".
 
 New AWS accounts start in the **SES sandbox**: you can only send **to**
