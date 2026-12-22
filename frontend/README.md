@@ -25,7 +25,10 @@ dependency required by `react-oidc-context`; both load only with the admin
 routes. Code blocks are highlighted by a small rehype plugin
 (`utils/rehypeHighlight.ts`) on `lowlight` + `hast-util-to-text`, registering
 only the highlight.js grammars the content uses (rehype-highlight would bundle
-all 37 "common" ones); `katex` is pulled in for its CSS theme.
+all 37 "common" ones); `katex` is pulled in for its CSS theme. An
+`overrides` entry gives `rehype-katex` and `remark-math` the same version,
+since they still ask for 0.16 (GHSA-238p-pmpm-9mq7): drop it once they accept
+0.18.2 or later.
 
 ## Design
 
