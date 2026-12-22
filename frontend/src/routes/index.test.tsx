@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import type { AuthState } from '@/hooks/useAuth'
@@ -42,7 +42,10 @@ describe('AppRoutes', () => {
 
   it('lazy-loads the public detail pages', async () => {
     mockUseAuth.mockReturnValue(adminAuth)
-    renderWithProviders(<AppRoutes />, { route: '/projects/data-pipeline' })
+    // `use()` suspends inside act(): it has to be awaited to resume.
+    await act(async () => {
+      renderWithProviders(<AppRoutes />, { route: '/projects/data-pipeline' })
+    })
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Data pipeline' }),

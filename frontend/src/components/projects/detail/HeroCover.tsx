@@ -1,10 +1,11 @@
 import { areaStyle } from '@/components/projects/areaStyles'
+import { CoverTransition } from '@/components/projects/CoverTransition'
 import { ProjectCover } from '@/components/projects/ProjectCover'
 import type { Project } from '@/types'
 import { cn } from '@/utils/cn'
 
 interface HeroCoverProps {
-  project: Pick<Project, 'areas' | 'cover'>
+  project: Pick<Project, 'slug' | 'areas' | 'cover'>
 }
 
 /** The cover in the foil frame of the project's area, slightly tilted. */
@@ -18,9 +19,11 @@ export const HeroCover = ({ project }: HeroCoverProps) => {
         areaStyle(area).frame,
       )}
     >
-      <div className="aspect-4/3 overflow-hidden rounded-[17px] bg-surface">
-        <ProjectCover project={project} />
-      </div>
+      <CoverTransition slug={project.slug}>
+        <div className="aspect-4/3 overflow-hidden rounded-[17px] bg-surface">
+          <ProjectCover project={project} />
+        </div>
+      </CoverTransition>
     </div>
   )
 }

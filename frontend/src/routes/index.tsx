@@ -15,13 +15,12 @@ import { IT_PREFIX } from '@/utils/localePath'
 
 import { LanguageScope } from './LanguageScope'
 import { LearningGate } from './LearningGate'
+import { ProjectDetailRoute } from './ProjectDetailRoute'
 
 // Public detail pages pull in the markdown renderer and are rarely the entry
 // point, so they are split out too. PublicLayout wraps its outlet in a
-// Suspense boundary with a Spinner fallback.
-const ProjectDetail = lazy(() =>
-  import('@/pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail })),
-)
+// Suspense boundary with a Spinner fallback. The project page has its own
+// route component, which can also be loaded ahead of a click.
 const LearningDetail = lazy(() =>
   import('@/pages/LearningDetail').then((m) => ({
     default: m.LearningDetail,
@@ -44,7 +43,7 @@ const publicPages = (
     <Route index element={<Home />} />
     <Route path="about-me" element={<AboutMe />} />
     <Route path="projects" element={<Projects />} />
-    <Route path="projects/:slug" element={<ProjectDetail />} />
+    <Route path="projects/:slug" element={<ProjectDetailRoute />} />
     <Route element={<LearningGate />}>
       <Route path="learning" element={<Learning />} />
       <Route path="learning/:slug" element={<LearningDetail />} />

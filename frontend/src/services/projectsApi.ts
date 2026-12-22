@@ -43,6 +43,7 @@ export const projectsApi = api.injectEndpoints({
 })
 
 export const {
+  usePrefetch,
   useGetProjectsQuery,
   useGetProjectBySlugQuery,
   useCreateProjectMutation,

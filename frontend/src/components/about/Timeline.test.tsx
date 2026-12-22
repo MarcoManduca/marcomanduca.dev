@@ -1,8 +1,14 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 
 import { renderWithProviders } from '@/test/utils'
+import { supportsScrollTimeline } from '@/utils/supportsScrollTimeline'
 
 import { Timeline } from './Timeline'
+
+// Most tests cover the scripted rail: jsdom runs no CSS animation.
+vi.mock('@/utils/supportsScrollTimeline', () => ({
+  supportsScrollTimeline: vi.fn(() => false),
+}))
 
 const ENTRIES = [
   { start: '2024-01', title: 'Newest' },
@@ -41,6 +47,7 @@ const fillOf = (title: string) =>
 describe('Timeline', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.mocked(supportsScrollTimeline).mockReturnValue(false)
     vi.unstubAllGlobals()
   })
 
@@ -109,5 +116,15 @@ describe('Timeline', () => {
     act(() => observers.forEach((reflow) => reflow()))
 
     expect(fillOf('Newest')).toHaveStyle({ transform: 'scaleY(0.25)' })
+  })
+
+  it('leaves the light to CSS where it can follow the scroll', () => {
+    vi.mocked(supportsScrollTimeline).mockReturnValue(true)
+    renderTimeline('work-2022-01')
+
+    // Passed segments are simply lit; the others carry the CSS animation.
+    expect(fillOf('Newest')).not.toHaveClass('timeline-fill')
+    expect(fillOf('Middle')).toHaveClass('timeline-fill')
+    expect(fillOf('Middle')).not.toHaveAttribute('style')
   })
 })
