@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 import { Navigate, Outlet, useLocation } from 'react-router'
 
@@ -14,8 +14,10 @@ interface LanguageScopeProps {
 
 /**
  * The public pages of one language: `/it/...` are Italian, the unprefixed
- * URLs English. The UI language follows the URL, and the pages render once
- * it matches, so no page ever shows in the other language.
+ * URLs English. The UI language follows the URL, and the first page renders
+ * once it matches, so no visit starts in the other language. From then on the
+ * page stays mounted while the language changes under it: emptying it, even
+ * for an instant, would lose the scroll position.
  *
  * A visitor who lands on an English URL but prefers Italian (the last
  * language shown on this device, else the browser's) is sent to the Italian
@@ -26,7 +28,11 @@ export const LanguageScope = ({ language }: LanguageScopeProps) => {
   const { language: current, setLanguage } = useLanguage()
   const { pathname, search, hash, key } = useLocation()
   const landing = key === 'default'
-  const redirect = language === 'en' && landing && preferredLanguage() === 'it'
+  // A page has been shown: from now on only the URL decides the language.
+  const [started, setStarted] = useState(false)
+  const redirect =
+    !started && language === 'en' && landing && preferredLanguage() === 'it'
+  if (!started && !redirect && current === language) setStarted(true)
 
   // An effect, not a layout effect: react-i18next subscribes to language
   // changes in an effect of its own (inside useLanguage, so it runs first).
@@ -39,5 +45,5 @@ export const LanguageScope = ({ language }: LanguageScopeProps) => {
       <Navigate to={`${localePath(pathname, 'it')}${search}${hash}`} replace />
     )
   }
-  return current === language ? <Outlet /> : null
+  return started ? <Outlet /> : null
 }

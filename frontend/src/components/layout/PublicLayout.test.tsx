@@ -21,9 +21,11 @@ const renderLayout = (route = '/') =>
               <p>Page body</p>
               <Link to="/next">Next page</Link>
               <Link to="/next#part">Next part</Link>
+              <Link to="/it">Italiano</Link>
             </>
           }
         />
+        <Route path="/it" element={<p>Pagina</p>} />
         <Route path="/next" element={<p>Next body</p>} />
         <Route path="/broken" element={<BrokenPage />} />
       </Route>
@@ -83,6 +85,17 @@ describe('PublicLayout', () => {
 
     expect(await screen.findByText('Next body')).toBeInTheDocument()
     expect(screen.getByRole('main')).toHaveFocus()
+  })
+
+  it('keeps the page in place, without moving focus, on a language switch', async () => {
+    renderLayout()
+    const main = screen.getByRole('main')
+
+    await userEvent.click(screen.getByRole('link', { name: 'Italiano' }))
+
+    expect(await screen.findByText('Pagina')).toBeInTheDocument()
+    expect(screen.getByRole('main')).toBe(main)
+    expect(main).not.toHaveFocus()
   })
 
   it('leaves the focus to the hash target on a hash link', async () => {

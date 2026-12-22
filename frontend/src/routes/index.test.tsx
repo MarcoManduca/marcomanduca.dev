@@ -104,6 +104,23 @@ describe('AppRoutes', () => {
     expect(i18n.language).toBe('en')
   })
 
+  it('keeps the page mounted when the language switches', async () => {
+    mockUseAuth.mockReturnValue(adminAuth)
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, 'en')
+    renderWithProviders(<AppRoutes />, { route: '/contacts' })
+    await screen.findByRole('heading', { level: 1, name: 'Contacts' })
+    const main = screen.getByRole('main')
+
+    await userEvent.click(
+      screen.getAllByRole('button', { name: 'Italiano' })[0],
+    )
+    await screen.findByRole('heading', { level: 1, name: 'Contatti' })
+
+    // Same element: an emptied page would send the reader back to the top.
+    expect(screen.getByRole('main')).toBe(main)
+    localStorage.clear()
+  })
+
   it('sends a visitor who prefers Italian to the Italian page on arrival', async () => {
     mockUseAuth.mockReturnValue(adminAuth)
     localStorage.setItem(LANGUAGE_STORAGE_KEY, 'it')
