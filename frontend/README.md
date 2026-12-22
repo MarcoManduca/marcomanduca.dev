@@ -16,6 +16,7 @@ plus a protected admin panel backed by the FastAPI REST API (`/api/v1`).
 | Auth       | react-oidc-context (OIDC against AWS Cognito hosted UI), admin only |
 | Markdown   | react-markdown + lowlight (highlight.js) + remark-math/rehype-katex |
 | SEO        | react-helmet-async                                                  |
+| Lab model  | onnxruntime-web (WebGPU, WebAssembly fallback), in a worker         |
 | Fonts      | @fontsource Barlow, Barlow Condensed, JetBrains Mono (self-hosted)  |
 | Tests      | Vitest + React Testing Library + MSW (jsdom); Playwright (e2e)      |
 
@@ -122,6 +123,24 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   compares a sample's base image with a layer through a divider dragged
   across the image; its handle is a slider for the keyboard (arrows, Home,
   End) and screen readers.
+- **Lab model.** With `lab.inference` set, the lab also runs its model on the
+  visitor's photo (`LabTryIt`, `hooks/useInfraredModel.ts`). Nothing is
+  downloaded until they ask, and the photo never leaves the browser.
+  `workers/infrared.worker.ts` runs ONNX Runtime Web on WebGPU, or on
+  WebAssembly (much slower) without it, off the main thread. The runtime is
+  self-hosted, gzipped at build time (`vite/gzipAsset.ts`: CloudFront does not
+  compress files over 10 MB), and needs `'wasm-unsafe-eval'` in the CSP. See
+  `tools/lab-model/README.md` for the model file.
+- **Card to page.** Opening a project morphs its cover from the card to the
+  page with React's `<ViewTransition>` (`CoverTransition`). It needs the page
+  in the same render as the click, so `ProjectLink` loads code and data on
+  hover or focus, and `routes/ProjectDetailRoute.tsx` reads the code with
+  `use()` (`lazy()` always shows its fallback for a moment). Browsers without
+  view transitions, and reduced motion, just change page. The browser's Back
+  button is not animated: the router applies it synchronously.
+- **Timeline.** The About timeline fills with a CSS scroll-driven animation
+  (`view-timeline`), or with a scroll listener where it is unsupported
+  (`TimelineSegment`).
   Project images ship in `public/images/projects/<slug>/` and are referenced
   by path (`utils/safeUrl.ts` `safeMediaUrl`).
 - **About photo.** The Home card is illustrated, so the About page shows the
@@ -176,7 +195,8 @@ Dependency install scripts are blocked by default (npm ≥ 11.20). The
 `allowScripts` field in `package.json` records the reviewed ones as explicit
 denials, since nothing needs them: `esbuild` (binary check; the platform
 binary comes from its optional dependency), `fsevents` (prebuilt macOS
-watcher) and `msw` (copies a browser worker this project doesn't use). Allow
+watcher), `msw` (copies a browser worker this project doesn't use) and
+`protobufjs` (a version-scheme warning; comes with `onnxruntime-web`). Allow
 a new one only after reviewing its script (`npm install-scripts ls`, then
 `npm install-scripts approve <pkg>`).
 
@@ -331,6 +351,11 @@ docker run -p 8080:8080 -e BACKEND_UPSTREAM=http://backend:8000 marcomanduca-fro
   body. With JS it is never seen: `theme-init.js` adds the `js` class before
   the first paint, `index.css` hides the block, and React replaces it. When a
   page gains content worth finding, add it to its template too.
+- Every page also has a **Markdown version** at its path plus `.md`
+  (`/about-me.md`, `/it/projects/<slug>.md`; `/index.md` for the home page),
+  written from the same templates by `scripts/prerender/markdown.mjs`, and
+  `/llms.txt` indexes them for AI assistants. The backend's MCP server serves
+  `/about-me.md` as the CV.
 - `dist/_routes/404.html` is the not-found page, `noindex`. CloudFront serves
   it with a 404 status for any path that is no route of the app (see
   `infra/README.md`); an unknown project or article slug still gets the shell,

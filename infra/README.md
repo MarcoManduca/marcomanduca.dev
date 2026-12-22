@@ -10,6 +10,7 @@ development stack.
  Browser ──HTTPS──> CloudFront (marcomanduca.dev + www)               │
                          │  default ──OAC──> S3 frontend bucket (SPA) │
                          │  /media/images/* ──OAC──> S3 media bucket  │
+                         │  /media/models/* ──OAC──> S3 media bucket  │
                          │  /api/*  ──secret header──> API Gateway     │
                          └───────────────────────┬────────────────────┘
                                                  │
@@ -69,8 +70,14 @@ Design decisions:
 - **Uploaded images.** The admin uploads to the private media bucket through
   presigned PUT URLs; `/media/images/*` serves `images/*` from it through an
   OAC (a function strips the `/media` prefix, since `/images/` belongs to the
-  frontend bucket). The bucket policy only lets CloudFront read `images/*`:
-  the CV under `cv/` stays behind short-lived presigned GET URLs.
+  frontend bucket). `/media/models/*` does the same for the project labs'
+  models, uploaded by hand (`tools/lab-model/README.md`). The bucket policy
+  only lets CloudFront read `images/*` and `models/*`: the CV under `cv/`
+  stays behind short-lived presigned GET URLs.
+- **Content publishes itself (optional).** DynamoDB Streams → EventBridge
+  Pipes → a GitHub workflow that rebuilds the pre-rendered pages
+  (`modules/content_publish`, no Lambda). Off by default: see "Publish content
+  automatically".
 - **Real client IP.** A viewer-request function on `/api/*` overwrites the
   `x-viewer-ip` header with the viewer IP (client-supplied values are
   discarded); the backend rate limiter keys on it.
@@ -113,7 +120,8 @@ infra/
         ├── backend/           # ECR, Lambda + API Gateway HTTP API (throttled, access-logged), origin secret, IAM, logs
         ├── cdn/               # CloudFront distribution, edge functions + routes KVS, headers policies, OACs, bucket policies
         ├── monitoring/        # monthly budget, SNS alert topic, CloudWatch alarms, ECR scan alerts
-        └── github_deploy/     # GitHub OIDC provider + least-privilege deploy role for deploy.yml
+        ├── github_deploy/     # GitHub OIDC provider + least-privilege deploy role for deploy.yml
+        └── content_publish/   # optional: content change -> publish-content.yml (streams, pipes, alarm)
 ```
 
 ---
@@ -568,6 +576,42 @@ One-time setup:
    (`AWS_DEPLOY_ROLE_ARN`, `AWS_REGION`, `ECR_REPOSITORY_URL`,
    `FUNCTION_NAME`, `FRONTEND_BUCKET`, `DISTRIBUTION_ID`, `ROUTES_KVS_ARN`
    and the four `VITE_COGNITO_*` build settings).
+
+### Publish content automatically
+
+Without this, a project or article saved in `/admin` is on the site at once,
+but its pre-rendered page (link previews, search engines, Markdown version,
+sitemap) waits for the next frontend deploy. With it, the change starts
+`.github/workflows/publish-content.yml`, which rebuilds the site from **the
+commit that is already live** (`_release/commit.txt` in the frontend bucket),
+never from newer code on `main`.
+
+1. The workflow must be on `main`, and the frontend deployed from there at
+   least once (`deploy-frontend.sh` records the commit; it must be pushed).
+2. GitHub → Settings → Developer settings → **Fine-grained tokens**: only this
+   repository, permission **Actions: read and write**, with an expiry date.
+3. Apply, with the token in this shell only. Later applies need it too:
+
+   ```bash
+   read -rs TF_VAR_content_publish_github_token && export TF_VAR_content_publish_github_token
+   terraform apply -var enable_content_publish=true
+   ```
+
+   (or `enable_content_publish = true` in `terraform.tfvars`.) The token ends
+   up in the encrypted Terraform state and in the secret EventBridge keeps for
+   the connection.
+
+Good to know:
+
+- When the token expires, content stops publishing: the
+  `<project>-publish-*-failed` alarms email you. Create a new token and apply
+  again. A lost change is picked up by the next one, or by running the
+  workflow by hand.
+- Every version of an article starts a run, drafts included: the event does
+  not say whether the previous version was public. Project drafts do not.
+- It shares the `production` environment and the queue of `deploy.yml`: with
+  required reviewers each run waits for an approval, and as GitHub keeps one
+  waiting run, a content change can replace a deploy that is still queued.
 
 The local scripts keep working as before; a rollback
 (`IMAGE_TAG=<older-sha>`) stays a local command.
