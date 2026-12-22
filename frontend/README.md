@@ -88,10 +88,12 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   tools on hover, focus or tap; from `lg` a list of the levels alone sits
   beside the chart, and the stats box stretches to
   the height of the side quests beside it. _Side Quests_ deals
-  the published projects as a fanned deck, oldest first and numbered
-  `SQ: 01/NN`, closed by a face-down card that links to the contacts page.
-  Drag the top card away (or press ←/→ on the deck) to flip through it
-  (`useCardDeck`, poses in `utils/deckPose.ts`); a project without a cover
+  the published projects as a fanned deck: the featured one first
+  (`FEATURED_SLUG` in `hooks/useSideQuests.ts`), then oldest first, numbered
+  `SQ: 01/NN` and closed by a face-down card that links to the contacts page.
+  Drag the top card away, use the ←/→ buttons under the deck or press ←/→ on
+  it to flip through it (`useCardDeck`, poses in `utils/deckPose.ts`); if the
+  projects fail to load, an error with a retry takes its place; a project without a cover
   gets one drawn for its area.
 - **Projects.** The API returns light cards for lists (`ProjectSummary`) and
   the full project for its page (`Project`), see `types/project.ts`. A project
@@ -99,7 +101,8 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   in three colour families; the first sets the card's frame
   (`components/projects/areaStyles.ts`: build = frontend, backend, cloud;
   data; intelligence = ML, DL, AI). It also has a context. Project cards show
-  the cover, or the area art without one (`ProjectCover`). From six projects
+  the cover, or the area art without one (`ProjectCover`), and are links as a whole
+  (the title's link stretches over the card). From six projects
   up, the Projects page filters by area, context, technology and text
   (`utils/filterProjects.ts`); below that the filters stay hidden. The admin
   form edits the card, the page and
@@ -163,6 +166,7 @@ npm run test:watch        # Watch mode
 npm run test:coverage     # Coverage (v8, 80% line threshold)
 npm run test:e2e          # Playwright: main journeys on the production build
 npm run lint              # ESLint (flat config + typescript-eslint)
+npx prettier --check .    # Formatting, as CI checks it
 npm run format            # Prettier
 npm run prerender         # Write dist/_routes/** + dist/sitemap.xml (after vite build)
 ```
@@ -218,11 +222,12 @@ src/
   unprefixed paths (`/projects`, also the `x-default`), Italian under `/it`
   (`/it/projects`). The public routes are mounted once per language
   (`routes/index.tsx`) under `routes/LanguageScope.tsx`, which sets the UI
-  language from the URL and renders the pages only once it matches.
+  language from the URL and renders the first page only once it matches.
 - Internal links go through `LocaleLink` / `LocaleNavLink`
   (`components/ui/`), which keep the current language
   (`hooks/useLocalePath.ts`, `utils/localePath.ts`). The language switch
-  moves to the same page in the other language, keeping query and hash.
+  moves to the same page in the other language, keeping query, hash and
+  scroll position.
 - A visitor who lands on an English URL but prefers Italian (the last
   language shown on this device in `localStorage`, else the browser's) is
   sent to the Italian page once, on arrival; in-site navigation and Italian

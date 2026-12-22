@@ -75,8 +75,10 @@
       "deck": "mazzo di carte",
       "number": "QS: {{index}}/{{total}}",
       "current": "Carta {{index}} di {{total}}: {{title}}",
-      "hint": "Trascina la carta per sfogliare il mazzo",
-      "hintKeys": ", oppure usa le frecce sinistra e destra",
+      "hint": "Trascina la carta o usa le frecce",
+      "hintKeys": ", sullo schermo o sulla tastiera",
+      "previousCard": "Carta precedente",
+      "nextCard": "Carta successiva",
       "open": "Apri la quest",
       "code": "Codice su GitHub",
       "next": {

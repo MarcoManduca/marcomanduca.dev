@@ -11,8 +11,8 @@ export interface ProjectNeighbours {
 }
 
 /**
- * Where a project sits among the side quests (oldest first, as on the Home
- * deck), with the projects on either side. `null` for a project off the
+ * Where a project sits among the side quests (in the order of
+ * the Home deck), with the projects on either side. `null` for a project off the
  * deck, such as a draft.
  */
 export const useProjectNeighbours = (

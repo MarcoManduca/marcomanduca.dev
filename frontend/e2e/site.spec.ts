@@ -74,6 +74,41 @@ test('the language switch moves to the same page in the other language', async (
   ).toBeVisible()
 })
 
+test('switching language keeps the place on the page', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'On phones the switch sits in the menu')
+  await page.goto('/about-me')
+  await page.waitForLoadState('networkidle')
+  await page.evaluate(() => window.scrollTo(0, 800))
+
+  await page.getByRole('button', { name: 'Italiano' }).click()
+
+  await expect(page).toHaveURL('/it/about-me')
+  await expect(page.getByRole('heading', { name: 'Esperienza' })).toBeVisible()
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(700)
+})
+
+test('the side quests deck flips with its buttons', async ({ page }) => {
+  await page.goto('/')
+
+  await page.getByRole('button', { name: 'Next card' }).click()
+  await expect(page.getByText('Card 2 of 3: Portfolio site')).toBeAttached()
+
+  await page.getByRole('button', { name: 'Previous card' }).click()
+  await expect(page.getByText('Card 1 of 3: Data pipeline')).toBeAttached()
+})
+
+test('a project card opens its page from anywhere on it', async ({ page }) => {
+  await page.goto('/projects')
+
+  // The stretched link receives the click, not the text under it.
+  await page.getByText('A serverless ETL pipeline.').click({ force: true })
+
+  await expect(page).toHaveURL('/projects/data-pipeline')
+})
+
 test('the theme choice survives a reload', async ({ page, isMobile }) => {
   await page.goto('/')
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()

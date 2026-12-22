@@ -75,8 +75,10 @@
       "deck": "deck of cards",
       "number": "SQ: {{index}}/{{total}}",
       "current": "Card {{index}} of {{total}}: {{title}}",
-      "hint": "Drag the card to flip through the deck",
-      "hintKeys": ", or use the left and right arrow keys",
+      "hint": "Drag the card or use the arrows",
+      "hintKeys": ", on screen or on the keyboard",
+      "previousCard": "Previous card",
+      "nextCard": "Next card",
       "open": "Open the quest",
       "code": "Source code on GitHub",
       "next": {
