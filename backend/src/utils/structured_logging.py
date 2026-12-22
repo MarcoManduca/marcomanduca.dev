@@ -25,7 +25,8 @@ _RECORD_ATTRIBUTES = frozenset(
     | {"message", "asctime", "color_message"}
 )
 # Configured by uvicorn (plain text) before it imports the app.
-_SERVER_LOGGERS = ("uvicorn", "uvicorn.error", "uvicorn.access")
+_ACCESS_LOGGER = "uvicorn.access"
+_SERVER_LOGGERS = ("uvicorn", "uvicorn.error", _ACCESS_LOGGER)
 
 
 class JsonFormatter(logging.Formatter):
@@ -70,7 +71,8 @@ def configure_logging(level: str = "INFO") -> None:
     Idempotent: calling it again (e.g. one app per test) replaces the
     handlers instead of stacking duplicates. Uvicorn's loggers keep the
     levels uvicorn gave them and stop propagating, so no record is
-    written twice.
+    written twice. The access log stays off when uvicorn runs with
+    ``--no-access-log``: its lines carry client addresses.
 
     Parameters
     ----------
@@ -84,5 +86,8 @@ def configure_logging(level: str = "INFO") -> None:
     app_logger.setLevel(level)
     for name in _SERVER_LOGGERS:
         server_logger = logging.getLogger(name)
+        # --no-access-log is only an empty handler list: adding one undoes it.
+        if name == _ACCESS_LOGGER and not server_logger.handlers:
+            continue
         server_logger.handlers = [handler]
         server_logger.propagate = False
