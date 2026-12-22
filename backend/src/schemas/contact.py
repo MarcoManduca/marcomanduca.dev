@@ -1,6 +1,8 @@
 """Request/response models for the contact form."""
 
-from pydantic import BaseModel, Field
+from typing import Annotated
+
+from pydantic import BaseModel, Field, StringConstraints
 
 # ASCII addresses SES accepts: dot-separated RFC 5322 atoms before the "@",
 # hostname labels and an alphabetic TLD after it. Anything looser (commas,
@@ -10,6 +12,9 @@ _DOMAIN_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
 _EMAIL_PATTERN = (
     rf"^{_LOCAL_ATOM}(?:\.{_LOCAL_ATOM})*@(?:{_DOMAIN_LABEL}\.)+[A-Za-z]{{2,63}}$"
 )
+
+# Trimmed before the length checks, so a blank value counts as empty.
+_Trimmed = Annotated[str, StringConstraints(strip_whitespace=True)]
 
 
 class ContactRequest(BaseModel):
@@ -21,19 +26,19 @@ class ContactRequest(BaseModel):
     Attributes
     ----------
     name : str
-        Sender display name.
+        Sender display name, trimmed; must not be blank.
     email : str
         Sender email address (lightweight pattern validation; full
         validation happens on delivery).
     message : str
-        Message body.
+        Message body, trimmed; must not be blank.
     website : str
         Honeypot field, must stay empty for legitimate users.
     """
 
-    name: str = Field(min_length=1, max_length=120)
+    name: _Trimmed = Field(min_length=1, max_length=120)
     email: str = Field(pattern=_EMAIL_PATTERN, max_length=254)
-    message: str = Field(min_length=1, max_length=5000)
+    message: _Trimmed = Field(min_length=1, max_length=5000)
     website: str = Field(default="", max_length=254)
 
 

@@ -15,12 +15,17 @@ import { HONEYPOT_FIELD, HoneypotField } from './HoneypotField'
 /** Mirrors the backend limits (ContactRequest in backend/src/schemas/contact.py). */
 const MAX_LENGTH = { name: 120, email: 254, message: 5000 }
 
+/** A submitted field without the spaces around it, as the backend reads it. */
+const trimmed = (data: FormData, field: string): string =>
+  String(data.get(field)).trim()
+
 export const ContactForm = () => {
   const { t } = useTranslation()
   const [sendContact, { isLoading, isSuccess, isError, error }] =
     useSendContactMutation()
   const [honeypotTriggered, setHoneypotTriggered] = useState(false)
   const [consent, setConsent] = useState(false)
+  const [isBlank, setIsBlank] = useState(false)
   useUnlockOnMount('contact', isSuccess)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -34,10 +39,17 @@ export const ContactForm = () => {
       return
     }
 
+    const name = trimmed(data, 'name')
+    const message = trimmed(data, 'message')
+    // `required` accepts a field holding only spaces.
+    const blank = !name || !message
+    setIsBlank(blank)
+    if (blank) return
+
     await sendContact({
-      name: String(data.get('name')),
-      email: String(data.get('email')),
-      message: String(data.get('message')),
+      name,
+      email: trimmed(data, 'email'),
+      message,
       website: '',
     })
   }
@@ -75,9 +87,9 @@ export const ContactForm = () => {
       />
       <HoneypotField />
       <ConsentCheckbox checked={consent} onChange={setConsent} />
-      {isError && (
+      {(isBlank || isError) && (
         <p role="alert" className="rounded-lg bg-danger/15 p-4 text-danger">
-          {t(contactErrorKey(error))}
+          {t(isBlank ? 'contacts.errors.blank' : contactErrorKey(error))}
         </p>
       )}
       <Button

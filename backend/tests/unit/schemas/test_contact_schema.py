@@ -61,3 +61,25 @@ def test_contact_request_rejects_empty_message() -> None:
     # Act / Assert
     with pytest.raises(ValidationError):
         ContactRequest(name="Alice", email="alice@example.com", message="")
+
+
+@pytest.mark.parametrize("field", ["name", "message"])
+@pytest.mark.parametrize("blank", [" ", "   ", "\n\t "])
+def test_contact_request_rejects_blank_text(field: str, blank: str) -> None:
+    # Arrange
+    values = {"name": "Alice", "email": "alice@example.com", "message": "Hello!"}
+
+    # Act / Assert
+    with pytest.raises(ValidationError):
+        ContactRequest(**(values | {field: blank}))
+
+
+def test_contact_request_trims_text_before_checking_its_length() -> None:
+    # Act
+    payload = ContactRequest(
+        name=f"  {'a' * 120} ", email="alice@example.com", message="\nHello\nMarco! \n"
+    )
+
+    # Assert
+    assert payload.name == "a" * 120
+    assert payload.message == "Hello\nMarco!"

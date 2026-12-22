@@ -87,6 +87,62 @@ describe('Contacts', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(message)
   })
 
+  it.each(['Name', 'Message'])(
+    'asks for a real value when %s holds only spaces',
+    async (label) => {
+      let apiCalled = false
+      server.use(
+        http.post(`${API_URL}/contact`, () => {
+          apiCalled = true
+          return HttpResponse.json({ detail: 'ok' }, { status: 202 })
+        }),
+      )
+      renderWithProviders(<Contacts />)
+      await fillForm()
+      const field = screen.getByLabelText(label)
+      const submit = screen.getByRole('button', { name: 'Send message' })
+
+      await userEvent.clear(field)
+      await userEvent.type(field, '   ')
+      await userEvent.click(submit)
+
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Please write your name and a message',
+      )
+      expect(apiCalled).toBe(false)
+
+      await userEvent.type(field, 'Alice')
+      await userEvent.click(submit)
+
+      expect(await screen.findByRole('status')).toBeInTheDocument()
+      expect(apiCalled).toBe(true)
+    },
+  )
+
+  it('sends the fields without the spaces around them', async () => {
+    let body: unknown
+    server.use(
+      http.post(`${API_URL}/contact`, async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json({ detail: 'ok' }, { status: 202 })
+      }),
+    )
+    renderWithProviders(<Contacts />)
+
+    await userEvent.type(screen.getByLabelText('Name'), ' ')
+    await fillForm()
+    await userEvent.type(screen.getByLabelText('Message'), '  ')
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+
+    await screen.findByRole('status')
+    expect(body).toEqual({
+      name: 'Alice',
+      email: 'alice@example.com',
+      message: 'Hello Marco!',
+      website: '',
+    })
+  })
+
   it('limits the fields to what the backend accepts', () => {
     renderWithProviders(<Contacts />)
 
