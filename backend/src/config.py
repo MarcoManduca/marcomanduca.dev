@@ -65,6 +65,11 @@ class Settings(BaseSettings):
     ses_recipient_email: str = ""
 
     cors_origins: str = "http://localhost:5173"
+    # Public address of the site: links in MCP answers, and where its CV page
+    # is read from (src/mcp/profile.py).
+    site_url: str = Field(
+        default="https://marcomanduca.dev", pattern=r"^https?://\S+[^/]$"
+    )
 
     # Shared secret CloudFront injects in the X-Origin-Verify header so the
     # API Gateway HTTP API (publicly reachable) only serves requests that came

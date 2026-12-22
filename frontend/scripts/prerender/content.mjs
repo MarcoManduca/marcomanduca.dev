@@ -44,7 +44,14 @@ const DETAILS = [
   ['/learning/', 'articles', articlePage],
 ]
 
-const pageBody = (path, context) => {
+/**
+ * The elements of a page's text.
+ *
+ * @param {string} path Language-neutral path, e.g. /projects/foo
+ * @param {import('./content/elements.mjs').PageContext} context
+ * @returns {import('react').ReactElement[] | null}
+ */
+export const pageBody = (path, context) => {
   if (PAGES[path]) return PAGES[path](context)
   for (const [prefix, collection, template] of DETAILS) {
     const item = context[collection].find(
