@@ -35,6 +35,8 @@ belonging to the `Administrators` group.
   Gateway endpoint rejects requests without it (constant-time comparison).
   Only `GET /api/v1/health` is exempt: the Lambda Web Adapter readiness
   probe calls it from inside the execution environment, without the header.
+  A path with a trailing slash is a 404, not a redirect: the redirect would
+  carry the API Gateway host (`redirect_slashes=False`).
 - **Environments**: `APP_ENV=prod` (default, fail-secure) disables `/docs`,
   `/redoc` and `/openapi.json` and refuses to start while
   `ORIGIN_VERIFY_SECRET`, `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID` or

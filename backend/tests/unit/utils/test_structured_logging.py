@@ -5,6 +5,7 @@ import logging
 from collections.abc import Iterator
 
 import pytest
+import uvicorn
 
 from src.utils.structured_logging import JsonFormatter, configure_logging
 
@@ -98,7 +99,8 @@ def test_configure_logging_does_not_stack_handlers(
 def test_configure_logging_writes_uvicorn_records_once_as_json(
     app_logger: logging.Logger, capsys: pytest.CaptureFixture[str], name: str
 ) -> None:
-    # Arrange
+    # Arrange: uvicorn sets its loggers up before it imports the app.
+    uvicorn.Config("src.main:app")
     configure_logging("INFO")
     server_logger = logging.getLogger(name)
     server_logger.setLevel(logging.INFO)
@@ -112,3 +114,20 @@ def test_configure_logging_writes_uvicorn_records_once_as_json(
     entry = json.loads(lines[0])
     assert entry["logger"] == name
     assert "color_message" not in entry
+
+
+def test_configure_logging_keeps_the_access_log_off(
+    app_logger: logging.Logger, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Arrange: what the image runs, `uvicorn ... --no-access-log`.
+    uvicorn.Config("src.main:app", access_log=False)
+
+    # Act
+    configure_logging("INFO")
+    access_logger = logging.getLogger("uvicorn.access")
+    access_logger.info("203.0.113.7:0 - GET /")
+
+    # Assert: uvicorn logs requests only when this logger has a handler.
+    assert not access_logger.hasHandlers()
+    captured = capsys.readouterr()
+    assert captured.out + captured.err == ""

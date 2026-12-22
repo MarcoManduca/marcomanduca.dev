@@ -69,6 +69,9 @@ def create_app() -> FastAPI:
         docs_url="/docs" if docs_enabled else None,
         redoc_url="/redoc" if docs_enabled else None,
         openapi_url="/openapi.json" if docs_enabled else None,
+        # A redirect would be built on the Host the app sees, the API Gateway
+        # one: it would expose that endpoint and end in a 403 there.
+        redirect_slashes=False,
     )
     app.add_middleware(
         CORSMiddleware,
