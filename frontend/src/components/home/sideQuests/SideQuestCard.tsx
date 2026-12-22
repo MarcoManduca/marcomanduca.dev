@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
 import { AreaChips } from '@/components/projects/AreaChips'
+import { CoverTransition } from '@/components/projects/CoverTransition'
 import { ProjectCover } from '@/components/projects/ProjectCover'
-import { LocaleLink } from '@/components/ui/LocaleLink'
+import { ProjectLink } from '@/components/projects/ProjectLink'
 import { Tag } from '@/components/ui/Tag'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { ProjectSummary } from '@/types'
@@ -43,9 +44,11 @@ export const SideQuestCard = ({
       <h3 className="line-clamp-2 shrink-0 text-[26px] font-extrabold uppercase leading-none text-heading lg:text-[30px]">
         {localize(project.title)}
       </h3>
-      <div className="h-[120px] shrink-0 overflow-hidden rounded-xl border border-edge bg-background lg:h-[150px]">
-        <ProjectCover project={project} lazy draggable={false} />
-      </div>
+      <CoverTransition slug={project.slug}>
+        <div className="h-[120px] shrink-0 overflow-hidden rounded-xl border border-edge bg-background lg:h-[150px]">
+          <ProjectCover project={project} lazy draggable={false} />
+        </div>
+      </CoverTransition>
       <p className="line-clamp-3 shrink-0 text-sm leading-relaxed text-body">
         {localize(project.description)}
       </p>
@@ -55,14 +58,14 @@ export const SideQuestCard = ({
         ))}
       </div>
       <div className="mt-auto flex shrink-0 items-center justify-between gap-3">
-        <LocaleLink
-          to={`/projects/${project.slug}`}
+        <ProjectLink
+          slug={project.slug}
           tabIndex={tabIndex}
           draggable={false}
           className="flex min-h-11 items-center font-display text-base font-bold uppercase tracking-wider text-highlight hover:text-heading"
         >
           {t('home.sideQuests.open')} →
-        </LocaleLink>
+        </ProjectLink>
         {github && <SourceCodeLink href={github} tabIndex={tabIndex} />}
       </div>
     </div>

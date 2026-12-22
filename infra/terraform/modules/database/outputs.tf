@@ -17,3 +17,11 @@ output "table_arns" {
     ratelimit    = aws_dynamodb_table.ratelimit.arn
   }
 }
+
+output "content_stream_arns" {
+  description = "Streams of the tables whose content the site pre-renders."
+  value = {
+    projects = aws_dynamodb_table.simple["projects"].stream_arn
+    learning = aws_dynamodb_table.learning.stream_arn
+  }
+}

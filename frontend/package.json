@@ -29,6 +29,7 @@
     "lowlight": "^3.3.0",
     "mdast-util-to-string": "^4.0.0",
     "oidc-client-ts": "^3.1.0",
+    "onnxruntime-web": "^1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-helmet-async": "^3.2.0",
@@ -75,6 +76,7 @@
   "allowScripts": {
     "esbuild": false,
     "fsevents": false,
-    "msw": false
+    "msw": false,
+    "protobufjs": false
   }
 }

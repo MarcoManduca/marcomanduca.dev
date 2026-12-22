@@ -72,10 +72,20 @@ export interface LabSample {
   layers: LabLayer[]
 }
 
+/** The lab's model as a file the browser runs on the visitor's photo. */
+export interface LabInference {
+  /** Site path of the ONNX file. */
+  model_url: string
+  /** What the visitor downloads, runtime included. */
+  download_mb: number
+}
+
 /** Optional interactive demo of a project page. */
 export interface ProjectLab {
   kind: 'image-compare'
   model: string | null
+  /** Missing on labs stored before it existed. */
+  inference?: LabInference | null
   samples: LabSample[]
 }
 

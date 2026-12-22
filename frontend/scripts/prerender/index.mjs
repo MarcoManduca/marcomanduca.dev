@@ -6,7 +6,8 @@
  * languages (English at /, Italian under /it), this writes a copy of the
  * built index.html carrying that route's language, meta tags and text to
  * dist/_routes/<path>.html, plus dist/_routes/404.html and
- * dist/sitemap.xml. The CloudFront function serves those pages for the
+ * dist/sitemap.xml. Each page also gets a Markdown version for AI
+ * assistants (dist/<path>.md), indexed by dist/llms.txt. The CloudFront function serves those pages for the
  * paths the deploy lists in its key value store
  * (infra/scripts/deploy-frontend.sh), and the SPA shell otherwise.
  *
@@ -25,6 +26,7 @@ import it from '../../src/i18n/locales/it.json' with { type: 'json' }
 import { fetchCollection, fetchDetails } from './api.mjs'
 import { injectContent, renderContent } from './content.mjs'
 import { injectSeo, renderSeoTags, setHtmlLang } from './html.mjs'
+import { markdownPath, renderLlmsTxt, renderMarkdown } from './markdown.mjs'
 import {
   buildRoutes,
   NOT_FOUND_ROUTE,
@@ -50,23 +52,37 @@ const messages = { en, it }
 const routes = buildRoutes({ projects, articles, messages })
 const shell = readFileSync(resolve(DIST, 'index.html'), 'utf8')
 
+const contextFor = (language) => ({
+  ...content,
+  language,
+  copy: messages[language],
+})
+
+const write = (file, text) => {
+  const target = resolve(DIST, file)
+  mkdirSync(dirname(target), { recursive: true })
+  writeFileSync(target, text)
+}
+
 /** Write a page: the shell with its language, meta tags and text. */
 const writePage = (path, language, tags, contentPath) => {
-  const target = resolve(DIST, routeFile(path))
-  mkdirSync(dirname(target), { recursive: true })
-  const text = renderContent(contentPath, {
-    ...content,
-    language,
-    copy: messages[language],
-  })
+  const text = renderContent(contentPath, contextFor(language))
   const page = injectSeo(setHtmlLang(shell, language), tags)
-  writeFileSync(target, injectContent(page, text))
+  write(routeFile(path), injectContent(page, text))
+}
+
+/** Write a page's Markdown version, unless its content is missing. */
+const writeMarkdown = ({ path, language, alternates }) => {
+  const text = renderMarkdown(alternates.en, contextFor(language), SITE_URL)
+  if (text) write(markdownPath(path).slice(1), text)
 }
 
 for (const route of routes) {
   const tags = renderSeoTags(route.meta, SITE_URL, route.path, route)
   writePage(route.path, route.language, tags, route.alternates.en)
+  writeMarkdown(route)
 }
+write('llms.txt', renderLlmsTxt(contextFor('en'), SITE_URL))
 const notFoundTags = renderSeoTags(
   {
     title: translate(en, NOT_FOUND_ROUTE.title),
@@ -78,7 +94,7 @@ const notFoundTags = renderSeoTags(
   NOT_FOUND_ROUTE.path,
 )
 writePage(NOT_FOUND_ROUTE.path, 'en', notFoundTags, NOT_FOUND_ROUTE.path)
-writeFileSync(resolve(DIST, 'sitemap.xml'), renderSitemap(SITE_URL, routes))
+write('sitemap.xml', renderSitemap(SITE_URL, routes))
 
 console.log(
   `Pre-rendered ${routes.length} routes into dist/_routes and dist/sitemap.xml ` +

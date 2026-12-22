@@ -156,3 +156,26 @@ variable "github_repository" {
   type        = string
   default     = "MarcoManduca/marcomanduca.dev"
 }
+
+variable "enable_content_publish" {
+  description = "Rebuild the site's pages when published content changes (modules/content_publish)."
+  type        = bool
+  default     = false
+
+  validation {
+    condition     = !var.enable_content_publish || var.content_publish_github_token != ""
+    error_message = "enable_content_publish needs content_publish_github_token."
+  }
+}
+
+variable "content_publish_github_token" {
+  description = <<-EOT
+    Fine-grained GitHub token (this repository only, Actions: read and write)
+    that starts the publish-content workflow. Pass it via
+    TF_VAR_content_publish_github_token, never in a tfvars file; see
+    infra/README.md, "Publish content automatically".
+  EOT
+  type        = string
+  default     = ""
+  sensitive   = true
+}

@@ -82,8 +82,33 @@ belonging to the `Administrators` group.
 | POST | `/api/v1/contact` | public | Contact form (honeypot + rate limit) |
 | POST | `/api/v1/media/presign` | admin | Presigned S3 PUT URL (+ public `/media/…` path for images) |
 | GET | `/api/v1/media/url?key=...` | public | Presigned S3 GET URL (CV and generated image keys only) |
+| POST | `/api/v1/mcp` | public | MCP server for AI assistants (see below) |
 
 \* Authenticated administrators also see `draft`/`archived` content.
+
+### MCP server
+
+`POST /api/v1/mcp` lets AI assistants query the portfolio through the
+[Model Context Protocol](https://modelcontextprotocol.io) (Streamable HTTP,
+no authentication, read-only). It serves the stateless 2026-07-28 protocol
+and the earlier ones that start with `initialize`.
+
+| Tool | Answers with |
+|---|---|
+| `get_profile` | The CV as Markdown, read from the site's `/about-me.md` |
+| `list_projects` | Published projects, optionally of one `area` |
+| `get_project` | One project in full, by `slug` |
+
+Every tool takes a `language` (`en`, the default, or `it`). To try it from
+Claude Code:
+
+```bash
+claude mcp add --transport http marcomanduca https://marcomanduca.dev/api/v1/mcp
+```
+
+The protocol is implemented in `src/mcp/` without the official SDK, which
+would add about ten packages and their import time to each cold start.
+Requests share the API's throttling; there is no other rate limit.
 
 ### Media uploads
 
@@ -129,6 +154,7 @@ See `.env.example` for the full annotated list.
 | `SES_SENDER_EMAIL` | Verified SES sender | `noreply@marcomanduca.dev` |
 | `SES_RECIPIENT_EMAIL` | Contact form recipient (required in prod) | empty |
 | `CORS_ORIGINS` | Comma-separated origins | `http://localhost:5173` |
+| `SITE_URL` | Public address of the site, for the MCP server | `https://marcomanduca.dev` |
 | `APP_ENV` | `local` or `prod` (see Architecture) | `prod` |
 | `ORIGIN_VERIFY_SECRET` | CloudFront `X-Origin-Verify` secret (required in prod; empty disables the check locally) | empty |
 | `ORIGIN_VERIFY_SECRET_PREVIOUS` | Former secret, still accepted while a rotation propagates (see infra/README.md) | empty |

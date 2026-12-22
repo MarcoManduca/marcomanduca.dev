@@ -496,7 +496,35 @@
       "base": "Photo",
       "compare": "Compare",
       "samples": "Samples",
-      "view": "View"
+      "view": "View",
+      "tryIt": {
+        "title": "Try it on your own photo",
+        "intro": "The model runs in your browser, on your device: the photo is never uploaded. The first time it downloads about {{size}} MB.",
+        "load": "Load the model",
+        "loading": "Loading the model",
+        "starting": "Starting the model…",
+        "choose": "Choose a photo",
+        "example": "Use the example",
+        "running": "Predicting the infrared…",
+        "ready": "Model ready. Choose a photo of a painting.",
+        "done": "Predicted in {{seconds}} s on your {{backend}}.",
+        "webgpu": "graphics card",
+        "wasm": "processor",
+        "slow": "Without WebGPU the model runs on the processor: a photo can take a minute or more.",
+        "photo": "Your photo",
+        "photoAlt": "The chosen photo, cropped to 4:3",
+        "predicted": "Predicted IR",
+        "predictedAlt": "The infrared the model expects from the photo",
+        "predictedText": "How the painting should look in infrared, judging from its colours alone. Finding what the surface hides also takes a real infrared image: the difference between the two is the clue.",
+        "uncertainty": "Uncertainty",
+        "uncertaintyAlt": "Map of how unsure the model is, pixel by pixel",
+        "uncertaintyText": "The brighter a pixel, the less sure the model is of its infrared value.",
+        "errors": {
+          "load": "The model could not be loaded. Check the connection and try again.",
+          "photo": "This file cannot be read as an image. Try a JPEG or a PNG.",
+          "run": "The model stopped while reading the photo: the device may be short of memory."
+        }
+      }
     }
   },
   "projectAreas": {

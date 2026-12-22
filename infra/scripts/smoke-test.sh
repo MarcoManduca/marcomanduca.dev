@@ -36,3 +36,4 @@ check /api/v1/projects '"slug"' # reads DynamoDB, unlike the health check
 check / '<html lang="en"'
 check /it '<html lang="it"'
 check /sitemap.xml 'hreflang="it"'
+check /llms.txt '/about-me.md'

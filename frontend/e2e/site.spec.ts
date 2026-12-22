@@ -127,3 +127,35 @@ test('an unknown path shows the not-found page', async ({ page }) => {
 
   await expect(page.getByText('La pagina che cerchi non esiste.')).toBeVisible()
 })
+
+test('opening a project morphs its cover from the card to the page', async ({
+  page,
+}) => {
+  // A project without a photo: mocking requests turns the browser cache off,
+  // and Chromium 161 then skips the morph of a photo.
+  await page.goto('/projects')
+  const link = page.getByRole('link', { name: 'Portfolio site' })
+  await link.hover()
+  await page.waitForLoadState('networkidle')
+  await page.evaluate(() => {
+    const start = document.startViewTransition.bind(document)
+    document.startViewTransition = (update) => {
+      const transition = start(update)
+      void transition.ready.then(() => {
+        document.body.dataset.morphed = document
+          .getAnimations()
+          .map(({ effect }) => (effect as KeyframeEffect).pseudoElement)
+          .join(' ')
+      })
+      return transition
+    }
+  })
+
+  await link.click({ force: true })
+
+  await expect(page).toHaveURL('/projects/portfolio-site')
+  await expect(page.locator('body')).toHaveAttribute(
+    'data-morphed',
+    /::view-transition-group\(project-cover-portfolio-site\)/,
+  )
+})

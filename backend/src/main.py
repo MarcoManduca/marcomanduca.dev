@@ -15,7 +15,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from src.config import ensure_prod_settings, get_settings
-from src.routers import contact, health, learning, media, projects, technologies
+from src.routers import (
+    contact,
+    health,
+    learning,
+    mcp,
+    media,
+    projects,
+    technologies,
+)
 from src.services.errors import (
     ConflictError,
     EmailDeliveryError,
@@ -101,6 +109,7 @@ def _register_routers(app: FastAPI) -> None:
     api.include_router(technologies.router)
     api.include_router(contact.router)
     api.include_router(media.router)
+    api.include_router(mcp.router)
     app.include_router(api)
 
 

@@ -18,6 +18,10 @@ interface LabStageProps {
   onSplit: (split: number) => void
 }
 
+/** A stored image, or one the lab has just made in this tab (`blob:`). */
+const stageUrl = (src: string) =>
+  src.startsWith('blob:') ? src : safeMediaUrl(src)
+
 /** The base image with a layer revealed right of a draggable divider. */
 export const LabStage = ({ sample, layer, split, onSplit }: LabStageProps) => {
   const { t } = useTranslation()
@@ -32,13 +36,13 @@ export const LabStage = ({ sample, layer, split, onSplit }: LabStageProps) => {
       className="relative aspect-4/3 cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-edge bg-background"
     >
       <img
-        src={safeMediaUrl(sample.base.src)}
+        src={stageUrl(sample.base.src)}
         alt={localize(sample.base.alt)}
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
       />
       <img
-        src={safeMediaUrl(layer.src)}
+        src={stageUrl(layer.src)}
         alt={localize(layer.alt)}
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"

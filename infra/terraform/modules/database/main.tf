@@ -29,6 +29,11 @@ resource "aws_dynamodb_table" "simple" {
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = each.value
 
+  # Read by the publish pipes (modules/content_publish). Streams cost nothing
+  # until something reads them. Technologies are on no pre-rendered page.
+  stream_enabled   = each.key == "projects"
+  stream_view_type = each.key == "projects" ? "NEW_AND_OLD_IMAGES" : null
+
   attribute {
     name = each.value
     type = "S"
@@ -46,6 +51,9 @@ resource "aws_dynamodb_table" "learning" {
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "slug"
   range_key    = "version"
+
+  stream_enabled   = true
+  stream_view_type = "NEW_AND_OLD_IMAGES"
 
   attribute {
     name = "slug"

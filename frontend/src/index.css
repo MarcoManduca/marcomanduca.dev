@@ -294,3 +294,51 @@
     @apply uppercase;
   }
 }
+
+/*
+ * Rail of the About timeline: each segment lights up as the reading line (35%
+ * of the viewport, READING_LINE in useScrollSpy.ts) runs through it. The
+ * insets shrink the view to that line, 34px lower because the segment starts
+ * at its entry's dot: 0% when the line meets the top of the segment, 100% at
+ * its end. TimelineSegment.tsx uses it where browsers support it.
+ */
+@layer components {
+  .timeline-segment {
+    view-timeline: --timeline-segment block;
+    view-timeline-inset: calc(35% + 34px) calc(65% - 34px);
+  }
+
+  .timeline-fill {
+    animation: timeline-fill linear both;
+    animation-timeline: --timeline-segment;
+    animation-range: cover 0% cover 100%;
+  }
+
+  @keyframes timeline-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}
+
+/* A project's cover morphing between its card and its page. */
+::view-transition-group(.project-cover) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The two crops have different proportions: fill the box, never stretch. */
+::view-transition-old(.project-cover),
+::view-transition-new(.project-cover) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

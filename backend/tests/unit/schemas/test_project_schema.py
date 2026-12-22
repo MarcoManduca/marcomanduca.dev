@@ -7,6 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from src.schemas.project import ProjectCreate
+from src.schemas.project_lab import LabInference
 
 
 def _lab(**overrides: Any) -> dict[str, Any]:
@@ -200,3 +201,22 @@ def test_project_create_rejects_an_invalid_lab_id(
     # Act / Assert
     with pytest.raises(ValidationError):
         ProjectCreate(**project_payload_factory(lab=lab))
+
+
+@pytest.mark.parametrize(
+    "model_url",
+    [
+        "https://cdn.example.com/model.onnx",
+        "/media/models/../cv/cv.pdf",
+        "/media/images/projects/model.onnx",
+    ],
+)
+def test_lab_model_must_be_an_onnx_file_of_the_site(model_url: str) -> None:
+    with pytest.raises(ValidationError):
+        LabInference.model_validate({"model_url": model_url, "download_mb": 40})
+
+
+def test_lab_accepts_a_model_of_the_site() -> None:
+    inference = LabInference(model_url="/media/models/a-v1.onnx", download_mb=40)
+
+    assert inference.download_mb == 40

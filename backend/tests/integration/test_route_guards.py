@@ -11,7 +11,8 @@ from src.main import app
 
 pytestmark = pytest.mark.integration
 
-_PUBLIC_WRITES = {("POST", "/api/v1/contact")}
+# MCP is read-only, but its messages travel by POST.
+_PUBLIC_WRITES = {("POST", "/api/v1/contact"), ("POST", "/api/v1/mcp")}
 # Reads that expose admin-only data.
 _ADMIN_READS = [("GET", "/api/v1/learning/{slug}/versions")]
 # A request body that parses, so the auth dependency is what answers.

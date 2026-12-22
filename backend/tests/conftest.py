@@ -17,6 +17,7 @@ from moto import mock_aws  # noqa: E402
 
 from src.config import get_settings  # noqa: E402
 from src.main import create_app  # noqa: E402
+from src.mcp.profile import clear_profile_cache  # noqa: E402
 from src.services.contact_service import get_contact_service  # noqa: E402
 from src.services.learning_service import get_learning_service  # noqa: E402
 from src.services.media_service import get_media_service  # noqa: E402
@@ -63,6 +64,7 @@ _TEST_ENV = {
     "PRESIGN_EXPIRATION_SECONDS": "900",
     "LOG_LEVEL": "INFO",
     "CORS_ORIGINS": "http://localhost:5173",
+    "SITE_URL": "https://site.test",
 }
 
 
@@ -84,6 +86,7 @@ def _clear_caches() -> None:
     for factory in _SERVICE_FACTORIES:
         factory.cache_clear()
     reset_contact_limiter()
+    clear_profile_cache()
 
 
 @pytest.fixture

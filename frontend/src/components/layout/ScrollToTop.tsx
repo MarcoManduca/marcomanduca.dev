@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 import { useLocation } from 'react-router'
 
@@ -22,7 +22,9 @@ export const ScrollToTop = () => {
   const { pathname, hash } = useLocation()
   const { path } = splitLocale(pathname)
 
-  useEffect(() => {
+  // Before paint: a view transition measures the new page where it will be
+  // seen, so a cover off screen until the scroll would not be animated.
+  useLayoutEffect(() => {
     const id = hash.slice(1)
     if (!id || !document.getElementById(id)) window.scrollTo(0, 0)
     if (!id) return

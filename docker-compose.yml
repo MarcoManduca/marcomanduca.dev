@@ -31,6 +31,8 @@ services:
     environment:
       APP_ENV: local
       AWS_DEFAULT_REGION: eu-west-1
+      # The MCP server reads the CV page from the frontend container.
+      SITE_URL: http://frontend:8080
       # Dummy credentials: DynamoDB Local accepts anything, boto3 needs them set.
       AWS_ACCESS_KEY_ID: local
       AWS_SECRET_ACCESS_KEY: local # pragma: allowlist secret

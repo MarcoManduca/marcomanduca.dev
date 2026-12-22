@@ -8,6 +8,7 @@ import type { ProjectLab } from '@/types'
 import { LabLayerPicker } from './LabLayerPicker'
 import { LabSamplePicker } from './LabSamplePicker'
 import { LabStage } from './LabStage'
+import { LabTryIt } from './LabTryIt'
 
 interface LabSectionProps {
   lab: ProjectLab
@@ -69,6 +70,9 @@ export const LabSection = ({ lab }: LabSectionProps) => {
           />
         </div>
       </div>
+      {lab.inference && (
+        <LabTryIt inference={lab.inference} example={sample.base.src} />
+      )}
     </section>
   )
 }

@@ -496,7 +496,35 @@
       "base": "Foto",
       "compare": "Confronta",
       "samples": "Esempi",
-      "view": "Vista"
+      "view": "Vista",
+      "tryIt": {
+        "title": "Provalo su una tua foto",
+        "intro": "Il modello gira nel tuo browser, sul tuo dispositivo: la foto non viene mai caricata online. La prima volta scarica circa {{size}} MB.",
+        "load": "Carica il modello",
+        "loading": "Caricamento del modello",
+        "starting": "Avvio del modello…",
+        "choose": "Scegli una foto",
+        "example": "Usa l'esempio",
+        "running": "Previsione dell'infrarosso…",
+        "ready": "Modello pronto. Scegli la foto di un dipinto.",
+        "done": "Previsione in {{seconds}} s sulla tua {{backend}}.",
+        "webgpu": "scheda grafica",
+        "wasm": "CPU",
+        "slow": "Senza WebGPU il modello gira sulla CPU: una foto può richiedere un minuto o più.",
+        "photo": "La tua foto",
+        "photoAlt": "La foto scelta, ritagliata in 4:3",
+        "predicted": "IR previsto",
+        "predictedAlt": "L'infrarosso che il modello si aspetta dalla foto",
+        "predictedText": "Come dovrebbe apparire il dipinto all'infrarosso, giudicando solo dai colori. Per scoprire cosa nasconde la superficie serve anche un infrarosso reale: l'indizio è la differenza tra i due.",
+        "uncertainty": "Incertezza",
+        "uncertaintyAlt": "Mappa di quanto il modello è incerto, pixel per pixel",
+        "uncertaintyText": "Più un pixel è chiaro, meno il modello è sicuro del suo valore infrarosso.",
+        "errors": {
+          "load": "Non è stato possibile caricare il modello. Controlla la connessione e riprova.",
+          "photo": "Questo file non è leggibile come immagine. Prova con un JPEG o un PNG.",
+          "run": "Il modello si è fermato durante la lettura della foto: il dispositivo potrebbe avere poca memoria."
+        }
+      }
     }
   },
   "projectAreas": {

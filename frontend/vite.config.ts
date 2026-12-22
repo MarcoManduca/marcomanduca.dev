@@ -5,8 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+import { gzipAsset } from './vite/gzipAsset.ts'
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // The lab's inference worker (src/workers) loads the ONNX Runtime binary.
+  worker: { format: 'es', plugins: () => [gzipAsset()] },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -40,6 +40,14 @@ server {
         try_files $uri =404;
     }
 
+    # Text for AI assistants (scripts/prerender/markdown.mjs), readable in the
+    # browser too; deploy-frontend.sh sets the same type on S3.
+    location ~ \.(md|txt)$ {
+        types { }
+        default_type "text/plain; charset=utf-8";
+        try_files $uri =404;
+    }
+
     # Any other path with a file extension (robots.txt, images, ...) is a
     # file, never a client-side route (same rule as the CloudFront function).
     location ~ \.[^/]+$ {

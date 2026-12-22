@@ -9,6 +9,7 @@ Public, bilingual (IT/EN), SEO-optimized, with a protected admin panel.
 ```
 Browser → CloudFront ─┬─ default ────────→ S3 frontend (React SPA + pre-rendered route pages)
                       ├─ /media/images/* → S3 media (uploaded images)
+                      ├─ /media/models/* → S3 media (models the project labs run in the browser)
                       └─ /api/* ─────────→ API Gateway (HTTP API) → FastAPI (Lambda)
                                                                   → DynamoDB / S3 / Cognito / SES
 ```
@@ -33,6 +34,7 @@ Browser → CloudFront ─┬─ default ────────→ S3 frontend
 ├── backend/     # FastAPI application (routers, services, schemas, models, utils); runs on Lambda
 ├── frontend/    # React SPA (components, pages, hooks, services, store, i18n)
 ├── infra/       # Terraform modules + deployment guide
+├── tools/       # Offline tools (lab-model: Keras checkpoint to the browser's ONNX file)
 └── docker-compose.yml
 ```
 
@@ -61,6 +63,13 @@ npm run dev
 - Frontend: http://localhost:5173
 - Backend API docs: http://localhost:8000/docs
 - DynamoDB Local: http://localhost:8001
+
+## For AI assistants
+
+- `/llms.txt` indexes the pages, each also available as Markdown at its
+  address plus `.md`.
+- `/api/v1/mcp` is a read-only MCP server with the profile and the projects
+  (see [backend/README.md](backend/README.md)).
 
 ## Git hooks
 
@@ -110,7 +119,9 @@ Terraform fmt/validate, gitleaks, hadolint, shellcheck, and Trivy IaC + image
 scans.
 Deploys run from GitHub Actions (`.github/workflows/deploy.yml`, started by
 hand, keyless AWS access via OIDC) or locally with the same scripts in
-`infra/scripts`; see [infra/README.md](infra/README.md). An hourly workflow
+`infra/scripts`; see [infra/README.md](infra/README.md). Content changes can
+rebuild the pages by themselves (`.github/workflows/publish-content.yml`, off
+by default). An hourly workflow
 (`.github/workflows/uptime.yml`) checks that the live site answers.
 
 ## Documentation
