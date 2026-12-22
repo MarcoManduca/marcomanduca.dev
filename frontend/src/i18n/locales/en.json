@@ -67,7 +67,26 @@
         "biCrm": "BI & CRM"
       },
       "point": "{{name}}: level {{level}} of {{max}}",
-      "hint": "Tap a point to see its tools"
+      "level": "Lv {{level}}",
+      "scale": [
+        "1 tried",
+        "2 personal or academic projects",
+        "3 at work",
+        "4 at work, regularly and autonomously",
+        "5 main skill, for years"
+      ],
+      "tools": {
+        "programming": ["Python", "SQL", "FastAPI", "Docker"],
+        "aiMl": [
+          "LLM applications",
+          "Claude Code",
+          "TensorFlow",
+          "scikit-learn"
+        ],
+        "cloudDevops": ["AWS Lambda", "AWS Athena", "AWS Glue", "Terraform"],
+        "databases": ["PostgreSQL", "Oracle", "DynamoDB", "MongoDB"],
+        "biCrm": ["Power BI", "SAS Viya", "Tableau", "Looker Studio"]
+      }
     },
     "sideQuests": {
       "title": "Side Quests",

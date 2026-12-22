@@ -20,5 +20,8 @@ export interface Stat {
   /** Short label drawn at the end of the axis. */
   axis: string
   level: number
+  /** Every tool of the group, as on the About page. */
   skills: string[]
+  /** The few tools that stand for the group in the list. */
+  mainTools: string[]
 }

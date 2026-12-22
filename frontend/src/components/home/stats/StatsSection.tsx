@@ -2,12 +2,16 @@ import { useState } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
+import { DotList } from '@/components/ui/DotList'
 import { useStats } from '@/hooks/useStats'
 
-import { StatLevelList } from './StatLevelList'
+import { StatList } from './StatList'
 import { StatsRadar } from './StatsRadar'
 
-/** Home "Stats": the CV skill groups on a radar, with their levels. */
+/**
+ * Home "Stats": the CV skill groups on a radar, with their levels, main
+ * tools and the meaning of the scale.
+ */
 export const StatsSection = () => {
   const { t } = useTranslation()
   const stats = useStats()
@@ -37,15 +41,17 @@ export const StatsSection = () => {
           onHide={hide}
           onToggle={toggle}
         />
-        <p className="text-center text-[13px] text-muted lg:hidden">
-          {t('home.stats.hint')}
-        </p>
-        <StatLevelList
+        <StatList
           stats={stats}
           active={active}
           onShow={setActive}
           onHide={hide}
         />
+        <p className="text-center text-[13px] leading-snug text-muted">
+          <DotList
+            items={t('home.stats.scale', { returnObjects: true }) as string[]}
+          />
+        </p>
       </div>
     </section>
   )

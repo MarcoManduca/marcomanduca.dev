@@ -7,9 +7,13 @@ import {
   radarPolygon,
   type RadarPoint,
 } from '@/utils/radarGeometry'
+import { MAX_STAT_LEVEL } from '@/utils/statLevels'
 
-/** Level rings, as shares of the maximum level. */
-const RINGS = [0.25, 0.5, 0.75, 1]
+/** One ring per level, as shares of the maximum level. */
+const RINGS = Array.from(
+  { length: MAX_STAT_LEVEL },
+  (_, index) => (index + 1) / MAX_STAT_LEVEL,
+)
 
 interface RadarChartProps {
   stats: Stat[]

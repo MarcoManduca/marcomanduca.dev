@@ -13,5 +13,8 @@ export const useStats = (): Stat[] => {
     name: t(`about.skillGroups.${group}`),
     axis: t(`home.stats.axis.${group}`),
     skills: t(`about.skills.${group}`, { returnObjects: true }) as string[],
+    mainTools: t(`home.stats.tools.${group}`, {
+      returnObjects: true,
+    }) as string[],
   }))
 }

@@ -83,11 +83,12 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
 - **Stats and side quests.** Side by side from `lg`, stacked on phones.
   _Stats_ plots the five CV skill groups on a radar (`utils/radarGeometry.ts`),
   the same groups and order as the About page skills (`SKILL_GROUPS` in
-  `types/stat.ts`), with their levels in `utils/statLevels.ts`. Levels are
-  drawn (radar, pips), never printed as a score. Each point shows the group's
-  tools on hover, focus or tap; from `lg` a list of the levels alone sits
-  beside the chart, and the stats box stretches to
-  the height of the side quests beside it. _Side Quests_ deals
+  `types/stat.ts`), with their levels (1 to 5) in `utils/statLevels.ts`. The
+  scale has a stated meaning, printed under the chart (`home.stats.scale`).
+  Each point shows all the group's tools on hover, focus or tap; the list
+  under the chart shows each level with the main tools (`home.stats.tools`, a
+  subset of the CV skills). From `lg` the stats box stretches to the height of
+  the side quests beside it. _Side Quests_ deals
   the published projects as a fanned deck: the featured one first
   (`FEATURED_SLUG` in `hooks/useSideQuests.ts`), then oldest first, numbered
   `SQ: 01/NN` and closed by a face-down card that links to the contacts page.

@@ -37,7 +37,7 @@ export const StatsRadar = ({
   )
 
   return (
-    <div className="relative mx-auto aspect-6/5 w-full max-w-[360px]">
+    <div className="relative mx-auto -my-2 aspect-6/5 w-full max-w-[360px] sm:-my-5">
       <RadarChart stats={stats} points={points} active={active} />
       {points.map((point, index) => (
         <button
