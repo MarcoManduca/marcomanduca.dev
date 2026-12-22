@@ -3,7 +3,7 @@
 # inspect python:<tag>).
 
 # --- Build stage: install locked dependencies into an isolated prefix --------
-FROM python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
+FROM python:3.12.16-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS builder
 
 WORKDIR /build
 
@@ -14,7 +14,7 @@ COPY requirements.lock ./
 RUN pip install --no-cache-dir --require-hashes --prefix=/install -r requirements.lock
 
 # --- Runtime stage: slim image, non-root user, no build tooling --------------
-FROM python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
+FROM python:3.12.16-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
 
 # AWS Lambda Web Adapter: lets the unmodified Uvicorn server run on Lambda
 # behind API Gateway (HTTP API) and CloudFront: it translates the Lambda event
@@ -25,26 +25,6 @@ FROM python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee78
 COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0@sha256:17cfd08eff1dfea3f6a9a1e9c65fdac80aa4919b6085e746615530f43f57d2f1 /lambda-adapter /opt/extensions/lambda-adapter
 ENV AWS_LWA_PORT=8000
 ENV AWS_LWA_READINESS_CHECK_PATH=/api/v1/health
-
-# Debian security fixes the official python image does not ship yet:
-#   zstd    CVE-2026-124851 (uninitialized buffer read)
-#   glibc   CVE-2026-136270 (privilege escalation)
-#   openssl CVE-2026-107494, CVE-2026-124709 (QUIC denial of service)
-#   shadow  CVE-2026-150246 (local privilege escalation)
-# Upgrade only those packages, pinned for reproducible builds. Drop a package
-# once the base image includes its fix (dpkg-query -W <package> in the image),
-# and the whole layer once none is left.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade \
-        libzstd1=1.5.7+dfsg-1+deb13u1 \
-        libc6=2.41-12+deb13u6 \
-        libc-bin=2.41-12+deb13u6 \
-        libssl3t64=3.5.10-1~deb13u1 \
-        openssl=3.5.10-1~deb13u1 \
-        openssl-provider-legacy=3.5.10-1~deb13u1 \
-        login.defs=1:4.17.5-0+deb13u1 \
-        passwd=1:4.17.5-0+deb13u1 \
-    && rm -rf /var/lib/apt/lists/*
 
 RUN addgroup --system app && adduser --system --ingroup app app
 
