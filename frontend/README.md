@@ -243,7 +243,9 @@ src/
 
 `/admin` routes are wrapped by `ProtectedRoute`:
 
-1. Unauthenticated users are redirected to the Cognito hosted UI.
+1. Unauthenticated users are redirected to the Cognito hosted UI, always in
+   English (`lang` parameter, `src/services/userManager.ts`) and with the light
+   theme (`infra/terraform/modules/auth/branding.tf`).
 2. Authenticated users must belong to the **Administrators** Cognito group
    (`cognito:groups` claim); otherwise a forbidden message is shown.
 3. The Cognito access token is attached as a `Bearer` header by the RTK

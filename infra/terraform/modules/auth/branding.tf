@@ -1,9 +1,9 @@
 # Sign-in pages (password, TOTP, password reset) in the site's look.
 #
 # Cognito "managed login" replaces the classic hosted UI: same URLs and OIDC
-# flow, but with colours, corners and logo of the site, light or dark after the
-# browser's setting. It needs the Essentials feature plan, the default of new
-# pools. Cognito offers no custom fonts.
+# flow, but with colours, corners and logo of the site, always in its light
+# theme. It needs the Essentials feature plan, the default of new pools.
+# Cognito offers no custom fonts.
 #
 # The colours mirror the --theme-* tokens in frontend/src/index.css. Settings
 # left out (identity-provider buttons, page header and footer) keep Cognito's
@@ -49,7 +49,7 @@ locals {
   branding_settings = {
     categories = {
       global = {
-        colorSchemeMode = "DYNAMIC" # follows the browser, like the site
+        colorSchemeMode = "LIGHT" # the dark colours below are not shown
         pageHeader      = { enabled = false }
         pageFooter      = { enabled = false }
         spacingDensity  = "REGULAR"
@@ -144,7 +144,7 @@ locals {
     }
   }
 
-  # "DYNAMIC" shows them in both colour modes. No SVG: Cognito validates it
+  # Uploaded as "DYNAMIC", i.e. for any colour mode. No SVG: Cognito validates it
   # against a strict list of elements and rejects the site's files, so the logo
   # is a PNG rendered from frontend/public/logo/color.svg.
   branding_assets = {

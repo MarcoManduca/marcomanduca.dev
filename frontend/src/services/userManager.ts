@@ -23,4 +23,7 @@ export const userManager = new UserManager({
   redirect_uri: COGNITO_REDIRECT_URI,
   response_type: 'code',
   scope: 'openid email profile',
+  // The sign-in page is always in English. Sent every time: Cognito keeps the
+  // last language asked for in a cookie.
+  extraQueryParams: { lang: 'en' },
 })

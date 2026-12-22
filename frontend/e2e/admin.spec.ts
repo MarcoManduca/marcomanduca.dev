@@ -17,6 +17,19 @@ test('the admin area sends a visitor to the Cognito sign-in page', async ({
   expect(searchParams.get('code_challenge_method')).toBe('S256')
 })
 
+test('the sign-in page is in English, whatever the site language', async ({
+  page,
+}) => {
+  await page.goto('/it/projects')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it')
+
+  await page.goto('/admin')
+
+  await page.waitForURL(`${COGNITO.domain}/**`)
+  expect(new URL(page.url()).searchParams.get('lang')).toBe('en')
+})
+
 test('an administrator reaches the panel, and the API gets the token', async ({
   page,
 }) => {
