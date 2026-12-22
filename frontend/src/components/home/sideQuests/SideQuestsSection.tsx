@@ -1,15 +1,13 @@
-import { useId } from 'react'
-
 import { useTranslation } from 'react-i18next'
 
 import { areaStyle } from '@/components/projects/areaStyles'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { LocaleLink } from '@/components/ui/LocaleLink'
 import { Spinner } from '@/components/ui/Spinner'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useSideQuests } from '@/hooks/useSideQuests'
 import { twoDigits } from '@/utils/twoDigits'
 
-import { DeckHint } from './DeckHint'
 import { NextSideQuestCard } from './NextSideQuestCard'
 import { SideQuestCard } from './SideQuestCard'
 import { DECK_HEIGHT, SideQuestDeck, type DeckItem } from './SideQuestDeck'
@@ -24,8 +22,7 @@ const NEXT_CARD_FRAME = 'from-edge via-surface to-edge'
 export const SideQuestsSection = () => {
   const { t } = useTranslation()
   const { localize } = useLanguage()
-  const { projects, isLoading } = useSideQuests()
-  const hintId = useId()
+  const { projects, isLoading, isError, refetch } = useSideQuests()
   const total = twoDigits(projects.length)
 
   const items: DeckItem[] = [
@@ -53,7 +50,6 @@ export const SideQuestsSection = () => {
       ),
     },
   ]
-  const flippable = items.length > 1
 
   return (
     <section
@@ -74,16 +70,11 @@ export const SideQuestsSection = () => {
           {t('home.sideQuests.all')} →
         </LocaleLink>
       </div>
-      {isLoading ? (
-        <Spinner className={DECK_HEIGHT} />
-      ) : (
-        <SideQuestDeck
-          items={items}
-          labelledBy="side-quests-title"
-          describedBy={flippable ? hintId : undefined}
-        />
+      {isLoading && <Spinner className={DECK_HEIGHT} />}
+      {isError && <ErrorState onRetry={() => void refetch()} />}
+      {!isLoading && !isError && (
+        <SideQuestDeck items={items} labelledBy="side-quests-title" />
       )}
-      {!isLoading && flippable && <DeckHint id={hintId} />}
     </section>
   )
 }

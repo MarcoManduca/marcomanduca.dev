@@ -83,15 +83,18 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
 - **Stats and side quests.** Side by side from `lg`, stacked on phones.
   _Stats_ plots the five CV skill groups on a radar (`utils/radarGeometry.ts`),
   the same groups and order as the About page skills (`SKILL_GROUPS` in
-  `types/stat.ts`), with their levels in `utils/statLevels.ts`. Levels are
-  drawn (radar, pips), never printed as a score. Each point shows the group's
-  tools on hover, focus or tap; from `lg` a list of the levels alone sits
-  beside the chart, and the stats box stretches to
-  the height of the side quests beside it. _Side Quests_ deals
-  the published projects as a fanned deck, oldest first and numbered
-  `SQ: 01/NN`, closed by a face-down card that links to the contacts page.
-  Drag the top card away (or press ←/→ on the deck) to flip through it
-  (`useCardDeck`, poses in `utils/deckPose.ts`); a project without a cover
+  `types/stat.ts`), with their levels (1 to 5) in `utils/statLevels.ts`. The
+  scale has a stated meaning, printed under the chart (`home.stats.scale`).
+  Each point shows all the group's tools on hover, focus or tap; the list
+  under the chart shows each level with the main tools (`home.stats.tools`, a
+  subset of the CV skills). From `lg` the stats box stretches to the height of
+  the side quests beside it. _Side Quests_ deals
+  the published projects as a fanned deck: the featured one first
+  (`FEATURED_SLUG` in `hooks/useSideQuests.ts`), then oldest first, numbered
+  `SQ: 01/NN` and closed by a face-down card that links to the contacts page.
+  Drag the top card away, use the ←/→ buttons under the deck or press ←/→ on
+  it to flip through it (`useCardDeck`, poses in `utils/deckPose.ts`); if the
+  projects fail to load, an error with a retry takes its place; a project without a cover
   gets one drawn for its area.
 - **Projects.** The API returns light cards for lists (`ProjectSummary`) and
   the full project for its page (`Project`), see `types/project.ts`. A project
@@ -99,7 +102,8 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   in three colour families; the first sets the card's frame
   (`components/projects/areaStyles.ts`: build = frontend, backend, cloud;
   data; intelligence = ML, DL, AI). It also has a context. Project cards show
-  the cover, or the area art without one (`ProjectCover`). From six projects
+  the cover, or the area art without one (`ProjectCover`), and are links as a whole
+  (the title's link stretches over the card). From six projects
   up, the Projects page filters by area, context, technology and text
   (`utils/filterProjects.ts`); below that the filters stay hidden. The admin
   form edits the card, the page and
@@ -124,8 +128,8 @@ all 37 "common" ones); `katex` is pulled in for its CSS theme.
   real photo beside the bio (`components/about/AboutPortrait.tsx`, foil frame
   like the card). On phones it has a full-width row of its own between the
   title and the bio, like the Home card; from `sm` it floats into the bio and
-  the text wraps around it; from `xl` it has its own column, stretched to the
-  bio's height. One element, placed per breakpoint (flex, float, grid areas).
+  the text wraps around it; from `lg` it is a portrait in its own column,
+  beside the title and the bio. One element, placed per breakpoint (flex, float, grid areas).
 - **About timeline.** Every experience and education entry is a card with
   its dot on a rail (`components/about/Timeline.tsx`). A scroll-spy
   (`useScrollSpy`) lights up the entry crossing a reading line at 35% of the
@@ -163,6 +167,7 @@ npm run test:watch        # Watch mode
 npm run test:coverage     # Coverage (v8, 80% line threshold)
 npm run test:e2e          # Playwright: main journeys on the production build
 npm run lint              # ESLint (flat config + typescript-eslint)
+npx prettier --check .    # Formatting, as CI checks it
 npm run format            # Prettier
 npm run prerender         # Write dist/_routes/** + dist/sitemap.xml (after vite build)
 ```
@@ -218,11 +223,12 @@ src/
   unprefixed paths (`/projects`, also the `x-default`), Italian under `/it`
   (`/it/projects`). The public routes are mounted once per language
   (`routes/index.tsx`) under `routes/LanguageScope.tsx`, which sets the UI
-  language from the URL and renders the pages only once it matches.
+  language from the URL and renders the first page only once it matches.
 - Internal links go through `LocaleLink` / `LocaleNavLink`
   (`components/ui/`), which keep the current language
   (`hooks/useLocalePath.ts`, `utils/localePath.ts`). The language switch
-  moves to the same page in the other language, keeping query and hash.
+  moves to the same page in the other language, keeping query, hash and
+  scroll position.
 - A visitor who lands on an English URL but prefers Italian (the last
   language shown on this device in `localStorage`, else the browser's) is
   sent to the Italian page once, on arrival; in-site navigation and Italian

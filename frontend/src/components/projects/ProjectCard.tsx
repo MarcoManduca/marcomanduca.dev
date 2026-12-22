@@ -12,11 +12,12 @@ interface ProjectCardProps {
   project: ProjectSummary
 }
 
+/** A project of the list. The title's link stretches over the whole card. */
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   const { localize } = useLanguage()
 
   return (
-    <Card className="flex h-full flex-col gap-3">
+    <Card className="group relative flex h-full flex-col gap-3">
       <div className="mb-1 h-40 overflow-hidden rounded-xl border border-edge bg-background">
         <ProjectCover project={project} lazy />
       </div>
@@ -28,7 +29,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       <h2 className="text-lg font-semibold text-heading">
         <LocaleLink
           to={`/projects/${project.slug}`}
-          className="hover:text-accent-hover"
+          className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:outline-4 focus-visible:after:outline-offset-4 focus-visible:after:outline-highlight group-hover:text-accent-hover"
         >
           {localize(project.title)}
         </LocaleLink>

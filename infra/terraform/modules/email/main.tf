@@ -69,6 +69,17 @@ resource "aws_route53_record" "mail_from_spf" {
   records = ["v=spf1 include:amazonses.com -all"]
 }
 
+# No server sends with the bare domain as envelope sender (SES uses the MAIL
+# FROM above): receivers can fail anything that claims to. Extend this record
+# before giving the domain mailboxes of its own.
+resource "aws_route53_record" "apex_spf" {
+  zone_id = var.zone_id
+  name    = var.domain_name
+  type    = "TXT"
+  ttl     = 600
+  records = ["v=spf1 -all"]
+}
+
 # Relaxed alignment (the default): mail.<domain> aligns with <domain> for SPF.
 resource "aws_route53_record" "dmarc" {
   zone_id = var.zone_id

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { ArticleCard } from '@/components/learning/ArticleCard'
 import { Seo } from '@/components/seo/Seo'
+import { ErrorState } from '@/components/ui/ErrorState'
 import { Select } from '@/components/ui/Select'
 import { Spinner } from '@/components/ui/Spinner'
 import { useGetArticlesQuery } from '@/services/learningApi'
@@ -11,7 +12,7 @@ import { LEARNING_CATEGORIES } from '@/types'
 
 export const Learning = () => {
   const { t } = useTranslation()
-  const { data, isLoading, isError } = useGetArticlesQuery()
+  const { data, isLoading, isError, refetch } = useGetArticlesQuery()
   const [category, setCategory] = useState('')
 
   const categoryOptions = [
@@ -42,8 +43,8 @@ export const Learning = () => {
           onChange={(e) => setCategory(e.target.value)}
         />
       </div>
-      {isLoading && <Spinner />}
-      {isError && <p className="mt-8 text-danger">{t('common.error')}</p>}
+      {isLoading && <Spinner className="min-h-screen" />}
+      {isError && !data && <ErrorState onRetry={() => void refetch()} />}
       {data && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {filtered.map((article) => (

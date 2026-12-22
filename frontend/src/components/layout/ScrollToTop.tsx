@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 
 import { useLocation } from 'react-router'
 
+import { splitLocale } from '@/utils/localePath'
 import { whenElementAppears } from '@/utils/whenElementAppears'
 
 /** How long a hash target may take to render (lazy page + API data). */
@@ -11,6 +12,7 @@ const READER_EVENTS = ['wheel', 'touchstart', 'keydown'] as const
 
 /**
  * Reset the scroll position on route changes, like a full page load would.
+ * The same page in the other language keeps its scroll position.
  *
  * When the URL carries a hash (e.g. `/projects/deep-layers#lab`) the matching
  * element is scrolled into view instead, also when it only renders after the
@@ -18,6 +20,7 @@ const READER_EVENTS = ['wheel', 'touchstart', 'keydown'] as const
  */
 export const ScrollToTop = () => {
   const { pathname, hash } = useLocation()
+  const { path } = splitLocale(pathname)
 
   useEffect(() => {
     const id = hash.slice(1)
@@ -36,9 +39,9 @@ export const ScrollToTop = () => {
       cancel()
       READER_EVENTS.forEach((type) => window.removeEventListener(type, cancel))
     }
-    // Only a pathname change is a new page; hash-only changes are in-page.
+    // Only a path change is a new page; hash-only changes are in-page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname])
+  }, [path])
 
   return null
 }

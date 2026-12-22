@@ -67,7 +67,26 @@
         "biCrm": "BI & CRM"
       },
       "point": "{{name}}: level {{level}} of {{max}}",
-      "hint": "Tap a point to see its tools"
+      "level": "Lv {{level}}",
+      "scale": [
+        "1 tried",
+        "2 personal or academic projects",
+        "3 at work",
+        "4 at work, regularly and autonomously",
+        "5 main skill, for years"
+      ],
+      "tools": {
+        "programming": ["Python", "SQL", "FastAPI", "Docker"],
+        "aiMl": [
+          "LLM applications",
+          "Claude Code",
+          "TensorFlow",
+          "scikit-learn"
+        ],
+        "cloudDevops": ["AWS Lambda", "AWS Athena", "AWS Glue", "Terraform"],
+        "databases": ["PostgreSQL", "Oracle", "DynamoDB", "MongoDB"],
+        "biCrm": ["Power BI", "SAS Viya", "Tableau", "Looker Studio"]
+      }
     },
     "sideQuests": {
       "title": "Side Quests",
@@ -75,8 +94,10 @@
       "deck": "deck of cards",
       "number": "SQ: {{index}}/{{total}}",
       "current": "Card {{index}} of {{total}}: {{title}}",
-      "hint": "Drag the card to flip through the deck",
-      "hintKeys": ", or use the left and right arrow keys",
+      "hint": "Drag the card or use the arrows",
+      "hintKeys": ", on screen or on the keyboard",
+      "previousCard": "Previous card",
+      "nextCard": "Next card",
       "open": "Open the quest",
       "code": "Source code on GitHub",
       "next": {
@@ -181,16 +202,26 @@
         "period": "November 2020 — Present",
         "role": "Business Data Analyst",
         "company": "AdKaora (Mondadori Digital)",
-        "description": "AI solutions for business teams, data products and engineering:",
-        "highlights": [
-          "Sales assistant: built a tool that retrieves client history and figures from email, Slack, Notion and Power BI, designed to save sales hours of manual searching.",
-          "Ad creative generation: built a workflow that turns briefs and web research into copy and images with CTAs for performance campaigns, to replace manual Canva work.",
-          "AI Semantic Layer: defined the knowledge base for an AI skill that queries Athena.",
-          "Publisher revenue platform: designed the data layer behind the charts of a web product that lets publishers monitor their revenue.",
-          "Applications and workflows: build web applications and workflows with Claude Code, with infrastructure managed in Terraform.",
-          "Data pipelines: automated ETL on AWS (S3, Athena, Lambda, Glue), with extraction and validation of data from digital platform APIs.",
-          "Analytics and reporting: Python and SQL analyses (anomaly detection, trends) and Power BI dashboards on campaign KPIs for technical and business stakeholders.",
-          "Data governance: documentation of processes, business metrics and BI team standards."
+        "description": "",
+        "groups": [
+          {
+            "title": "AI solutions",
+            "highlights": [
+              "Sales assistant: built a tool that retrieves client history and figures from email, Slack, Notion and Power BI, designed to save sales hours of manual searching.",
+              "Ad creative generation: built a workflow that turns briefs and web research into copy and images with CTAs for performance campaigns, to replace manual Canva work.",
+              "AI Semantic Layer: defined the knowledge base for an AI skill that queries Athena."
+            ]
+          },
+          {
+            "title": "Data products and engineering",
+            "highlights": [
+              "Publisher revenue platform: designed the data layer behind the charts of a web product that lets publishers monitor their revenue.",
+              "Applications and workflows: build web applications and workflows with Claude Code, with infrastructure managed in Terraform.",
+              "Data pipelines: automated ETL on AWS (S3, Athena, Lambda, Glue), with extraction and validation of data from digital platform APIs.",
+              "Analytics and reporting: Python and SQL analyses (anomaly detection, trends) and Power BI dashboards on campaign KPIs for technical and business stakeholders.",
+              "Data governance: documentation of processes, business metrics and BI team standards."
+            ]
+          }
         ],
         "quest": {
           "guild": "AdKaora (Mondadori Digital)",
@@ -206,9 +237,14 @@
         "role": "Business Intelligence Consultant",
         "company": "InfoEdge (Lutech)",
         "description": "SAS consultant at UniCredit Services:",
-        "highlights": [
-          "Reporting: developed and maintained SAS Viya reports, covering back-end and front-end data management, for business users' operational dashboards.",
-          "Compliance: led a cross-functional project to monitor report access, ensuring GDPR compliance and data quality."
+        "groups": [
+          {
+            "title": "",
+            "highlights": [
+              "Reporting: developed and maintained SAS Viya reports, covering back-end and front-end data management, for business users' operational dashboards.",
+              "Compliance: led a cross-functional project to monitor report access, ensuring GDPR compliance and data quality."
+            ]
+          }
         ],
         "quest": {
           "guild": "InfoEdge (Lutech) · UniCredit Services"

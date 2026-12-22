@@ -15,17 +15,17 @@ const LANGUAGES: { code: Language; flag: string }[] = [
 
 export const LanguageSwitcher = () => {
   const { t } = useTranslation()
-  const { language, setLanguage } = useLanguage()
+  const { language } = useLanguage()
   const dispatch = useAppDispatch()
   const { pathname, search, hash } = useLocation()
   const navigate = useNavigate()
 
-  // Each language has its own URLs: move to this page in the other one.
+  // Each language has its own URLs: move to this page in the other one, and
+  // the UI language follows the URL (routes/LanguageScope).
   const handleSelect = (code: Language) => {
     if (code === language) return
     const { path } = splitLocale(pathname)
     navigate(`${localePath(path, code)}${search}${hash}`)
-    setLanguage(code)
     dispatch(unlock('polyglot'))
   }
 

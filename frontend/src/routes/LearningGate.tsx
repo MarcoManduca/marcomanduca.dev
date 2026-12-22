@@ -20,7 +20,7 @@ export const LearningGate = () => {
   const slug = (english ?? italian)?.params.slug
   useGetArticleBySlugQuery(slug ?? skipToken)
 
-  if (isLoading) return <Spinner />
+  if (isLoading) return <Spinner className="min-h-screen" />
   if (isError) return <ErrorState onRetry={() => void refetch()} />
   return isOpen ? <Outlet /> : <NotFound />
 }

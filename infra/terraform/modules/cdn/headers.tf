@@ -36,8 +36,6 @@ locals {
     "geolocation=()",
     "payment=()",
     "usb=()",
-    "interest-cohort=()",
-    "browsing-topics=()",
   ])
 }
 

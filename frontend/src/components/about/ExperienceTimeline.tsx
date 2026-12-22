@@ -1,5 +1,6 @@
 import type { QuestDetails } from '@/types'
 
+import { HighlightGroup, type HighlightGroupProps } from './HighlightGroup'
 import { Timeline } from './Timeline'
 
 export interface ExperienceEntry {
@@ -13,7 +14,8 @@ export interface ExperienceEntry {
   role: string
   company: string
   description: string
-  highlights: string[]
+  /** What was done, by theme; a single group may go untitled. */
+  groups: HighlightGroupProps[]
 }
 
 interface ExperienceTimelineProps {
@@ -22,13 +24,13 @@ interface ExperienceTimelineProps {
   activeAnchor: string | null
 }
 
-/** Timeline of work experience, each card with bullet highlights. */
+/** Timeline of work experience, each card with its grouped highlights. */
 export const ExperienceTimeline = ({
   entries,
   activeAnchor,
 }: ExperienceTimelineProps) => (
   <Timeline kind="work" entries={entries} activeAnchor={activeAnchor}>
-    {({ period, role, company, description, highlights }) => (
+    {({ period, role, company, description, groups }) => (
       <>
         <div className="text-left">
           <p className="font-mono text-xs text-muted">{period}</p>
@@ -37,13 +39,9 @@ export const ExperienceTimeline = ({
           </h3>
         </div>
         {description && <p className="mt-2 text-sm">{description}</p>}
-        {highlights.length > 0 && (
-          <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-body marker:text-highlight">
-            {highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-        )}
+        {groups.map((group) => (
+          <HighlightGroup key={group.title} {...group} />
+        ))}
       </>
     )}
   </Timeline>

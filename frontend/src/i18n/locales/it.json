@@ -67,7 +67,26 @@
         "biCrm": "BI & CRM"
       },
       "point": "{{name}}: livello {{level}} su {{max}}",
-      "hint": "Tocca un punto per vedere gli strumenti"
+      "level": "Lv {{level}}",
+      "scale": [
+        "1 provato",
+        "2 progetti personali o accademici",
+        "3 al lavoro",
+        "4 al lavoro, con continuità e in autonomia",
+        "5 competenza principale, da anni"
+      ],
+      "tools": {
+        "programming": ["Python", "SQL", "FastAPI", "Docker"],
+        "aiMl": [
+          "Applicazioni LLM",
+          "Claude Code",
+          "TensorFlow",
+          "scikit-learn"
+        ],
+        "cloudDevops": ["AWS Lambda", "AWS Athena", "AWS Glue", "Terraform"],
+        "databases": ["PostgreSQL", "Oracle", "DynamoDB", "MongoDB"],
+        "biCrm": ["Power BI", "SAS Viya", "Tableau", "Looker Studio"]
+      }
     },
     "sideQuests": {
       "title": "Quest secondarie",
@@ -75,8 +94,10 @@
       "deck": "mazzo di carte",
       "number": "QS: {{index}}/{{total}}",
       "current": "Carta {{index}} di {{total}}: {{title}}",
-      "hint": "Trascina la carta per sfogliare il mazzo",
-      "hintKeys": ", oppure usa le frecce sinistra e destra",
+      "hint": "Trascina la carta o usa le frecce",
+      "hintKeys": ", sullo schermo o sulla tastiera",
+      "previousCard": "Carta precedente",
+      "nextCard": "Carta successiva",
       "open": "Apri la quest",
       "code": "Codice su GitHub",
       "next": {
@@ -181,16 +202,26 @@
         "period": "Novembre 2020 — Oggi",
         "role": "Business Data Analyst",
         "company": "AdKaora (Mondadori Digital)",
-        "description": "Soluzioni AI per i team di business, data product ed engineering:",
-        "highlights": [
-          "Sales assistant: ho realizzato uno strumento che recupera storico e numeri dei clienti da email, Slack, Notion e Power BI, pensato per far risparmiare al team sales ore di ricerca manuale.",
-          "Generazione di creatività: ho realizzato un workflow che trasforma brief e ricerche web in copy e immagini con CTA per campagne performance, per sostituire il lavoro manuale su Canva.",
-          "AI Semantic Layer: ho definito la knowledge base di una skill AI che interroga Athena.",
-          "Piattaforma revenue per i publisher: ho progettato il data layer dietro i grafici di un prodotto web che permette ai publisher di monitorare i propri ricavi.",
-          "Applicazioni e workflow: sviluppo applicazioni web e workflow con Claude Code, con infrastruttura gestita in Terraform.",
-          "Data pipeline: ETL automatizzate su AWS (S3, Athena, Lambda, Glue), con estrazione e validazione dei dati dalle API delle piattaforme digitali.",
-          "Analisi e reporting: analisi in Python e SQL (anomaly detection, trend) e dashboard Power BI sui KPI di campagna per stakeholder tecnici e di business.",
-          "Data governance: documentazione dei processi, delle metriche di business e degli standard del team BI."
+        "description": "",
+        "groups": [
+          {
+            "title": "Soluzioni AI",
+            "highlights": [
+              "Sales assistant: ho realizzato uno strumento che recupera storico e numeri dei clienti da email, Slack, Notion e Power BI, pensato per far risparmiare al team sales ore di ricerca manuale.",
+              "Generazione di creatività: ho realizzato un workflow che trasforma brief e ricerche web in copy e immagini con CTA per campagne performance, per sostituire il lavoro manuale su Canva.",
+              "AI Semantic Layer: ho definito la knowledge base di una skill AI che interroga Athena."
+            ]
+          },
+          {
+            "title": "Data product ed engineering",
+            "highlights": [
+              "Piattaforma revenue per i publisher: ho progettato il data layer dietro i grafici di un prodotto web che permette ai publisher di monitorare i propri ricavi.",
+              "Applicazioni e workflow: sviluppo applicazioni web e workflow con Claude Code, con infrastruttura gestita in Terraform.",
+              "Data pipeline: ETL automatizzate su AWS (S3, Athena, Lambda, Glue), con estrazione e validazione dei dati dalle API delle piattaforme digitali.",
+              "Analisi e reporting: analisi in Python e SQL (anomaly detection, trend) e dashboard Power BI sui KPI di campagna per stakeholder tecnici e di business.",
+              "Data governance: documentazione dei processi, delle metriche di business e degli standard del team BI."
+            ]
+          }
         ],
         "quest": {
           "guild": "AdKaora (Mondadori Digital)",
@@ -206,9 +237,14 @@
         "role": "Business Intelligence Consultant",
         "company": "InfoEdge (Lutech)",
         "description": "Consulente SAS presso UniCredit Services:",
-        "highlights": [
-          "Reporting: ho sviluppato e mantenuto report SAS Viya, con gestione dati back-end e front-end, per le dashboard operative degli utenti di business.",
-          "Compliance: ho guidato un progetto cross-funzionale per monitorare gli accessi ai report, garantendo conformità GDPR e qualità del dato."
+        "groups": [
+          {
+            "title": "",
+            "highlights": [
+              "Reporting: ho sviluppato e mantenuto report SAS Viya, con gestione dati back-end e front-end, per le dashboard operative degli utenti di business.",
+              "Compliance: ho guidato un progetto cross-funzionale per monitorare gli accessi ai report, garantendo conformità GDPR e qualità del dato."
+            ]
+          }
         ],
         "quest": {
           "guild": "InfoEdge (Lutech) · UniCredit Services"

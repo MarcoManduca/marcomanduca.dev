@@ -29,9 +29,11 @@ const Pages = () => (
           <>
             <Link to="/anchored#section">Anchored page</Link>
             <Link to="/late#lab">Late page</Link>
+            <Link to="/it/next">Italiano</Link>
           </>
         }
       />
+      <Route path="/it/next" element={<p>Pagina</p>} />
       <Route path="/anchored" element={<h2 id="section">Section</h2>} />
       <Route path="/late" element={<LateSection />} />
     </Routes>
@@ -51,6 +53,16 @@ describe('ScrollToTop', () => {
     await userEvent.click(screen.getByRole('link', { name: 'Next page' }))
 
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+  })
+
+  it('keeps the scroll position when only the language changes', async () => {
+    renderWithProviders(<Pages />, { route: '/next' })
+    vi.mocked(window.scrollTo).mockClear()
+
+    await userEvent.click(screen.getByRole('link', { name: 'Italiano' }))
+
+    expect(screen.getByText('Pagina')).toBeInTheDocument()
+    expect(window.scrollTo).not.toHaveBeenCalled()
   })
 
   it('scrolls the hash target into view instead of jumping to the top', async () => {

@@ -1,7 +1,8 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 
+import { FEATURED_SLUG } from '@/hooks/useSideQuests'
 import { projectSummariesFixture } from '@/test/mocks/fixtures'
 import { API_URL } from '@/test/mocks/handlers'
 import { server } from '@/test/mocks/server'
@@ -107,20 +108,65 @@ describe('SideQuestsSection', () => {
     expect(screen.queryByText('SQ: 03/03')).not.toBeInTheDocument()
   })
 
-  it('still offers the face-down card when projects fail to load', async () => {
+  it('opens the deck with the featured project, whatever its age', async () => {
     server.use(
       http.get(`${API_URL}/projects`, () =>
-        HttpResponse.json({ detail: 'down' }, { status: 500 }),
+        HttpResponse.json([
+          ...projectSummariesFixture,
+          {
+            ...projectSummariesFixture[0],
+            slug: FEATURED_SLUG,
+            title: { it: 'In evidenza', en: 'Featured' },
+            created_at: '2026-12-01T09:00:00Z',
+          },
+        ]),
       ),
     )
+    renderWithProviders(<SideQuestsSection />)
+
+    expect(await screen.findByText('Card 1 of 4: Featured')).toBeInTheDocument()
+    expect(within(topCard()).getByText('SQ: 01/03')).toBeInTheDocument()
+  })
+
+  it('flips through the deck with the buttons, without dragging', async () => {
+    renderWithProviders(<SideQuestsSection />)
+    await screen.findByText('SQ: 01/02')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Next card' }))
+    expect(
+      await screen.findByText('Card 2 of 3: Portfolio site'),
+    ).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Previous card' }))
+    expect(screen.getByText('Card 1 of 3: Data pipeline')).toBeInTheDocument()
+  })
+
+  it('has no buttons when the face-down card is the only one', async () => {
+    server.use(http.get(`${API_URL}/projects`, () => HttpResponse.json([])))
     renderWithProviders(<SideQuestsSection />)
 
     expect(
       await screen.findByText('Card 1 of 1: [Next side quest]'),
     ).toBeInTheDocument()
-    expect(screen.queryByText(/^SQ:/)).not.toBeInTheDocument()
-    expect(
-      screen.queryByText('Drag the card to flip through the deck'),
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('says when projects fail to load and deals them on retry', async () => {
+    server.use(
+      http.get(
+        `${API_URL}/projects`,
+        () => HttpResponse.json({ detail: 'down' }, { status: 500 }),
+        { once: true },
+      ),
+    )
+    renderWithProviders(<SideQuestsSection />)
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.queryByText('[Next side quest]')).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
+
+    expect(await screen.findByText('SQ: 01/02')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })
