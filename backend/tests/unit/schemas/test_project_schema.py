@@ -7,7 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from src.schemas.project import ProjectCreate
-from src.schemas.project_lab import LabInference
+from src.schemas.project_lab import LabInference, LabModel
 
 
 def _lab(**overrides: Any) -> dict[str, Any]:
@@ -213,10 +213,35 @@ def test_project_create_rejects_an_invalid_lab_id(
 )
 def test_lab_model_must_be_an_onnx_file_of_the_site(model_url: str) -> None:
     with pytest.raises(ValidationError):
-        LabInference.model_validate({"model_url": model_url, "download_mb": 40})
+        LabModel.model_validate(
+            {"name": "unet", "model_url": model_url, "download_mb": 40}
+        )
 
 
-def test_lab_accepts_a_model_of_the_site() -> None:
-    inference = LabInference(model_url="/media/models/a-v1.onnx", download_mb=40)
+def _model(name: str) -> dict[str, Any]:
+    return {"name": name, "model_url": "/media/models/a-v1.onnx", "download_mb": 40}
 
-    assert inference.download_mb == 40
+
+def test_lab_offers_several_models() -> None:
+    inference = LabInference.model_validate(
+        {"models": [_model("unet_nll") | {"uncertainty": True}, _model("unet")]}
+    )
+
+    assert [(m.name, m.uncertainty) for m in inference.models] == [
+        ("unet_nll", True),
+        ("unet", False),
+    ]
+
+
+def test_lab_rejects_two_models_with_the_same_name() -> None:
+    with pytest.raises(ValidationError, match="unique"):
+        LabInference.model_validate({"models": [_model("unet"), _model("unet")]})
+
+
+def test_lab_reads_the_single_model_of_older_projects() -> None:
+    inference = LabInference.model_validate(
+        {"model_url": "/media/models/resunet-nll-v1.onnx", "download_mb": 40}
+    )
+
+    assert [m.name for m in inference.models] == ["resunet-nll-v1"]
+    assert inference.models[0].uncertainty
