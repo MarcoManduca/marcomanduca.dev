@@ -4,8 +4,8 @@
     "en": "Child Well-being"
   },
   "description": {
-    "it": "Analisi strutturale del benessere dei minori e della spesa pubblica in 16 paesi OCSE europei: preserva la natura ordinale degli indicatori con i Partially Ordered Sets (POSet) invece di ridurli a un indice composito.",
-    "en": "Structural analysis of child well-being and public spending across 16 European OECD countries, preserving the ordinal nature of the indicators with Partially Ordered Sets (POSets) instead of collapsing them into a single composite score."
+    "it": "Benessere dei minori e spesa pubblica in 16 paesi OCSE europei, confrontati con i POSet e non con un indice composito.",
+    "en": "Child well-being and public spending in 16 European OECD countries, compared with POSets, not with one composite score."
   },
   "areas": [
     "data"
@@ -15,8 +15,8 @@
     {
       "value": "16",
       "label": {
-        "it": "paesi OCSE",
-        "en": "OECD countries"
+        "it": "paesi OCSE europei",
+        "en": "European OECD countries"
       }
     },
     {
@@ -27,10 +27,10 @@
       }
     },
     {
-      "value": "2015–18",
+      "value": "2",
       "label": {
-        "it": "confronto",
-        "en": "comparison"
+        "it": "anni a confronto, 2015 e 2018",
+        "en": "years compared, 2015 and 2018"
       }
     }
   ],
@@ -44,8 +44,8 @@
   ],
   "brief": {
     "objective": {
-      "it": "Confrontare benessere dei minori e spesa pubblica in 16 paesi OCSE senza ridurre gli indicatori a un unico punteggio.",
-      "en": "Compare child well-being and public spending across 16 OECD countries without collapsing the indicators into a single score."
+      "it": "Confrontare benessere dei minori e spesa pubblica in 16 paesi OCSE europei senza ridurre gli indicatori a un unico punteggio.",
+      "en": "Compare child well-being and public spending across 16 European OECD countries without collapsing the indicators into a single score."
     },
     "boss": {
       "it": "Indicatori ordinali e con valori mancanti: ogni indice composito impone classifiche artificiali.",

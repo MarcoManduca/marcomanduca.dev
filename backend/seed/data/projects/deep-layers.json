@@ -4,8 +4,8 @@
     "en": "Deep Layers"
   },
   "description": {
-    "it": "Una rete impara a prevedere l'infrarosso di un dipinto partendo dalla sua foto a colori: dove l'IR reale si discosta dalla previsione, affiora ciò che la superficie non mostra.",
-    "en": "A network learns to predict a painting's infrared from its colour photo: wherever the real IR departs from the prediction, what the surface hides comes to light."
+    "it": "Una rete prevede l'infrarosso di un dipinto dalla sua foto a colori: dove l'IR reale se ne discosta, affiora ciò che è nascosto.",
+    "en": "A network predicts a painting's infrared from its colour photo: where the real IR differs, what lies beneath comes to light."
   },
   "areas": [
     "ml",
@@ -70,8 +70,8 @@
     }
   },
   "content_markdown": {
-    "it": "## Il problema\n\nLa riflettografia infrarossa è uno strumento standard e non invasivo del restauro: rivela disegni preparatori, pentimenti e altre anomalie sotto lo strato visibile. Leggere le differenze tra visibile e infrarosso, però, richiede tempo e occhi esperti.\n\nInvece di analizzare direttamente l'IR, la pipeline impara la corrispondenza RGB → IR da coppie di immagini e studia il **residuo** tra l'IR osservato e quello previsto.\n\n## Approccio\n\nOgni architettura è un encoder–decoder completamente convoluzionale che accetta immagini di qualsiasi dimensione. Due famiglie a confronto:\n\n- **Deterministica** — `(H, W, 3) → (H, W, 1)`: un valore IR per pixel. U-Net, ResUNet, Attention U-Net, U-Net residua, U-Net v2, Restormer, varianti dilatate, EfficientNet-UNet.\n- **Eteroschedastica** — `(H, W, 3) → (H, W, 2)`: un valore IR e un'incertezza per pixel. Le stesse reti con una seconda uscita, addestrate con una NLL di Laplace.\n\n![Albero dei 15 modelli: un'unica U-Net, una componente variata alla volta, con uscita deterministica ed eteroschedastica](/images/projects/deep-layers/model-tree.svg)\n\nLa ricetta di addestramento è la stessa per tutti: GroupNorm, inizializzazione He, perdita Charbonnier + MS-SSIM, Adam con early stopping, e una suddivisione per opera che impedisce a uno stesso dipinto di finire sia nel training sia nella validazione.\n\n## Segnali e valutazione\n\nTutti i segnali partono dal residuo tra IR reale e IR previsto:\n\n- `raw_delta` — la differenza tra IR reale e previsto;\n- `structural_delta` — solo la parte strutturale della SSIM locale;\n- `|z|` — il residuo diviso per l'incertezza prevista dal modello;\n- `structural_z` — il segnale strutturale normalizzato per l'incertezza.\n\nLe mappe sono confrontate con tre maschere disegnate a mano: l'AUC fa da classifica principale, affiancata da average precision e lift; per i modelli con incertezza si misura anche la calibrazione.\n\n![AUC delle architetture deterministiche, raw delta contro structural delta](/images/projects/deep-layers/auc-deterministic.svg)\n\n![AUC delle architetture eteroschedastiche, |z| contro structural z](/images/projects/deep-layers/auc-nll.svg)\n\n## Risultati\n\n- I segnali **strutturali** superano nettamente quelli di **ampiezza** (AUC 0,62–0,72 contro 0,37–0,60): illuminazione ed esposizione spostano il livello medio dell'IR, non la sua struttura.\n- Il migliore è `resunet_nll` con `structural_z`: **AUC ≈ 0,72 ± 0,01**, con un ensemble a 3 fold.\n- La testa eteroschedastica aggiunge poco (+0,02 di AUC) e la sua incertezza è ottimista: un risultato negativo, riportato così com'è.\n- Il limite non è il modello: un semplice fit lineare per immagine arriva a 0,82 sul dipinto più facile. Servono più maschere annotate e un'acquisizione multispettrale.\n",
-    "en": "## The problem\n\nInfrared reflectography is a standard, non-invasive conservation tool: it reveals underdrawings, pentimenti and other anomalies beneath the visible layer. Reading the differences between the visible and the infrared image, though, takes time and expert eyes.\n\nRather than analysing the IR directly, the pipeline learns the RGB → IR mapping from paired images and studies the **residual** between the observed and the predicted IR.\n\n## Approach\n\nEvery architecture is a fully convolutional encoder–decoder that accepts images of any size. Two families are compared:\n\n- **Deterministic** — `(H, W, 3) → (H, W, 1)`: one IR value per pixel. U-Net, ResUNet, Attention U-Net, residual U-Net, U-Net v2, Restormer, dilated variants, EfficientNet-UNet.\n- **Heteroscedastic** — `(H, W, 3) → (H, W, 2)`: an IR value and an uncertainty per pixel. The same networks with a second output, trained with a Laplace NLL.\n\n![Tree of the 15 models: one U-Net, one component varied at a time, with a deterministic and a heteroscedastic output](/images/projects/deep-layers/model-tree.svg)\n\nThe training recipe is the same for all: GroupNorm, He initialisation, a Charbonnier + MS-SSIM loss, Adam with early stopping, and a split by artwork that keeps any painting from landing in both training and validation.\n\n## Signals and evaluation\n\nEvery signal starts from the residual between the real and the predicted IR:\n\n- `raw_delta` — the difference between real and predicted IR;\n- `structural_delta` — only the structural term of the local SSIM;\n- `|z|` — the residual divided by the uncertainty the model predicts;\n- `structural_z` — the structural signal normalised by that uncertainty.\n\nThe maps are scored against three hand-drawn masks: AUC is the main ranking, alongside average precision and lift; the models with uncertainty are also checked for calibration.\n\n![AUC of the deterministic architectures, raw delta against structural delta](/images/projects/deep-layers/auc-deterministic.svg)\n\n![AUC of the heteroscedastic architectures, |z| against structural z](/images/projects/deep-layers/auc-nll.svg)\n\n## Results\n\n- **Structural** signals clearly beat **magnitude** ones (AUC 0.62–0.72 against 0.37–0.60): lighting and exposure shift the mean IR level, not its structure.\n- The best is `resunet_nll` with `structural_z`: **AUC ≈ 0.72 ± 0.01**, as a 3-fold ensemble.\n- The heteroscedastic head adds little (+0.02 AUC) and its uncertainty is optimistic: a negative result, reported as it is.\n- The model is not the limit: a plain per-image linear fit reaches 0.82 on the easiest painting. More annotated masks and multispectral acquisition are what would help.\n"
+    "it": "## Il problema\n\nLa riflettografia infrarossa è uno strumento standard e non invasivo del restauro: rivela disegni preparatori, pentimenti e altre anomalie sotto lo strato visibile. Leggere le differenze tra visibile e infrarosso, però, richiede tempo e occhi esperti.\n\nInvece di analizzare direttamente l'IR, la pipeline impara la corrispondenza RGB → IR da coppie di immagini e studia il **residuo** tra l'IR osservato e quello previsto.\n\n## Approccio\n\nOgni architettura è un encoder–decoder completamente convoluzionale che accetta immagini di qualsiasi dimensione. Due famiglie a confronto:\n\n- **Deterministica** — `(H, W, 3) → (H, W, 1)`: un valore IR per pixel. U-Net, ResUNet, Attention U-Net, U-Net residua, U-Net v2, Restormer, varianti dilatate, EfficientNet-UNet.\n- **Eteroschedastica** — `(H, W, 3) → (H, W, 2)`: un valore IR e un'incertezza per pixel. Cinque di queste reti, con una seconda uscita.\n\n![Albero dei 15 modelli: un'unica U-Net, una componente variata alla volta, con uscita deterministica ed eteroschedastica](/images/projects/deep-layers/model-tree.svg)\n\nLa ricetta di addestramento è comune: GroupNorm, inizializzazione He, Adam con early stopping, e una suddivisione per opera che impedisce a uno stesso dipinto di finire sia nel training sia nella validazione. Cambia solo la perdita: Charbonnier + MS-SSIM per i modelli deterministici, NLL di Laplace per gli altri.\n\n## Segnali e valutazione\n\nTutti i segnali partono dal residuo tra IR reale e IR previsto:\n\n- `raw_delta` — la differenza tra IR reale e previsto;\n- `structural_delta` — solo la parte strutturale della SSIM locale;\n- `|z|` — il residuo diviso per l'incertezza prevista dal modello;\n- `structural_z` — il segnale strutturale normalizzato per l'incertezza.\n\nLe mappe sono confrontate con tre maschere disegnate a mano: l'AUC fa da classifica principale, affiancata da average precision e lift; per i modelli con incertezza si misura anche la calibrazione.\n\n![AUC delle architetture deterministiche, raw delta contro structural delta](/images/projects/deep-layers/auc-deterministic.svg)\n\n![AUC delle architetture eteroschedastiche, |z| contro structural z](/images/projects/deep-layers/auc-nll.svg)\n\n## Risultati\n\n- I segnali **strutturali** superano nettamente quelli di **ampiezza** (AUC 0,62–0,72 contro 0,37–0,60): illuminazione ed esposizione spostano il livello medio dell'IR, non la sua struttura.\n- Il migliore è `resunet_nll` con `structural_z`: **AUC ≈ 0,72 ± 0,01** su 3 fold (0,73 con l'ensemble).\n- La testa eteroschedastica aggiunge poco (+0,02 di AUC) e la sua incertezza è ottimista: un risultato negativo, riportato così com'è.\n- Il limite non è il modello: un semplice fit lineare per immagine arriva a 0,82 sul dipinto più facile. Servono più maschere annotate e un'acquisizione multispettrale.\n",
+    "en": "## The problem\n\nInfrared reflectography is a standard, non-invasive conservation tool: it reveals underdrawings, pentimenti and other anomalies beneath the visible layer. Reading the differences between the visible and the infrared image, though, takes time and expert eyes.\n\nRather than analysing the IR directly, the pipeline learns the RGB → IR mapping from paired images and studies the **residual** between the observed and the predicted IR.\n\n## Approach\n\nEvery architecture is a fully convolutional encoder–decoder that accepts images of any size. Two families are compared:\n\n- **Deterministic** — `(H, W, 3) → (H, W, 1)`: one IR value per pixel. U-Net, ResUNet, Attention U-Net, residual U-Net, U-Net v2, Restormer, dilated variants, EfficientNet-UNet.\n- **Heteroscedastic** — `(H, W, 3) → (H, W, 2)`: an IR value and an uncertainty per pixel. Five of these networks, with a second output.\n\n![Tree of the 15 models: one U-Net, one component varied at a time, with a deterministic and a heteroscedastic output](/images/projects/deep-layers/model-tree.svg)\n\nThe training recipe is shared: GroupNorm, He initialisation, Adam with early stopping, and a split by artwork that keeps any painting from landing in both training and validation. Only the loss changes: Charbonnier + MS-SSIM for the deterministic models, a Laplace NLL for the others.\n\n## Signals and evaluation\n\nEvery signal starts from the residual between the real and the predicted IR:\n\n- `raw_delta` — the difference between real and predicted IR;\n- `structural_delta` — only the structural term of the local SSIM;\n- `|z|` — the residual divided by the uncertainty the model predicts;\n- `structural_z` — the structural signal normalised by that uncertainty.\n\nThe maps are scored against three hand-drawn masks: AUC is the main ranking, alongside average precision and lift; the models with uncertainty are also checked for calibration.\n\n![AUC of the deterministic architectures, raw delta against structural delta](/images/projects/deep-layers/auc-deterministic.svg)\n\n![AUC of the heteroscedastic architectures, |z| against structural z](/images/projects/deep-layers/auc-nll.svg)\n\n## Results\n\n- **Structural** signals clearly beat **magnitude** ones (AUC 0.62–0.72 against 0.37–0.60): lighting and exposure shift the mean IR level, not its structure.\n- The best is `resunet_nll` with `structural_z`: **AUC ≈ 0.72 ± 0.01** across 3 folds (0.73 as an ensemble).\n- The heteroscedastic head adds little (+0.02 AUC) and its uncertainty is optimistic: a negative result, reported as it is.\n- The model is not the limit: a plain per-image linear fit reaches 0.82 on the easiest painting. More annotated masks and multispectral acquisition are what would help.\n"
   },
   "topics": [
     {
@@ -157,8 +157,158 @@
     "kind": "image-compare",
     "model": "resunet_nll",
     "inference": {
-      "model_url": "/media/models/resunet-nll-v1.onnx",
-      "download_mb": 40
+      "models": [
+        {
+          "name": "resunet_nll",
+          "model_url": "/media/models/resunet-nll-v1.onnx",
+          "download_mb": 40,
+          "uncertainty": true,
+          "description": {
+            "it": "Blocchi residui al posto delle convoluzioni semplici: il miglior rilevatore dei 15, usato nell'esempio qui sopra.",
+            "en": "Residual blocks instead of plain convolutions: the best detector of the 15, behind the example above."
+          }
+        },
+        {
+          "name": "attention_unet_nll",
+          "model_url": "/media/models/attention-unet-nll-v1.onnx",
+          "download_mb": 39,
+          "uncertainty": true,
+          "description": {
+            "it": "Filtri di attenzione tra encoder e decoder: rileva quasi quanto resunet_nll.",
+            "en": "Attention gates between encoder and decoder: it detects almost as well as resunet_nll."
+          }
+        },
+        {
+          "name": "unet_nll",
+          "model_url": "/media/models/unet-nll-v1.onnx",
+          "download_mb": 38,
+          "uncertainty": true,
+          "description": {
+            "it": "La U-Net di base, con una seconda uscita per l'incertezza.",
+            "en": "The baseline U-Net, with a second output for the uncertainty."
+          }
+        },
+        {
+          "name": "efficientnet_unet_nll",
+          "model_url": "/media/models/efficientnet-unet-nll-v1.onnx",
+          "download_mb": 16,
+          "uncertainty": true,
+          "description": {
+            "it": "Encoder EfficientNet già addestrato su ImageNet e lasciato fisso: tra i più leggeri da scaricare.",
+            "en": "EfficientNet encoder pretrained on ImageNet and left frozen: among the lightest to download."
+          }
+        },
+        {
+          "name": "efficientnet_unet_nll_ft",
+          "model_url": "/media/models/efficientnet-unet-nll-ft-v1.onnx",
+          "download_mb": 16,
+          "uncertainty": true,
+          "description": {
+            "it": "Come efficientnet_unet_nll, ma con l'encoder riaddestrato sui dipinti.",
+            "en": "Like efficientnet_unet_nll, with the encoder fine-tuned on the paintings."
+          }
+        },
+        {
+          "name": "unet",
+          "model_url": "/media/models/unet-v1.onnx",
+          "download_mb": 38,
+          "uncertainty": false,
+          "description": {
+            "it": "La U-Net di base, il riferimento per tutte le altre varianti.",
+            "en": "The baseline U-Net, the reference for every other variant."
+          }
+        },
+        {
+          "name": "attention_unet",
+          "model_url": "/media/models/attention-unet-v1.onnx",
+          "download_mb": 39,
+          "uncertainty": false,
+          "description": {
+            "it": "La U-Net di base con filtri di attenzione tra encoder e decoder.",
+            "en": "The baseline U-Net with attention gates between encoder and decoder."
+          }
+        },
+        {
+          "name": "resunet",
+          "model_url": "/media/models/resunet-v1.onnx",
+          "download_mb": 40,
+          "uncertainty": false,
+          "description": {
+            "it": "Blocchi residui al posto delle convoluzioni semplici: tra i modelli senza incertezza, il più fedele all'infrarosso reale.",
+            "en": "Residual blocks instead of plain convolutions: among the models without uncertainty, the closest to the real infrared."
+          }
+        },
+        {
+          "name": "unet_v2",
+          "model_url": "/media/models/unet-v2-v1.onnx",
+          "download_mb": 45,
+          "uncertainty": false,
+          "description": {
+            "it": "Impara anche come ridurre e reingrandire l'immagine, invece di usare operazioni fisse.",
+            "en": "It also learns how to shrink and enlarge the image, instead of using fixed operations."
+          }
+        },
+        {
+          "name": "unet_dilated",
+          "model_url": "/media/models/unet-dilated-v1.onnx",
+          "download_mb": 47,
+          "uncertainty": false,
+          "description": {
+            "it": "Convoluzioni dilatate nel punto più profondo della rete, per vedere più contesto.",
+            "en": "Dilated convolutions at the deepest point of the network, to see more context."
+          }
+        },
+        {
+          "name": "unet_v2_dilated",
+          "model_url": "/media/models/unet-v2-dilated-v1.onnx",
+          "download_mb": 54,
+          "uncertainty": false,
+          "description": {
+            "it": "unet_v2 e unet_dilated insieme: il più pesante da scaricare.",
+            "en": "unet_v2 and unet_dilated together: the heaviest to download."
+          }
+        },
+        {
+          "name": "unet_restormer",
+          "model_url": "/media/models/unet-restormer-v1.onnx",
+          "download_mb": 49,
+          "uncertainty": false,
+          "description": {
+            "it": "Attenzione in stile Transformer nel punto più profondo, per un contesto globale.",
+            "en": "Transformer-style attention at the deepest point, for global context."
+          }
+        },
+        {
+          "name": "unet_residual",
+          "model_url": "/media/models/unet-residual-v1.onnx",
+          "download_mb": 38,
+          "uncertainty": false,
+          "description": {
+            "it": "Prevede la differenza dal grigio della foto e non l'infrarosso intero: un esperimento riuscito peggio degli altri.",
+            "en": "It predicts the difference from the photo's grey, not the whole infrared: an experiment that worked out worse than the others."
+          }
+        },
+        {
+          "name": "efficientnet_unet",
+          "model_url": "/media/models/efficientnet-unet-v1.onnx",
+          "download_mb": 16,
+          "uncertainty": false,
+          "description": {
+            "it": "Encoder EfficientNet già addestrato su ImageNet e lasciato fisso: tra i più leggeri da scaricare.",
+            "en": "EfficientNet encoder pretrained on ImageNet and left frozen: among the lightest to download."
+          }
+        },
+        {
+          "name": "efficientnet_unet_ft",
+          "model_url": "/media/models/efficientnet-unet-ft-v1.onnx",
+          "download_mb": 16,
+          "uncertainty": false,
+          "description": {
+            "it": "Come efficientnet_unet, ma con l'encoder riaddestrato sui dipinti.",
+            "en": "Like efficientnet_unet, with the encoder fine-tuned on the paintings."
+          }
+        }
+      ]
     },
     "samples": [
       {
