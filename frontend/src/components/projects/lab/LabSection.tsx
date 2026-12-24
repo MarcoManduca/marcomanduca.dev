@@ -34,19 +34,11 @@ export const LabSection = ({ lab }: LabSectionProps) => {
       aria-labelledby={`${LAB_ID}-title`}
       className="flex scroll-mt-24 flex-col gap-5"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h2 id={`${LAB_ID}-title`} className={SECTION_TITLE}>
-            {t('projects.lab.title')}
-          </h2>
-          <p className="text-body">{t('projects.lab.intro')}</p>
-        </div>
-        {lab.model && (
-          <span className="rounded-lg bg-surface px-3 py-1.5 font-mono text-[13px] text-muted">
-            <span className="sr-only">{t('projects.lab.model')}: </span>
-            {lab.model}
-          </span>
-        )}
+      <div className="flex flex-col gap-1.5">
+        <h2 id={`${LAB_ID}-title`} className={SECTION_TITLE}>
+          {t('projects.lab.title')}
+        </h2>
+        <p className="text-body">{t('projects.lab.intro')}</p>
       </div>
       <div className="grid gap-8 rounded-[20px] bg-surface p-4 sm:p-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <LabStage
@@ -68,6 +60,12 @@ export const LabSection = ({ lab }: LabSectionProps) => {
             selected={layer}
             onSelect={setLayerId}
           />
+          {lab.model && (
+            <p className="text-sm text-muted">
+              {t('projects.lab.madeWith')}{' '}
+              <span className="font-mono">{lab.model}</span>
+            </p>
+          )}
         </div>
       </div>
       {lab.inference && (

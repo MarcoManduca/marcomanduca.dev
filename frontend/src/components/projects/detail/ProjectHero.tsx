@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 
+import { LABEL } from '@/components/ui/styles'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { Project } from '@/types'
 
 import { HeroCover } from './HeroCover'
 import { ProjectActions } from './ProjectActions'
 import { ProjectChips } from './ProjectChips'
-import { LABEL } from './styles'
 
 interface ProjectHeroProps {
   project: Project

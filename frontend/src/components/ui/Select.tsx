@@ -8,10 +8,22 @@ export interface SelectOption {
   label: string
 }
 
-interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectGroup {
   label: string
   options: SelectOption[]
 }
+
+interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  label: string
+  /** Plain options, or options under group headings. */
+  options: (SelectOption | SelectGroup)[]
+}
+
+const renderOption = ({ value, label }: SelectOption) => (
+  <option key={value} value={value}>
+    {label}
+  </option>
+)
 
 export const Select = ({
   label,
@@ -37,11 +49,15 @@ export const Select = ({
         )}
         {...props}
       >
-        {options.map(({ value, label: optionLabel }) => (
-          <option key={value} value={value}>
-            {optionLabel}
-          </option>
-        ))}
+        {options.map((option) =>
+          'options' in option ? (
+            <optgroup key={option.label} label={option.label}>
+              {option.options.map(renderOption)}
+            </optgroup>
+          ) : (
+            renderOption(option)
+          ),
+        )}
       </select>
     </div>
   )

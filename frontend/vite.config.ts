@@ -8,8 +8,9 @@ import { defineConfig } from 'vite'
 import { gzipAsset } from './vite/gzipAsset.ts'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  // The lab's inference worker (src/workers) loads the ONNX Runtime binary.
+  // The lab's inference worker (src/workers) loads the ONNX Runtime binary:
+  // workers take `plugins` on the dev server and `worker.plugins` in the build.
+  plugins: [react(), tailwindcss(), gzipAsset()],
   worker: { format: 'es', plugins: () => [gzipAsset()] },
   resolve: {
     alias: {

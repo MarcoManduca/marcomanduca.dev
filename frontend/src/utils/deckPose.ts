@@ -3,14 +3,15 @@ interface Pose {
   y: number
   rotate: number
   scale: number
-  brightness: number
+  /** Share of light lost; the theme scales it (`--theme-deck-shade`). */
+  shade: number
 }
 
 /** Resting poses from the top card down; deeper cards wait behind the last. */
 const POSES: readonly Pose[] = [
-  { x: 0, y: 0, rotate: 0, scale: 1, brightness: 1 },
-  { x: 24, y: 10, rotate: 4, scale: 0.95, brightness: 0.6 },
-  { x: 46, y: 20, rotate: 8, scale: 0.9, brightness: 0.4 },
+  { x: 0, y: 0, rotate: 0, scale: 1, shade: 0 },
+  { x: 24, y: 10, rotate: 4, scale: 0.95, shade: 0.4 },
+  { x: 46, y: 20, rotate: 8, scale: 0.9, shade: 0.6 },
 ]
 
 /** How far (px) the fanned cards stick out on the right and at the bottom. */
@@ -34,7 +35,7 @@ export const deckPose = (depth: number) => {
 
   return {
     transform: `translate(${lerp(from.x, to.x, share)}px, ${lerp(from.y, to.y, share)}px) rotate(${lerp(from.rotate, to.rotate, share)}deg) scale(${lerp(from.scale, to.scale, share)})`,
-    filter: `brightness(${lerp(from.brightness, to.brightness, share)})`,
+    filter: `brightness(calc(1 - ${lerp(from.shade, to.shade, share)} * var(--theme-deck-shade)))`,
     hidden: depth > last,
   }
 }

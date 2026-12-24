@@ -59,7 +59,7 @@ export const ConfirmDialog = ({
         event.preventDefault()
         onCancel()
       }}
-      className="w-[calc(100%-2rem)] max-w-sm rounded-xl border border-edge bg-surface p-6 text-body backdrop:bg-background/80"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl border border-edge bg-surface p-6 text-body backdrop:bg-background/80"
     >
       <h2 id={titleId} className="text-lg font-semibold text-heading">
         {title}

@@ -1,50 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 606 554" width="606" height="554" font-family="Arial, Helvetica, sans-serif">
-<rect x="0" y="0" width="606" height="554" fill="none"/>
-<text x="46" y="24" font-size="16" font-weight="700" fill="#0b0b0b">Heteroscedastic (NLL) architectures</text>
-<rect x="46" y="57" width="10" height="10" rx="2" fill="#2F5A6E"/>
-<text x="62" y="66" font-size="11.5" font-family="Arial, Helvetica, sans-serif" fill="#52514e">|z|</text>
-<rect x="108" y="57" width="10" height="10" rx="2" fill="#8C4A2F"/>
-<text x="124" y="66" font-size="11.5" font-family="Arial, Helvetica, sans-serif" fill="#52514e">structural z</text>
-<line x1="246" y1="62" x2="260" y2="62" stroke="#c5003b" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="266" y="66" font-size="11.5" font-family="Arial, Helvetica, sans-serif" fill="#52514e">chance (0.5)</text>
-<line x1="46" x2="456" y1="364.00" y2="364.00" stroke="#e1e0d9" stroke-width="1"/>
-<text x="38" y="367.50" font-size="11" font-family="Menlo, monospace" fill="#898781" text-anchor="end">0.0</text>
-<line x1="46" x2="456" y1="312.00" y2="312.00" stroke="#e1e0d9" stroke-width="1"/>
-<text x="38" y="315.50" font-size="11" font-family="Menlo, monospace" fill="#898781" text-anchor="end">0.2</text>
-<line x1="46" x2="456" y1="260.00" y2="260.00" stroke="#e1e0d9" stroke-width="1"/>
-<text x="38" y="263.50" font-size="11" font-family="Menlo, monospace" fill="#898781" text-anchor="end">0.4</text>
-<line x1="46" x2="456" y1="208.00" y2="208.00" stroke="#e1e0d9" stroke-width="1"/>
-<text x="38" y="211.50" font-size="11" font-family="Menlo, monospace" fill="#898781" text-anchor="end">0.6</text>
-<line x1="46" x2="456" y1="156.00" y2="156.00" stroke="#e1e0d9" stroke-width="1"/>
-<text x="38" y="159.50" font-size="11" font-family="Menlo, monospace" fill="#898781" text-anchor="end">0.8</text>
-<line x1="46" x2="456" y1="104.00" y2="104.00" stroke="#e1e0d9" stroke-width="1"/>
-<text x="38" y="107.50" font-size="11" font-family="Menlo, monospace" fill="#898781" text-anchor="end">1.0</text>
-<line x1="46" x2="456" y1="364.00" y2="364.00" stroke="#c3c2b7" stroke-width="1"/>
-<line x1="46" x2="456" y1="234.00" y2="234.00" stroke="#c5003b" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="462" y="237.50" font-size="10.5" font-family="Menlo, monospace" fill="#c5003b">0.5</text>
-<rect x="59.50" y="208.00" width="26" height="156.00" fill="#2F5A6E" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="72.50" x2="72.50" y1="230.88" y2="185.12"/><line x1="68.50" x2="76.50" y1="230.88" y2="230.88"/><line x1="68.50" x2="76.50" y1="185.12" y2="185.12"/></g>
-<rect x="88.50" y="189.49" width="26" height="174.51" fill="#8C4A2F" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="101.50" x2="101.50" y1="213.41" y2="165.57"/><line x1="97.50" x2="105.50" y1="213.41" y2="213.41"/><line x1="97.50" x2="105.50" y1="165.57" y2="165.57"/></g>
-<text x="87.00" y="374" font-size="11.5" font-family="Menlo, monospace" fill="#52514e" text-anchor="end" transform="rotate(-90 87.00 374)">unet_nll</text>
-<rect x="141.50" y="235.48" width="26" height="128.52" fill="#2F5A6E" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="154.50" x2="154.50" y1="241.98" y2="228.98"/><line x1="150.50" x2="158.50" y1="241.98" y2="241.98"/><line x1="150.50" x2="158.50" y1="228.98" y2="228.98"/></g>
-<rect x="170.50" y="178.67" width="26" height="185.33" fill="#8C4A2F" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="183.50" x2="183.50" y1="202.59" y2="154.75"/><line x1="179.50" x2="187.50" y1="202.59" y2="202.59"/><line x1="179.50" x2="187.50" y1="154.75" y2="154.75"/></g>
-<text x="169.00" y="374" font-size="11.5" font-family="Menlo, monospace" fill="#52514e" text-anchor="end" transform="rotate(-90 169.00 374)">resunet_nll</text>
-<rect x="223.50" y="210.26" width="26" height="153.74" fill="#2F5A6E" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="236.50" x2="236.50" y1="230.02" y2="190.50"/><line x1="232.50" x2="240.50" y1="230.02" y2="230.02"/><line x1="232.50" x2="240.50" y1="190.50" y2="190.50"/></g>
-<rect x="252.50" y="179.01" width="26" height="184.99" fill="#8C4A2F" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="265.50" x2="265.50" y1="200.33" y2="157.69"/><line x1="261.50" x2="269.50" y1="200.33" y2="200.33"/><line x1="261.50" x2="269.50" y1="157.69" y2="157.69"/></g>
-<text x="251.00" y="374" font-size="11.5" font-family="Menlo, monospace" fill="#52514e" text-anchor="end" transform="rotate(-90 251.00 374)">attention_unet_nll</text>
-<rect x="305.50" y="269.20" width="26" height="94.80" fill="#2F5A6E" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="318.50" x2="318.50" y1="283.50" y2="254.90"/><line x1="314.50" x2="322.50" y1="283.50" y2="283.50"/><line x1="314.50" x2="322.50" y1="254.90" y2="254.90"/></g>
-<rect x="334.50" y="186.47" width="26" height="177.53" fill="#8C4A2F" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="347.50" x2="347.50" y1="207.79" y2="165.15"/><line x1="343.50" x2="351.50" y1="207.79" y2="207.79"/><line x1="343.50" x2="351.50" y1="165.15" y2="165.15"/></g>
-<text x="333.00" y="374" font-size="11.5" font-family="Menlo, monospace" fill="#52514e" text-anchor="end" transform="rotate(-90 333.00 374)">efficientnet_unet_nll</text>
-<rect x="387.50" y="257.61" width="26" height="106.39" fill="#2F5A6E" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="400.50" x2="400.50" y1="271.65" y2="243.57"/><line x1="396.50" x2="404.50" y1="271.65" y2="271.65"/><line x1="396.50" x2="404.50" y1="243.57" y2="243.57"/></g>
-<rect x="416.50" y="191.49" width="26" height="172.51" fill="#8C4A2F" rx="4" ry="4"/>
-<g stroke="#0b0b0b" stroke-width="1.2" opacity="0.55"><line x1="429.50" x2="429.50" y1="213.33" y2="169.65"/><line x1="425.50" x2="433.50" y1="213.33" y2="213.33"/><line x1="425.50" x2="433.50" y1="169.65" y2="169.65"/></g>
-<text x="415.00" y="374" font-size="11.5" font-family="Menlo, monospace" fill="#52514e" text-anchor="end" transform="rotate(-90 415.00 374)">efficientnet_unet_nll_ft</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" width="1280" height="608" role="img" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#0b3a44">
+<title>AUC of the heteroscedastic architectures</title>
+<desc>One row per model, two dots each: |z| and structural z. The structural signal wins in every model.</desc>
+<!-- legend -->
+<circle cx="8" cy="18" r="7" fill="#0079a3"/>
+<text x="22" y="23.5">|z|</text>
+<circle cx="138" cy="18" r="7" fill="#a8501a"/>
+<text x="152" y="23.5">structural z</text>
+<text x="536" y="60" text-anchor="middle" fill="#4f5f63" font-size="15">|z|</text>
+<text x="604" y="60" text-anchor="middle" fill="#4f5f63" font-size="15">struct.</text>
+<!-- grid and chance level -->
+<g stroke="#ddd5cf">
+<line x1="246" y1="74" x2="246" y2="244"/>
+<line x1="289.6" y1="74" x2="289.6" y2="244"/>
+<line x1="333.3" y1="74" x2="333.3" y2="244"/>
+<line x1="376.9" y1="74" x2="376.9" y2="244"/>
+<line x1="420.5" y1="74" x2="420.5" y2="244"/>
+<line x1="464.2" y1="74" x2="464.2" y2="244"/>
+</g>
+<g stroke="#4f5f63" stroke-width="1.5" stroke-dasharray="6 4">
+<line x1="333.3" y1="68" x2="333.3" y2="244"/>
+</g>
+<text x="333.3" y="60" text-anchor="middle" fill="#4f5f63" font-size="15">chance 0.5</text>
+<!-- models, best structural signal first -->
+<text x="0" y="96.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">resunet_nll</text>
+<g stroke="#0079a3" stroke-width="2" stroke-linecap="round"><line x1="319.9" y1="87" x2="341.7" y2="87"/></g>
+<circle cx="330.8" cy="87" r="6.5" fill="#0079a3" stroke="#f4f0f0" stroke-width="2"/>
+<text x="536" y="96.5" text-anchor="middle" font-weight="400">0.49</text>
+<g stroke="#a8501a" stroke-width="2" stroke-linecap="round"><line x1="386" y1="95" x2="466.3" y2="95"/></g>
+<circle cx="426.1" cy="95" r="6.5" fill="#a8501a" stroke="#f4f0f0" stroke-width="2"/>
+<text x="604" y="96.5" text-anchor="middle" font-weight="700">0.71</text>
+<text x="0" y="130.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">attention_unet_nll</text>
+<g stroke="#0079a3" stroke-width="2" stroke-linecap="round"><line x1="339.9" y1="121" x2="406.3" y2="121"/></g>
+<circle cx="373.1" cy="121" r="6.5" fill="#0079a3" stroke="#f4f0f0" stroke-width="2"/>
+<text x="536" y="130.5" text-anchor="middle" font-weight="400">0.59</text>
+<g stroke="#a8501a" stroke-width="2" stroke-linecap="round"><line x1="389.8" y1="129" x2="461.3" y2="129"/></g>
+<circle cx="425.6" cy="129" r="6.5" fill="#a8501a" stroke="#f4f0f0" stroke-width="2"/>
+<text x="604" y="130.5" text-anchor="middle" font-weight="700">0.71</text>
+<text x="0" y="164.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">efficientnet_unet_nll</text>
+<g stroke="#0079a3" stroke-width="2" stroke-linecap="round"><line x1="250.9" y1="155" x2="298.1" y2="155"/></g>
+<circle cx="274.5" cy="155" r="6.5" fill="#0079a3" stroke="#f4f0f0" stroke-width="2"/>
+<text x="536" y="164.5" text-anchor="middle" font-weight="400">0.37</text>
+<g stroke="#a8501a" stroke-width="2" stroke-linecap="round"><line x1="377.6" y1="163" x2="448.3" y2="163"/></g>
+<circle cx="412.9" cy="163" r="6.5" fill="#a8501a" stroke="#f4f0f0" stroke-width="2"/>
+<text x="604" y="164.5" text-anchor="middle" font-weight="700">0.68</text>
+<text x="0" y="198.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">unet_nll</text>
+<g stroke="#0079a3" stroke-width="2" stroke-linecap="round"><line x1="338.5" y1="189" x2="415.3" y2="189"/></g>
+<circle cx="376.9" cy="189" r="6.5" fill="#0079a3" stroke="#f4f0f0" stroke-width="2"/>
+<text x="536" y="198.5" text-anchor="middle" font-weight="400">0.60</text>
+<g stroke="#a8501a" stroke-width="2" stroke-linecap="round"><line x1="367.8" y1="197" x2="448.1" y2="197"/></g>
+<circle cx="408.0" cy="197" r="6.5" fill="#a8501a" stroke="#f4f0f0" stroke-width="2"/>
+<text x="604" y="198.5" text-anchor="middle" font-weight="700">0.67</text>
+<text x="0" y="232.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">efficientnet_unet_nll_ft</text>
+<g stroke="#0079a3" stroke-width="2" stroke-linecap="round"><line x1="270.7" y1="223" x2="316.9" y2="223"/></g>
+<circle cx="293.8" cy="223" r="6.5" fill="#0079a3" stroke="#f4f0f0" stroke-width="2"/>
+<text x="536" y="232.5" text-anchor="middle" font-weight="400">0.41</text>
+<g stroke="#a8501a" stroke-width="2" stroke-linecap="round"><line x1="368" y1="231" x2="441.3" y2="231"/></g>
+<circle cx="404.6" cy="231" r="6.5" fill="#a8501a" stroke="#f4f0f0" stroke-width="2"/>
+<text x="604" y="232.5" text-anchor="middle" font-weight="700">0.66</text>
+<!-- axis -->
+<text x="246" y="265" text-anchor="middle" fill="#4f5f63" font-size="15">0.3</text>
+<text x="289.6" y="265" text-anchor="middle" fill="#4f5f63" font-size="15">0.4</text>
+<text x="333.3" y="265" text-anchor="middle" fill="#4f5f63" font-size="15">0.5</text>
+<text x="376.9" y="265" text-anchor="middle" fill="#4f5f63" font-size="15">0.6</text>
+<text x="420.5" y="265" text-anchor="middle" fill="#4f5f63" font-size="15">0.7</text>
+<text x="464.2" y="265" text-anchor="middle" fill="#4f5f63" font-size="15">0.8</text>
+<text x="0" y="294" fill="#4f5f63" font-size="15">Mean AUC over the three paintings; the lines span ± 1 standard deviation.</text>
 </svg>

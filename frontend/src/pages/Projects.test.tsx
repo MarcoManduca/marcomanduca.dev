@@ -6,6 +6,7 @@ import { projectSummariesFixture } from '@/test/mocks/fixtures'
 import { API_URL } from '@/test/mocks/handlers'
 import { server } from '@/test/mocks/server'
 import { renderWithProviders } from '@/test/utils'
+import { FEATURED_SLUG } from '@/utils/deckOrder'
 
 import { Projects } from './Projects'
 
@@ -15,6 +16,15 @@ const PADDING = Array.from({ length: 4 }, (_, index) => ({
   slug: `extra-${index}`,
   title: { en: `Extra ${index}`, it: `Extra ${index}` },
 }))
+
+/** The card around a project's title. */
+const cardOf = (title: HTMLElement) =>
+  title.closest('h2')!.parentElement!.parentElement!
+
+const titles = () =>
+  screen
+    .getAllByRole('heading', { level: 2 })
+    .map(({ textContent }) => textContent)
 
 describe('Projects', () => {
   it('lists published projects', async () => {
@@ -26,6 +36,39 @@ describe('Projects', () => {
     expect(
       screen.getByRole('link', { name: 'Portfolio site' }),
     ).toBeInTheDocument()
+  })
+
+  it('lists the projects in the order of the Home deck', async () => {
+    const [older, newer] = projectSummariesFixture
+    server.use(
+      http.get(`${API_URL}/projects`, () =>
+        HttpResponse.json([
+          newer,
+          { ...newer, slug: FEATURED_SLUG, title: { en: 'Featured', it: '' } },
+          older,
+        ]),
+      ),
+    )
+    renderWithProviders(<Projects />)
+    await screen.findByRole('link', { name: 'Featured' })
+
+    expect(titles()).toEqual(['Featured', 'Data pipeline', 'Portfolio site'])
+  })
+
+  it('gives the first card a full row when the count is odd', async () => {
+    const [first, second] = projectSummariesFixture
+    server.use(
+      http.get(`${API_URL}/projects`, () =>
+        HttpResponse.json([first, second, { ...second, slug: 'third' }]),
+      ),
+    )
+    renderWithProviders(<Projects />)
+    const link = await screen.findByRole('link', { name: 'Data pipeline' })
+
+    expect(cardOf(link)).toHaveClass('sm:col-span-2')
+    expect(
+      cardOf(screen.getAllByRole('link', { name: 'Portfolio site' })[0]),
+    ).not.toHaveClass('sm:col-span-2')
   })
 
   it('flags the drafts an admin is served, and only those', async () => {
@@ -45,9 +88,8 @@ describe('Projects', () => {
   it('shows every area of a project on its card', async () => {
     renderWithProviders(<Projects />)
     const title = await screen.findByRole('link', { name: 'Data pipeline' })
-    const card = title.closest('h2')!.parentElement!
 
-    const areas = within(card).getByRole('list')
+    const areas = within(cardOf(title)).getByRole('list')
     expect(within(areas).getByText('Data & Analytics')).toBeInTheDocument()
     expect(within(areas).getByText('Cloud & DevOps')).toBeInTheDocument()
   })
@@ -63,12 +105,12 @@ describe('Projects', () => {
   it('shows the cover on the card, or the area art without one', async () => {
     renderWithProviders(<Projects />)
 
-    const withCover = (
-      await screen.findByRole('link', { name: 'Data pipeline' })
-    ).closest('h2')!.parentElement!
-    const withoutCover = screen
-      .getByRole('link', { name: 'Portfolio site' })
-      .closest('h2')!.parentElement!
+    const withCover = cardOf(
+      await screen.findByRole('link', { name: 'Data pipeline' }),
+    )
+    const withoutCover = cardOf(
+      screen.getByRole('link', { name: 'Portfolio site' }),
+    )
     expect(
       within(withCover).getByRole('img', { name: 'Pipeline diagram' }),
     ).toHaveAttribute('loading', 'lazy')
@@ -80,7 +122,7 @@ describe('Projects', () => {
     const link = await screen.findByRole('link', { name: 'Data pipeline' })
 
     expect(link).toHaveClass('after:absolute', 'after:inset-0')
-    expect(link.closest('h2')!.parentElement).toHaveClass('relative')
+    expect(cardOf(link)).toHaveClass('relative')
   })
 
   it('offers a retry when the projects fail to load', async () => {

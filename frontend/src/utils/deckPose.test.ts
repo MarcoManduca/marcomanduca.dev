@@ -4,7 +4,7 @@ describe('deckPose', () => {
   it('rests the top card flat and fully lit', () => {
     expect(deckPose(0)).toEqual({
       transform: 'translate(0px, 0px) rotate(0deg) scale(1)',
-      filter: 'brightness(1)',
+      filter: 'brightness(calc(1 - 0 * var(--theme-deck-shade)))',
       hidden: false,
     })
   })
@@ -12,7 +12,7 @@ describe('deckPose', () => {
   it('fans the cards below out to the right, smaller and darker', () => {
     expect(deckPose(2)).toEqual({
       transform: 'translate(46px, 20px) rotate(8deg) scale(0.9)',
-      filter: 'brightness(0.4)',
+      filter: 'brightness(calc(1 - 0.6 * var(--theme-deck-shade)))',
       hidden: false,
     })
   })
@@ -20,7 +20,7 @@ describe('deckPose', () => {
   it('blends two poses at a fractional depth', () => {
     expect(deckPose(0.5)).toEqual({
       transform: 'translate(12px, 5px) rotate(2deg) scale(0.975)',
-      filter: 'brightness(0.8)',
+      filter: 'brightness(calc(1 - 0.2 * var(--theme-deck-shade)))',
       hidden: false,
     })
   })

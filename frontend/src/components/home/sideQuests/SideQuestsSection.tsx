@@ -4,6 +4,7 @@ import { areaStyle } from '@/components/projects/areaStyles'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { LocaleLink } from '@/components/ui/LocaleLink'
 import { Spinner } from '@/components/ui/Spinner'
+import { SECTION_TITLE } from '@/components/ui/styles'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useSideQuests } from '@/hooks/useSideQuests'
 import { twoDigits } from '@/utils/twoDigits'
@@ -57,10 +58,7 @@ export const SideQuestsSection = () => {
       className="flex min-w-0 flex-col gap-4"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h2
-          id="side-quests-title"
-          className="text-2xl font-extrabold uppercase text-heading sm:text-[28px] sm:leading-8"
-        >
+        <h2 id="side-quests-title" className={SECTION_TITLE}>
           {t('home.sideQuests.title')}
         </h2>
         <LocaleLink

@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 
+import { buttonStyles } from '@/components/ui/buttonStyles'
 import { StrokeIcon } from '@/components/ui/StrokeIcon'
 import type { Project } from '@/types'
-import { cn } from '@/utils/cn'
 import { leadLinks } from '@/utils/safeLinks'
 
 import { LINK_ICONS, PLAY_ICON } from './icons'
-import { ACTION, LAB_ID, OUTLINE, PRIMARY } from './styles'
+import { LAB_ID, LAB_TRY_ID } from './styles'
 
 /**
  * Links shown as buttons, one fewer beside the lab's, so the row stays on
@@ -14,13 +14,16 @@ import { ACTION, LAB_ID, OUTLINE, PRIMARY } from './styles'
  */
 const LEAD_LINKS = 2
 
+const ICON = 'h-[18px] w-[18px]'
+
 interface ProjectActionsProps {
   project: Pick<Project, 'lab' | 'links'>
 }
 
 /**
- * The page's calls to action: the lab first when there is one, then the
- * main links. Without a lab the first link takes the lead colour.
+ * The page's calls to action: the lab first when there is one (straight to
+ * the visitor's own photo if its model runs here), then the main links.
+ * Without a lab the first link takes the lead colour.
  */
 export const ProjectActions = ({ project }: ProjectActionsProps) => {
   const { t } = useTranslation()
@@ -30,10 +33,15 @@ export const ProjectActions = ({ project }: ProjectActionsProps) => {
   return (
     <div className="flex flex-wrap gap-3">
       {lab && (
-        <a href={`#${LAB_ID}`} className={cn(ACTION, PRIMARY)}>
-          <StrokeIcon paths={PLAY_ICON} className="h-[18px] w-[18px]" />
+        <a
+          href={`#${lab.inference ? LAB_TRY_ID : LAB_ID}`}
+          className={buttonStyles({ size: 'lg' })}
+        >
+          <StrokeIcon paths={PLAY_ICON} className={ICON} />
           {t(
-            lab.model ? 'projects.detail.tryModel' : 'projects.detail.openLab',
+            lab.inference
+              ? 'projects.detail.tryModel'
+              : 'projects.detail.openLab',
           )}
         </a>
       )}
@@ -43,12 +51,12 @@ export const ProjectActions = ({ project }: ProjectActionsProps) => {
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(ACTION, !lab && index === 0 ? PRIMARY : OUTLINE)}
+          className={buttonStyles({
+            variant: !lab && index === 0 ? 'primary' : 'secondary',
+            size: 'lg',
+          })}
         >
-          <StrokeIcon
-            paths={LINK_ICONS[link.kind]}
-            className="h-[18px] w-[18px]"
-          />
+          <StrokeIcon paths={LINK_ICONS[link.kind]} className={ICON} />
           {t(`projectLinks.${link.kind}`)} ↗
         </a>
       ))}

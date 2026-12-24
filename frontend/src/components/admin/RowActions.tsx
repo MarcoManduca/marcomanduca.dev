@@ -29,6 +29,7 @@ export const RowActions = ({
   return (
     <td className="flex flex-wrap gap-2 py-3">
       <Button
+        size="sm"
         variant="secondary"
         aria-label={t('admin.actions.editItem', { title })}
         onClick={onEdit}
@@ -37,6 +38,7 @@ export const RowActions = ({
       </Button>
       {children}
       <Button
+        size="sm"
         variant="danger"
         aria-label={t('admin.actions.deleteItem', { title })}
         onClick={onDelete}

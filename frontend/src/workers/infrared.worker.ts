@@ -1,5 +1,5 @@
 /**
- * Runs the lab's RGB → IR model off the main thread, on the visitor's
+ * Runs one of the lab's RGB → IR models off the main thread, on the visitor's
  * device: the photo never leaves the browser. WebGPU when there is a graphics
  * adapter, WebAssembly otherwise.
  */
@@ -115,13 +115,14 @@ const predict = async (
   ])
   const start = performance.now()
   const outputs = await session.run({ [session.inputNames[0]]: input })
-  const output = await outputs[session.outputNames[0]].getData()
+  const output = outputs[session.outputNames[0]]
+  const values = (await output.getData()) as Float32Array
   const milliseconds = Math.round(performance.now() - start)
-  const images = fromModelOutput(output as Float32Array)
+  const images = fromModelOutput(values, output.dims[3])
   const [photo, predicted, uncertainty] = await Promise.all([
     context.canvas.convertToBlob(),
     toImage(images.predicted),
-    toImage(images.uncertainty),
+    images.uncertainty && toImage(images.uncertainty),
   ])
   return { photo, predicted, uncertainty, milliseconds }
 }

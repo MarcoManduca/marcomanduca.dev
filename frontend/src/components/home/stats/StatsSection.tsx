@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { DotList } from '@/components/ui/DotList'
+import { SECTION_TITLE } from '@/components/ui/styles'
 import { useStats } from '@/hooks/useStats'
 
 import { StatList } from './StatList'
@@ -26,10 +27,7 @@ export const StatsSection = () => {
       aria-labelledby="stats-title"
       className="flex min-w-0 flex-col gap-4"
     >
-      <h2
-        id="stats-title"
-        className="text-2xl font-extrabold uppercase text-heading sm:text-[28px] sm:leading-8"
-      >
+      <h2 id="stats-title" className={SECTION_TITLE}>
         {t('home.stats.title')}
       </h2>
       {/* From lg it fills the row, down to the deck's hint beside it. */}

@@ -14,7 +14,7 @@ import { localePath } from '../routes.mjs'
  *   articles: any[],
  *   today?: Date,
  * }} PageContext `copy` is the locale file; projects and articles are full
- *   items, newest first.
+ *   items: projects in the Home deck's order, articles newest first.
  */
 
 export const list = (items) =>

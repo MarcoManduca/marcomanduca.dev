@@ -38,6 +38,7 @@ export const InlineAddField = ({
       />
       <Button
         type="button"
+        size="sm"
         variant="secondary"
         disabled={isPending || !value.trim()}
         onClick={onAdd}

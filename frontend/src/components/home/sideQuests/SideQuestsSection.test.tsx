@@ -2,7 +2,7 @@ import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 
-import { FEATURED_SLUG } from '@/hooks/useSideQuests'
+import { FEATURED_SLUG } from '@/utils/deckOrder'
 import { projectSummariesFixture } from '@/test/mocks/fixtures'
 import { API_URL } from '@/test/mocks/handlers'
 import { server } from '@/test/mocks/server'

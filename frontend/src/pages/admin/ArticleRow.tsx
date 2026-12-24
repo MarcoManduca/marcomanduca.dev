@@ -35,6 +35,7 @@ export const ArticleRow = ({
       <td className="py-3 pr-4 font-mono">v{article.version}</td>
       <RowActions title={title} onEdit={onEdit} onDelete={onDelete}>
         <Button
+          size="sm"
           variant="secondary"
           aria-label={t('admin.learning.versionsFor', { title })}
           onClick={onToggleVersions}

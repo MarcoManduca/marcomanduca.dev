@@ -2,11 +2,8 @@ import { type ChangeEvent, useRef } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { ACTION, OUTLINE, PRIMARY } from '@/components/projects/detail/styles'
-import { cn } from '@/utils/cn'
+import { Button } from '@/components/ui/Button'
 import { safeMediaUrl } from '@/utils/safeUrl'
-
-const BUTTON = cn(ACTION, 'disabled:cursor-not-allowed disabled:opacity-50')
 
 interface LabPhotoButtonsProps {
   /** Photo for visitors without one at hand. */
@@ -47,22 +44,23 @@ export const LabPhotoButtons = ({
         onChange={onFile}
         className="hidden"
       />
-      <button
+      <Button
         type="button"
+        size="lg"
         disabled={disabled}
         onClick={() => fileInput.current?.click()}
-        className={cn(BUTTON, PRIMARY)}
       >
         {t('projects.lab.tryIt.choose')}
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
+        variant="secondary"
+        size="lg"
         disabled={disabled}
         onClick={() => void onExample()}
-        className={cn(BUTTON, OUTLINE)}
       >
         {t('projects.lab.tryIt.example')}
-      </button>
+      </Button>
     </div>
   )
 }

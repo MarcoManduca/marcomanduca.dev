@@ -10,7 +10,8 @@ export type InferenceRequest =
 export interface Prediction {
   photo: Blob
   predicted: Blob
-  uncertainty: Blob
+  /** Only from the models that estimate it. */
+  uncertainty: Blob | null
   milliseconds: number
 }
 

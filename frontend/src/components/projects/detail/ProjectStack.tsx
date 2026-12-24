@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { Tag } from '@/components/ui/Tag'
 import { useGetTechnologiesQuery } from '@/services/technologiesApi'
 import { groupTechnologies } from '@/utils/groupTechnologies'
 
@@ -25,11 +26,8 @@ export const ProjectStack = ({ technologies }: ProjectStackProps) => {
           </h3>
           <ul className="flex flex-wrap gap-1.5">
             {names.map((name) => (
-              <li
-                key={name}
-                className="rounded-md border border-edge px-2 py-1 text-[13px] text-body"
-              >
-                {name}
+              <li key={name}>
+                <Tag label={name} />
               </li>
             ))}
           </ul>

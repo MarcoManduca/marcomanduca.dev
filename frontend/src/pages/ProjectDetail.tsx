@@ -7,6 +7,7 @@ import { ProjectBody } from '@/components/projects/detail/ProjectBody'
 import { ProjectHero } from '@/components/projects/detail/ProjectHero'
 import { ProjectMetrics } from '@/components/projects/detail/ProjectMetrics'
 import { ProjectPager } from '@/components/projects/detail/ProjectPager'
+import { ProjectToc } from '@/components/projects/detail/ProjectToc'
 import { ProjectTopBar } from '@/components/projects/detail/ProjectTopBar'
 import { QuestBriefCards } from '@/components/projects/detail/QuestBriefCards'
 import { LabSection } from '@/components/projects/lab/LabSection'
@@ -69,9 +70,20 @@ export const ProjectDetail = () => {
         <QuestBriefCards brief={project.brief} />
         <ProjectMetrics metrics={project.metrics} />
       </div>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-16">
-        <ProjectBody markdown={markdown} />
-        <ProjectAside project={project} headings={headings} />
+      {/* The contents come before the text, and beside it from lg. */}
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16 lg:gap-y-4">
+        <ProjectToc
+          headings={headings}
+          hasLab={project.lab !== null}
+          hasGallery={project.media.length > 0}
+          className="lg:col-start-2"
+        />
+        <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <ProjectBody markdown={markdown} />
+        </div>
+        <div className="lg:col-start-2 lg:row-start-2">
+          <ProjectAside project={project} />
+        </div>
       </div>
       <ProjectGallery media={project.media} />
       {project.lab && <LabSection lab={project.lab} />}

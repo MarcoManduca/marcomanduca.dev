@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 
 import { StrokeIcon } from '@/components/ui/StrokeIcon'
+import { LABEL } from '@/components/ui/styles'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { QuestBrief } from '@/types'
 import { cn } from '@/utils/cn'
 
 import { BRIEF_ICONS } from './icons'
-import { LABEL } from './styles'
 
 const PARTS = ['objective', 'boss', 'rewards'] as const
 

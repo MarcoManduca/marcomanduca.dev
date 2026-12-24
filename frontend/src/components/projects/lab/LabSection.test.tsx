@@ -20,7 +20,9 @@ describe('LabSection', () => {
       clipPath: 'inset(0 0 0 50%)',
     })
     expect(screen.getByText('How to read Predicted IR')).toBeInTheDocument()
-    expect(screen.getByText('resunet_nll')).toBeInTheDocument()
+    expect(screen.getByText(/^Example computed with/)).toHaveTextContent(
+      'Example computed with resunet_nll',
+    )
   })
 
   it('reveals the layer picked in the view group', async () => {
@@ -94,6 +96,6 @@ describe('LabSection', () => {
     expect(
       screen.queryByRole('group', { name: 'Samples' }),
     ).not.toBeInTheDocument()
-    expect(screen.queryByText('resunet_nll')).not.toBeInTheDocument()
+    expect(screen.queryByText(/^Example computed with/)).not.toBeInTheDocument()
   })
 })

@@ -57,6 +57,7 @@ export const VersionsList = ({ slug, currentVersion }: VersionsListProps) => {
             </span>
             {version !== currentVersion && (
               <Button
+                size="sm"
                 variant="secondary"
                 disabled={isRollingBack}
                 aria-label={t('admin.learning.rollbackTo', { version })}

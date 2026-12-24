@@ -28,13 +28,17 @@ const toSample = (images: PredictionImages): LabSample => ({
       alt: text('predictedAlt'),
       description: text('predictedText'),
     },
-    {
-      id: 'uncertainty',
-      label: text('uncertainty'),
-      src: images.uncertainty,
-      alt: text('uncertaintyAlt'),
-      description: text('uncertaintyText'),
-    },
+    ...(images.uncertainty
+      ? [
+          {
+            id: 'uncertainty',
+            label: text('uncertainty'),
+            src: images.uncertainty,
+            alt: text('uncertaintyAlt'),
+            description: text('uncertaintyText'),
+          },
+        ]
+      : []),
   ],
 })
 

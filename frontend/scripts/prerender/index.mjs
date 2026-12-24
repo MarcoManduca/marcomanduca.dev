@@ -22,6 +22,7 @@ import { dirname, resolve } from 'node:path'
 
 import en from '../../src/i18n/locales/en.json' with { type: 'json' }
 import it from '../../src/i18n/locales/it.json' with { type: 'json' }
+import { byDeckOrder } from '../../src/utils/deckOrder.ts'
 
 import { fetchCollection, fetchDetails } from './api.mjs'
 import { injectContent, renderContent } from './content.mjs'
@@ -44,6 +45,7 @@ const [projects, articles] = await Promise.all([
   fetchCollection(API_URL, '/projects', { strict }),
   fetchCollection(API_URL, '/learning', { strict }),
 ])
+projects.sort(byDeckOrder)
 const content = {
   projects: await fetchDetails(API_URL, '/projects', projects, { strict }),
   articles: await fetchDetails(API_URL, '/learning', articles, { strict }),
