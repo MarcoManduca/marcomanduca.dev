@@ -141,12 +141,48 @@ describe('ProjectDetail', () => {
     ).toHaveAttribute('href', '/projects/portfolio-site')
   })
 
-  it('shows the lab last, with a call to try the model, when there is one', async () => {
+  it('unfolds the table of contents where it comes before the text', async () => {
+    renderDetail('data-pipeline')
+
+    await findTitle('Data pipeline')
+    const toggle = screen.getByRole('button', { name: 'On this page' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+
+    await userEvent.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      document.getElementById(toggle.getAttribute('aria-controls')!),
+    ).toHaveTextContent('How it works')
+  })
+
+  it('leads from the hero to the photo panel of a model that runs here', async () => {
+    const model = {
+      name: 'unet',
+      model_url: '/media/models/m.onnx',
+      download_mb: 40,
+      uncertainty: false,
+      description: null,
+    }
+    const inference = { models: [model] }
+    serveProject({ lab: { ...labFixture, inference } })
+    renderDetail('data-pipeline')
+
+    await findTitle('Data pipeline')
+    const target = screen
+      .getByRole('link', { name: 'Try the model' })
+      .getAttribute('href')!
+    expect(document.querySelector(target)).toBe(
+      screen.getByRole('group', { name: 'Try it on your own photo' }),
+    )
+  })
+
+  it('shows the lab last, with a call to open it, when there is one', async () => {
     serveProject({ lab: labFixture })
     renderDetail('data-pipeline')
 
     await findTitle('Data pipeline')
-    expect(screen.getByRole('link', { name: 'Try the model' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open the lab' })).toHaveAttribute(
       'href',
       '#project-lab',
     )
@@ -155,7 +191,7 @@ describe('ProjectDetail', () => {
       within(hero)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Try the model', 'Source code ↗'])
+    ).toEqual(['Open the lab', 'Source code ↗'])
     const lab = screen.getByRole('region', { name: 'Lab' })
     const gallery = screen.getByRole('region', { name: 'Gallery' })
     expect(gallery.compareDocumentPosition(lab)).toBe(
@@ -173,7 +209,7 @@ describe('ProjectDetail', () => {
       screen.queryByRole('heading', { level: 2, name: 'Lab' }),
     ).not.toBeInTheDocument()
     expect(
-      screen.queryByRole('link', { name: 'Try the model' }),
+      screen.queryByRole('link', { name: 'Open the lab' }),
     ).not.toBeInTheDocument()
   })
 

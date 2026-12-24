@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { LABEL } from '@/components/projects/detail/styles'
+import { LABEL } from '@/components/ui/styles'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { LabSample } from '@/types'
 import { cn } from '@/utils/cn'

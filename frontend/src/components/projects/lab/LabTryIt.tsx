@@ -1,16 +1,12 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { ACTION, PRIMARY } from '@/components/projects/detail/styles'
-import { useInfraredModel } from '@/hooks/useInfraredModel'
-import { useLanguage } from '@/hooks/useLanguage'
+import { LAB_TRY_ID } from '@/components/projects/detail/styles'
 import type { LabInference } from '@/types'
-import { cn } from '@/utils/cn'
 
-import { LabPhotoButtons } from './LabPhotoButtons'
-import { LabPrediction } from './LabPrediction'
-import { LabProgress } from './LabProgress'
+import { LabModelPicker } from './LabModelPicker'
+import { LabModelRun } from './LabModelRun'
 
 interface LabTryItProps {
   inference: LabInference
@@ -19,79 +15,44 @@ interface LabTryItProps {
 }
 
 /**
- * Runs the lab's model on the visitor's own photo, in the browser. The
- * download only starts on request: it weighs more than the whole site.
+ * Runs the lab's models on the visitor's own photo, in the browser. The
+ * photo stays when the model changes, to compare them on the same painting.
  */
 export const LabTryIt = ({ inference, example }: LabTryItProps) => {
   const { t } = useTranslation()
-  const { language } = useLanguage()
   const titleId = useId()
-  const { status, received, backend, images, error, load, predict } =
-    useInfraredModel(inference.model_url)
-  const running = status === 'running'
-  const copy = (key: string, options: Record<string, unknown> = {}) =>
-    t(`projects.lab.tryIt.${key}`, options)
-
-  const message = () => {
-    if (running) return copy('running')
-    if (status !== 'ready' || error) return ''
-    if (!images) return copy('ready')
-    return copy('done', {
-      seconds: (images.milliseconds / 1000).toLocaleString(language, {
-        maximumFractionDigits: 1,
-      }),
-      backend: copy(backend ?? 'wasm'),
-    })
-  }
+  const { models } = inference
+  const [name, setName] = useState(models[0].name)
+  const [photo, setPhoto] = useState<Blob | null>(null)
+  const model = models.find((item) => item.name === name) ?? models[0]
 
   return (
     <div
+      id={LAB_TRY_ID}
       role="group"
       aria-labelledby={titleId}
-      className="flex flex-col gap-5 rounded-[20px] bg-surface p-4 sm:p-6"
+      className="flex scroll-mt-24 flex-col gap-5 rounded-[20px] bg-surface p-4 sm:p-6"
     >
       <div className="flex flex-col gap-1.5">
         <h3
           id={titleId}
           className="text-2xl font-extrabold uppercase leading-none text-heading"
         >
-          {copy('title')}
+          {t('projects.lab.tryIt.title')}
         </h3>
         <p className="text-body">
-          {copy('intro', { size: inference.download_mb })}
+          {t('projects.lab.tryIt.intro', { count: models.length })}
         </p>
       </div>
-      {status === 'idle' && (
-        <button
-          type="button"
-          onClick={load}
-          className={cn(ACTION, PRIMARY, 'self-start')}
-        >
-          {copy('load')}
-        </button>
-      )}
-      {status === 'loading' && (
-        <LabProgress received={received} totalMb={inference.download_mb} />
-      )}
-      {(status === 'ready' || running) && (
-        <LabPhotoButtons
-          example={example}
-          disabled={running}
-          onPhoto={predict}
-        />
-      )}
-      {backend === 'wasm' && (
-        <p className="text-sm text-muted">{copy('slow')}</p>
-      )}
-      <p role="status" className="text-sm text-muted empty:hidden">
-        {message()}
-      </p>
-      {error && (
-        <p role="alert" className="text-danger">
-          {copy(`errors.${error}`)}
-        </p>
-      )}
-      {images && <LabPrediction images={images} />}
+      <LabModelPicker models={models} selected={model} onSelect={setName} />
+      {/* A new model starts afresh: the one before is freed from memory. */}
+      <LabModelRun
+        key={model.name}
+        model={model}
+        example={example}
+        photo={photo}
+        onPhoto={setPhoto}
+      />
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
+import { DECK_SPREAD } from '@/utils/deckPose'
+
 import { DeckButton } from './DeckButton'
 
 interface DeckControlsProps {
@@ -11,7 +13,8 @@ interface DeckControlsProps {
 
 /**
  * Previous / next buttons under the deck, for whoever cannot drag, around
- * the hint on how to flip through it.
+ * the hint on how to flip through it. As wide as the top card, without the
+ * fan on its right.
  */
 export const DeckControls = ({
   hintId,
@@ -21,7 +24,10 @@ export const DeckControls = ({
   const { t } = useTranslation()
 
   return (
-    <div className="mx-auto flex w-full max-w-[406px] items-center justify-between gap-3">
+    <div
+      style={{ paddingRight: DECK_SPREAD.x }}
+      className="mx-auto flex w-full max-w-[406px] items-center justify-between gap-3"
+    >
       <DeckButton
         direction="previous"
         label={t('home.sideQuests.previousCard')}

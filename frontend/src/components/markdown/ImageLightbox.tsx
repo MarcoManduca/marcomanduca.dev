@@ -42,7 +42,7 @@ export const ImageLightbox = ({ src, alt, onClose }: ImageLightboxProps) => {
         // The dialog itself is only hit outside the image: the backdrop.
         if (event.target === event.currentTarget) onClose()
       }}
-      className="max-h-[95vh] max-w-[95vw] overflow-auto rounded-2xl border border-edge bg-brand-cream p-4 pt-12 backdrop:bg-background/85"
+      className="m-auto max-h-[95vh] max-w-[95vw] overflow-auto rounded-2xl border border-edge bg-brand-cream p-4 pt-12 backdrop:bg-background/85"
     >
       <button
         type="button"

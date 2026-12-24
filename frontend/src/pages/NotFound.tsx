@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { Seo } from '@/components/seo/Seo'
+import { buttonStyles } from '@/components/ui/buttonStyles'
 import { LocaleLink } from '@/components/ui/LocaleLink'
 
 export const NotFound = () => {
@@ -13,14 +14,11 @@ export const NotFound = () => {
         description={t('notFound.message')}
         noindex
       />
-      <h1 className="font-mono text-6xl font-bold text-accent">
+      <h1 className="text-8xl font-extrabold text-accent">
         {t('notFound.title')}
       </h1>
       <p className="text-muted">{t('notFound.message')}</p>
-      <LocaleLink
-        to="/"
-        className="rounded-lg bg-warm px-5 py-2.5 text-sm font-medium text-background hover:bg-warm-hover"
-      >
+      <LocaleLink to="/" className={buttonStyles()}>
         {t('notFound.backHome')}
       </LocaleLink>
     </div>

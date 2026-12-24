@@ -14,22 +14,25 @@ export type InfraredStatus = 'idle' | 'loading' | 'ready' | 'running'
 export interface PredictionImages {
   photo: string
   predicted: string
-  uncertainty: string
+  uncertainty: string | null
   milliseconds: number
 }
 
 const toImages = (prediction: Prediction): PredictionImages => ({
   photo: URL.createObjectURL(prediction.photo),
   predicted: URL.createObjectURL(prediction.predicted),
-  uncertainty: URL.createObjectURL(prediction.uncertainty),
+  uncertainty:
+    prediction.uncertainty && URL.createObjectURL(prediction.uncertainty),
   milliseconds: prediction.milliseconds,
 })
 
 const revoke = ({ photo, predicted, uncertainty }: PredictionImages) =>
-  [photo, predicted, uncertainty].forEach((url) => URL.revokeObjectURL(url))
+  [photo, predicted, uncertainty].forEach(
+    (url) => url && URL.revokeObjectURL(url),
+  )
 
 /**
- * The lab's model in a web worker. Nothing is downloaded until `load`; the
+ * A model of the lab in a web worker. Nothing is downloaded until `load`; the
  * worker, and the memory of the model, go away with the component.
  */
 export const useInfraredModel = (modelUrl: string) => {
@@ -54,14 +57,24 @@ export const useInfraredModel = (modelUrl: string) => {
     setStatus(reason === 'load' ? 'idle' : 'ready')
   }
 
-  const onMessage = ({ data }: MessageEvent<InferenceResponse>) => {
+  const send = (request: InferenceRequest) =>
+    worker.current?.postMessage(request)
+
+  const predict = (photo: Blob) => {
+    setError(null)
+    setStatus('running')
+    send({ type: 'predict', photo })
+  }
+
+  const onMessage = (data: InferenceResponse, photo: Blob | null) => {
     switch (data.type) {
       case 'progress':
         setReceived(data.received)
         break
       case 'ready':
         setBackend(data.backend)
-        setStatus('ready')
+        if (photo) predict(photo)
+        else setStatus('ready')
         break
       case 'prediction':
         setImages(toImages(data.prediction))
@@ -72,10 +85,8 @@ export const useInfraredModel = (modelUrl: string) => {
     }
   }
 
-  const send = (request: InferenceRequest) =>
-    worker.current?.postMessage(request)
-
-  const load = () => {
+  /** Get the model ready, then run it on the photo when there is one. */
+  const load = (photo: Blob | null) => {
     stop()
     setError(null)
     setReceived(0)
@@ -84,16 +95,11 @@ export const useInfraredModel = (modelUrl: string) => {
       new URL('../workers/infrared.worker.ts', import.meta.url),
       { type: 'module' },
     )
-    worker.current.onmessage = onMessage
+    worker.current.onmessage = ({ data }: MessageEvent<InferenceResponse>) =>
+      onMessage(data, photo)
     // The worker script itself failed to load or to start.
     worker.current.onerror = () => fail('load')
     send({ type: 'load', modelUrl })
-  }
-
-  const predict = (photo: Blob) => {
-    setError(null)
-    setStatus('running')
-    send({ type: 'predict', photo })
   }
 
   return { status, received, backend, images, error, load, predict }

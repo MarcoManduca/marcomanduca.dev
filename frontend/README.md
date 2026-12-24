@@ -46,6 +46,11 @@ since they still ask for 0.16 (GHSA-238p-pmpm-9mq7): drop it once they accept
   `matchMedia` are unavailable). `useTheme` toggles and persists it. `brand.*` colours are fixed across themes (card foil).
 - **Fonts.** Barlow Condensed for headings/labels (`font-display`), Barlow for
   body text, JetBrains Mono for code.
+- **Shared looks.** Every button, and every link that looks like one, takes its
+  classes from `components/ui/buttonStyles.ts` (primary, secondary or danger;
+  `sm` in the admin tables, `md`, `lg` for a project's main actions). Section
+  titles, labels and panels come from `components/ui/styles.ts`; the project
+  pages have a larger title of their own (`components/projects/detail/styles.ts`).
 - **Footprints.** On the public pages the mouse leaves bare footprints on the
   background, left and right in turn every `STRIDE` pixels, fading after
   ~2 s (`useFootprints`, drawn by `components/layout/Footprints.tsx` behind
@@ -94,7 +99,7 @@ since they still ask for 0.16 (GHSA-238p-pmpm-9mq7): drop it once they accept
   subset of the CV skills). From `lg` the stats box stretches to the height of
   the side quests beside it. _Side Quests_ deals
   the published projects as a fanned deck: the featured one first
-  (`FEATURED_SLUG` in `hooks/useSideQuests.ts`), then oldest first, numbered
+  (`FEATURED_SLUG` in `utils/deckOrder.ts`), then oldest first, numbered
   `SQ: 01/NN` and closed by a face-down card that links to the contacts page.
   Drag the top card away, use the ←/→ buttons under the deck or press ←/→ on
   it to flip through it (`useCardDeck`, poses in `utils/deckPose.ts`); if the
@@ -105,7 +110,10 @@ since they still ask for 0.16 (GHSA-238p-pmpm-9mq7): drop it once they accept
   has one to three areas, all shown as chips on its cards and page, grouped
   in three colour families; the first sets the card's frame
   (`components/projects/areaStyles.ts`: build = frontend, backend, cloud;
-  data; intelligence = ML, DL, AI). It also has a context. Project cards show
+  data; intelligence = ML, DL, AI). It also has a context. The Projects page,
+  `projects.md` and `llms.txt` list them in the order of the Home deck
+  (`utils/deckOrder.ts`); with an odd number of projects the first card takes
+  the full row. Project cards show
   the cover, or the area art without one (`ProjectCover`), and are links as a whole
   (the title's link stretches over the card). From six projects
   up, the Projects page filters by area, context, technology and text
@@ -119,21 +127,34 @@ since they still ask for 0.16 (GHSA-238p-pmpm-9mq7): drop it once they accept
   states, the lab and the main links as buttons, the cover in its area's
   foil frame), the quest brief and key numbers, the markdown long read
   beside a side column (contents built from its `##` headings, with the
-  ids the renderer gives them through the shared `remarkHeadingIds`, the stack
+  ids the renderer gives them through the shared `remarkHeadingIds`; on phones
+  they come before the text, folded; then the stack
   grouped by the technologies' registry category, topics, resources and the
   CV quest the project was born in), the gallery, the optional lab last, and
   the previous and next side quests. The lab (`components/projects/lab/`)
   compares a sample's base image with a layer through a divider dragged
   across the image; its handle is a slider for the keyboard (arrows, Home,
   End) and screen readers.
-- **Lab model.** With `lab.inference` set, the lab also runs its model on the
-  visitor's photo (`LabTryIt`, `hooks/useInfraredModel.ts`). Nothing is
+- **Diagrams.** The SVGs in `public/images/projects/` are drawn 640 units wide
+  with labels of at least 14.5, so they stay readable in the text column; on
+  phones a tap opens them in full (`ImageLightbox`).
+- **Jumps to a section.** `ScrollToTop` brings the `#section` of the URL into
+  view, and `useHoldHashTarget` keeps it there while images above it load,
+  until the reader does something.
+- **Lab models.** With `lab.inference` set, the lab also runs its models on the
+  visitor's photo (`LabTryIt`, `hooks/useInfraredModel.ts`). A menu picks the
+  model (`LabModelPicker`); a new one replaces the one in memory and starts
+  from the same photo, so they can be compared (`LabModelRun`). The hero's lab
+  button becomes "Try the model" and leads there. The prediction is scaled to
+  its own range (`utils/irTensor.ts`), like the ready-made one. Nothing is
   downloaded until they ask, and the photo never leaves the browser.
   `workers/infrared.worker.ts` runs ONNX Runtime Web on WebGPU, or on
   WebAssembly (much slower) without it, off the main thread. The runtime is
   self-hosted, gzipped at build time (`vite/gzipAsset.ts`: CloudFront does not
-  compress files over 10 MB), and needs `'wasm-unsafe-eval'` in the CSP. See
-  `tools/lab-model/README.md` for the model file.
+  compress files over 10 MB; the plugin is registered twice in
+  `vite.config.ts`, for the dev server and for the worker build), and needs
+  `'wasm-unsafe-eval'` in the CSP. See
+  `tools/lab-model/README.md` for the model files.
 - **Card to page.** Opening a project morphs its cover from the card to the
   page with React's `<ViewTransition>` (`CoverTransition`). It needs the page
   in the same render as the click, so `ProjectLink` loads code and data on
@@ -152,6 +173,10 @@ since they still ask for 0.16 (GHSA-238p-pmpm-9mq7): drop it once they accept
   title and the bio, like the Home card; from `sm` it floats into the bio and
   the text wraps around it; from `lg` it is a portrait in its own column,
   beside the title and the bio. One element, placed per breakpoint (flex, float, grid areas).
+- **About index and skills.** From `lg` a sticky index beside the timelines
+  (`components/about/AboutIndex.tsx`) lists sections and entries and marks the
+  one being read, with the same scroll-spy. The skills are the five CV groups
+  plus a card for the languages, which is not on the Home radar.
 - **About timeline.** Every experience and education entry is a card with
   its dot on a rail (`components/about/Timeline.tsx`). A scroll-spy
   (`useScrollSpy`) lights up the entry crossing a reading line at 35% of the

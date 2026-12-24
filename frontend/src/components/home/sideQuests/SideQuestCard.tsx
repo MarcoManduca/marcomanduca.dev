@@ -45,11 +45,11 @@ export const SideQuestCard = ({
         {localize(project.title)}
       </h3>
       <CoverTransition slug={project.slug}>
-        <div className="h-[120px] shrink-0 overflow-hidden rounded-xl border border-edge bg-background lg:h-[150px]">
+        <div className="h-[120px] shrink-0 overflow-hidden rounded-xl border border-edge bg-background max-[359px]:h-24 lg:h-[150px]">
           <ProjectCover project={project} lazy draggable={false} />
         </div>
       </CoverTransition>
-      <p className="line-clamp-3 shrink-0 text-sm leading-relaxed text-body">
+      <p className="line-clamp-3 shrink-0 text-sm max-[389px]:line-clamp-5 leading-relaxed text-body">
         {localize(project.description)}
       </p>
       <div className="flex shrink-0 flex-wrap gap-1.5">

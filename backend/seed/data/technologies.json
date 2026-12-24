@@ -20,6 +20,7 @@
   { "name": "DynamoDB", "icon": "dynamodb", "category": "cloud" },
   { "name": "Terraform", "icon": "terraform", "category": "cloud" },
   { "name": "Docker", "icon": "docker", "category": "cloud" },
+  { "name": "GitHub Actions", "icon": "github-actions", "category": "cloud" },
   { "name": "pytest", "icon": "pytest", "category": "testing" },
   { "name": "Vitest", "icon": "vitest", "category": "testing" },
   { "name": "Jupyter", "icon": "jupyter", "category": "tooling" },

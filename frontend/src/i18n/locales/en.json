@@ -19,6 +19,7 @@
     "viewAll": "View all",
     "readMore": "Read more",
     "enlargeImage": "Enlarge image",
+    "onThisPage": "On this page",
     "close": "Close"
   },
   "home": {
@@ -172,7 +173,7 @@
   },
   "about": {
     "title": "About me",
-    "subtitle": "AI & Data professional building AI solutions for business teams.",
+    "subtitle": "From raw data to decisions, with AI where it helps.",
     "downloadCv": "Download CV",
     "cvError": "Could not open the CV. Please try again later.",
     "bio": "AI & Data professional with {{years}} years of experience in data and business intelligence. I independently design and build AI solutions for business teams, from retrieval across company sources to content generation, using Python, AWS and agentic development with Claude Code. Background in statistics and consulting, with an MSc in Data Science in progress.",
@@ -189,12 +190,14 @@
     "certificateVerify": "Verify credential",
     "skillsTitle": "Skills",
     "skillGroups": {
-      "programming": "Programming & Back End",
+      "programming": "Programming & Backend",
       "aiMl": "AI & Machine/Deep Learning",
       "cloudDevops": "Cloud & DevOps",
       "databases": "Databases",
       "biCrm": "BI & CRM"
     },
+    "languagesTitle": "Languages",
+    "languages": ["Italian (native)", "English (B2/C1)"],
     "experience": [
       {
         "start": "2020-11",
@@ -241,7 +244,7 @@
           {
             "title": "",
             "highlights": [
-              "Reporting: developed and maintained SAS Viya reports, covering back-end and front-end data management, for business users' operational dashboards.",
+              "Reporting: developed and maintained SAS Viya reports, covering backend and frontend data management, for business users' operational dashboards.",
               "Compliance: led a cross-functional project to monitor report access, ensuring GDPR compliance and data quality."
             ]
           }
@@ -481,7 +484,6 @@
       "boss": "Final Boss",
       "rewards": "Rewards",
       "metrics": "Key numbers",
-      "toc": "On this page",
       "stack": "Stack",
       "topics": "Topics",
       "questOrigin": "Born during the quest",
@@ -491,15 +493,20 @@
     },
     "lab": {
       "title": "Lab",
-      "intro": "Drag the divider across the image to compare the photo with what the model produced.",
+      "intro": "Drag the divider across the image to compare the photo with the predicted infrared, the real one and the residual.",
       "model": "Model",
+      "madeWith": "Example computed with",
       "base": "Photo",
       "compare": "Compare",
       "samples": "Samples",
       "view": "View",
       "tryIt": {
         "title": "Try it on your own photo",
-        "intro": "The model runs in your browser, on your device: the photo is never uploaded. The first time it downloads about {{size}} MB.",
+        "intro_one": "The model runs in your browser, on your device: the photo is never uploaded.",
+        "intro_other": "Choose one of the {{count}} models and compare them on the same photo. They run in your browser, on your device: the photo is never uploaded.",
+        "withUncertainty": "Infrared and uncertainty",
+        "infraredOnly": "Infrared only",
+        "size": "The first time it downloads about {{size}} MB.",
         "load": "Load the model",
         "loading": "Loading the model",
         "starting": "Starting the model…",
@@ -600,7 +607,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "subtitle": "How your personal data is handled when you use this website.",
-    "lastUpdated": "Last updated: 18 December 2026",
+    "lastUpdated": "Last updated: 22 December 2026",
     "sections": [
       {
         "heading": "Data Controller",
@@ -621,6 +628,10 @@
       {
         "heading": "How long I keep it",
         "body": "Your message is stored only as an email for the time needed to handle your request and any follow-up correspondence, after which it is deleted. The website itself does not store contact submissions in any database. The code derived from the IP address expires after about 15 minutes and is then deleted automatically, normally within a few days."
+      },
+      {
+        "heading": "Photos tried in the lab",
+        "body": "Some project pages have a lab where you can try a model on a photo of your own. The model runs entirely in your browser: the photo is never sent to this website or to anyone else, is not saved, and is gone when you close or reload the page."
       },
       {
         "heading": "Your rights",

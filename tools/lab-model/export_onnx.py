@@ -33,6 +33,15 @@ import tensorflow as tf
 import tf2onnx
 from onnx import TensorProto, helper, numpy_helper
 
+# Modules of the repository that register the custom layers of its models.
+LAYER_MODULES = (
+    "norm_utils",
+    "nll_layers",
+    "residual_head",
+    "efficientnet_unet",
+    "unet_restormer",
+    "unet_v2",
+)
 INPUT_SHAPE = (1, 384, 512, 3)
 OPSET = 17
 # Smaller tensors (biases, normalisation) stay float32: nothing to gain.
@@ -45,7 +54,7 @@ def load_model(repo: Path, checkpoint: Path) -> tf.keras.Model:
     """Load a checkpoint with the custom layers its repository registers."""
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(repo))
-    for module in ("norm_utils", "nll_layers", "efficientnet_unet"):
+    for module in LAYER_MODULES:
         importlib.import_module(f"scripts.{module}")
     return tf.keras.models.load_model(repo / checkpoint, compile=False)
 
@@ -61,6 +70,9 @@ def to_onnx(model: tf.keras.Model) -> onnx.ModelProto:
     proto, _ = tf2onnx.convert.from_function(
         predict, input_signature=[signature], opset=OPSET
     )
+    # EfficientNet's normalisation constants are folded into the graph but stay
+    # listed as inputs. The checker rejects the file if a node still needs one.
+    del proto.graph.input[1:]
     return proto
 
 

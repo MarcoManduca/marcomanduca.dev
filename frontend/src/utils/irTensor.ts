@@ -1,7 +1,8 @@
 /**
- * Pixels to tensors and back for the lab's RGB → IR model
- * (tools/lab-model): `[1, 384, 512, 3]` colours in, `[1, 384, 512, 2]` out,
- * the expected infrared (0–1) and the log of its Laplace scale.
+ * Pixels to tensors and back for the lab's RGB → IR models
+ * (tools/lab-model): `[1, 384, 512, 3]` colours in, the expected infrared
+ * (0–1) out, `[1, 384, 512, 1]`. Some models add a second channel: the log
+ * of its Laplace scale, how unsure they are.
  */
 
 export const MODEL_WIDTH = 512
@@ -61,20 +62,22 @@ const normalise = (values: Float32Array): Float32Array => {
   return white > 0 ? values.map((value) => value / white) : values
 }
 
-/** The model's output as two greyscale images (RGBA bytes). */
-export const fromModelOutput = (output: Float32Array) => {
-  const pixels = output.length / 2
-  const infrared = new Float32Array(pixels)
-  const scale = new Float32Array(pixels)
-  for (let pixel = 0; pixel < pixels; pixel += 1) {
-    infrared[pixel] = output[pixel * 2]
-    const logScale = output[pixel * 2 + 1]
-    scale[pixel] = Math.exp(
-      Math.min(LOG_SCALE_LIMIT, Math.max(-LOG_SCALE_LIMIT, logScale)),
-    )
-  }
-  return {
-    predicted: toGreyscale(infrared),
-    uncertainty: toGreyscale(normalise(scale)),
-  }
-}
+/** One channel of an output whose channels are interleaved. */
+const channel = (output: Float32Array, index: number, channels: number) =>
+  output.filter((_, position) => position % channels === index)
+
+const toScale = (logScale: number) =>
+  Math.exp(Math.min(LOG_SCALE_LIMIT, Math.max(-LOG_SCALE_LIMIT, logScale)))
+
+/**
+ * The model's output as greyscale images (RGBA bytes), each on its own white
+ * point: the infrared like the lab's ready-made samples, and the uncertainty
+ * of the models with a second channel.
+ */
+export const fromModelOutput = (output: Float32Array, channels: number) => ({
+  predicted: toGreyscale(normalise(channel(output, 0, channels))),
+  uncertainty:
+    channels > 1
+      ? toGreyscale(normalise(channel(output, 1, channels).map(toScale)))
+      : null,
+})

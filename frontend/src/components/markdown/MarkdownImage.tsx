@@ -37,7 +37,7 @@ export const MarkdownImage = ({ src, alt = '', title }: MarkdownImageProps) => {
           alt={alt}
           loading="lazy"
           decoding="async"
-          className="mx-auto max-h-128 w-auto"
+          className="mx-auto max-h-160 w-auto"
         />
       </button>
       {caption && (

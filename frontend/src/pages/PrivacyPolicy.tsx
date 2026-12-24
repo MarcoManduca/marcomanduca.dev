@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 
 import { Seo } from '@/components/seo/Seo'
 import { Prose } from '@/components/ui/Prose'
+import { SECTION_TITLE } from '@/components/ui/styles'
+import { cn } from '@/utils/cn'
 
 interface PrivacySection {
   heading: string
@@ -25,7 +27,7 @@ export const PrivacyPolicy = () => {
       <Prose className="mt-8 space-y-8">
         {sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="text-left text-xl font-semibold text-heading">
+            <h2 className={cn(SECTION_TITLE, 'text-left')}>
               {section.heading}
             </h2>
             <p className="mt-2 leading-relaxed text-body">{section.body}</p>

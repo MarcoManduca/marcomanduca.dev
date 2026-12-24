@@ -72,12 +72,22 @@ export interface LabSample {
   layers: LabLayer[]
 }
 
-/** The lab's model as a file the browser runs on the visitor's photo. */
-export interface LabInference {
+/** A model of the lab as a file the browser runs on the visitor's photo. */
+export interface LabModel {
+  name: string
   /** Site path of the ONNX file. */
   model_url: string
   /** What the visitor downloads, runtime included. */
   download_mb: number
+  /** Whether it also says how unsure it is of each pixel. */
+  uncertainty: boolean
+  /** What sets it apart from the others. */
+  description: LocalizedText | null
+}
+
+/** The models visitors can try; the first is preselected. */
+export interface LabInference {
+  models: LabModel[]
 }
 
 /** Optional interactive demo of a project page. */

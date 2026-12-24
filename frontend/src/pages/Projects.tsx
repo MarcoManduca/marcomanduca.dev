@@ -10,6 +10,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useGetProjectsQuery } from '@/services/projectsApi'
 import { useGetTechnologiesQuery } from '@/services/technologiesApi'
+import { byDeckOrder } from '@/utils/deckOrder'
 import { EMPTY_PROJECT_FILTERS, filterProjects } from '@/utils/filterProjects'
 
 /** Below this many projects, search and filters are more chrome than help. */
@@ -26,7 +27,8 @@ export const Projects = () => {
   const [filters, setFilters] = useState(EMPTY_PROJECT_FILTERS)
 
   const filtered = useMemo(
-    () => filterProjects(data ?? [], filters, localize),
+    () =>
+      filterProjects([...(data ?? [])].sort(byDeckOrder), filters, localize),
     [data, filters, localize],
   )
 
@@ -48,8 +50,13 @@ export const Projects = () => {
       {isError && !data && <ErrorState onRetry={() => void refetch()} />}
       {data && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {filtered.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {/* An odd count: the first takes a row, so none is left alone. */}
+          {filtered.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              wide={index === 0 && filtered.length % 2 === 1}
+            />
           ))}
         </div>
       )}

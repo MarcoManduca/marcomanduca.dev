@@ -75,6 +75,38 @@ describe('ScrollToTop', () => {
     expect(window.scrollTo).not.toHaveBeenCalled()
   })
 
+  it('holds the hash target in place until the reader does something', async () => {
+    let resizePage = () => {}
+    const disconnect = vi.fn()
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resizePage = callback
+        }
+        observe() {}
+        disconnect = disconnect
+      },
+    )
+    const scrollBy = vi
+      .spyOn(window, 'scrollBy')
+      .mockImplementation(() => undefined)
+    renderWithProviders(<Pages />, { route: '/anchored#section' })
+    const section = screen.getByRole('heading', { name: 'Section' })
+    resizePage()
+
+    section.getBoundingClientRect = () => ({ top: 700 }) as DOMRect
+    resizePage()
+    expect(scrollBy).toHaveBeenCalledExactlyOnceWith(0, 700)
+    expect(disconnect).not.toHaveBeenCalled()
+
+    await userEvent.click(section)
+    expect(disconnect).toHaveBeenCalled()
+
+    vi.unstubAllGlobals()
+    scrollBy.mockRestore()
+  })
+
   it('scrolls to a hash target that renders after the page', async () => {
     renderWithProviders(<Pages />, { route: '/next' })
     vi.mocked(window.scrollTo).mockClear()

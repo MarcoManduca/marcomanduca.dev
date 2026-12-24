@@ -5,9 +5,10 @@ up to four layers (a model output, the ground truth, a residual...) that a
 slider reveals over it.
 """
 
-from typing import Annotated
+from pathlib import PurePosixPath
+from typing import Annotated, Any
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from src.schemas.common import LocalizedLabel, LocalizedLine, MediaRef
 from src.schemas.project_parts import MediaItem
@@ -89,23 +90,61 @@ class LabSample(BaseModel):
     _unique_layers = field_validator("layers")(_require_unique_ids)
 
 
-class LabInference(BaseModel):
-    """The lab's model as a file visitors run in their browser.
+class LabModel(BaseModel):
+    """A model of the lab as a file visitors run in their browser.
 
     Attributes
     ----------
+    name : str
+        Name of the model (``"resunet_nll"``), unique within the lab.
     model_url : str
         ONNX file under ``/media/models/`` (see ``tools/lab-model``). Only
         the site itself: the page's CSP blocks downloads from elsewhere.
     download_mb : int
         Size announced before the download, runtime included.
+    uncertainty : bool
+        Whether the model also says how unsure it is of each pixel.
+    description : LocalizedLine or None
+        What sets the model apart from the others.
     """
 
+    name: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,63}$")]
     model_url: Annotated[
         str,
         Field(pattern=r"^/media/models/[a-z0-9][a-z0-9.-]*\.onnx$", max_length=200),
     ]
     download_mb: int = Field(gt=0, le=200)
+    uncertainty: bool = False
+    description: LocalizedLine | None = None
+
+
+class LabInference(BaseModel):
+    """The models visitors can run on their own photo.
+
+    Attributes
+    ----------
+    models : list[LabModel]
+        One to twenty models, with distinct names; the first is preselected.
+    """
+
+    models: list[LabModel] = Field(min_length=1, max_length=20)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _read_single_model(cls, data: Any) -> Any:
+        """Read a lab stored when it had one model, with an uncertainty."""
+        if not isinstance(data, dict) or "model_url" not in data:
+            return data
+        name = PurePosixPath(str(data["model_url"])).stem
+        return {"models": [{"name": name, "uncertainty": True, **data}]}
+
+    @field_validator("models")
+    @classmethod
+    def _require_unique_names(cls, models: list[LabModel]) -> list[LabModel]:
+        """Reject a list where two models share the same name."""
+        if len({model.name for model in models}) != len(models):
+            raise ValueError("Model names must be unique.")
+        return models
 
 
 class ProjectLab(BaseModel):
@@ -116,9 +155,9 @@ class ProjectLab(BaseModel):
     kind : LabKind
         Which demo the page embeds.
     model : str or None
-        Name of the model behind the outputs, shown as a tag.
+        Name of the model the samples were computed with.
     inference : LabInference or None
-        Lets visitors run the model on their own photo, when present.
+        Lets visitors run the models on their own photo, when present.
     samples : list[LabSample]
         One to six examples, with distinct ids.
     """

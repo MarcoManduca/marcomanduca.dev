@@ -32,6 +32,7 @@
   --color-warm: var(--theme-warm);
   --color-warm-hover: var(--theme-warm-hover);
   --color-highlight: var(--theme-highlight);
+  --color-highlight-deep: var(--theme-highlight-deep);
   --color-body: var(--theme-body);
   --color-heading: var(--theme-heading);
   --color-muted: var(--theme-muted);
@@ -208,6 +209,7 @@
     --theme-warm: #9c4a12;
     --theme-warm-hover: #7e3a0c;
     --theme-highlight: #7a5a12;
+    --theme-highlight-deep: #6b4e0f; /* 4.5:1 on a 15% highlight tint */
     --theme-body: #2e3a33;
     --theme-heading: #0b3a44;
     --theme-muted: #6e5e3e;
@@ -217,6 +219,7 @@
     --theme-card-ink: #0b3a44;
     --theme-card-accent: #9c4a12;
     --theme-card-muted: #6e5e3e;
+    --theme-deck-shade: 0.4; /* parchment turns muddy when darkened */
   }
 
   [data-theme='dark'] {
@@ -231,6 +234,7 @@
     --theme-warm: #f38c30;
     --theme-warm-hover: #f7a455;
     --theme-highlight: #f4df6d;
+    --theme-highlight-deep: #f4df6d;
     --theme-body: #c9d8dc;
     --theme-heading: #f4f0f0;
     --theme-muted: #7f9aa1;
@@ -240,6 +244,7 @@
     --theme-card-ink: #0d1b1f;
     --theme-card-accent: #a8501a;
     --theme-card-muted: #3f5a61;
+    --theme-deck-shade: 1;
   }
 
   body {

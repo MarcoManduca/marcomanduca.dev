@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
 
 import { useAchievementProgress } from '@/hooks/useAchievementProgress'
+import { useLanguage } from '@/hooks/useLanguage'
 import type { AchievementId } from '@/types'
 import { ACHIEVEMENT_GOALS, achievementHintKey } from '@/utils/achievements'
 import { cn } from '@/utils/cn'
+import { formatCount } from '@/utils/formatCount'
 
 interface AchievementTileProps {
   id: AchievementId
@@ -12,9 +14,11 @@ interface AchievementTileProps {
 
 export const AchievementTile = ({ id, unlocked }: AchievementTileProps) => {
   const { t } = useTranslation()
+  const { language } = useLanguage()
   const progress = useAchievementProgress(id)
   const goal = ACHIEVEMENT_GOALS[id]
   const showProgress = goal !== undefined && progress !== undefined && !unlocked
+  const count = (value: number) => formatCount(value, language)
 
   return (
     <li
@@ -27,10 +31,12 @@ export const AchievementTile = ({ id, unlocked }: AchievementTileProps) => {
     >
       <span className="font-display text-base font-bold uppercase leading-tight tracking-wide">
         {t(`game.achievements.${id}.name`)}
-        {showProgress && ` ${Math.min(progress, goal)}/${goal}`}
+        {showProgress && ` ${count(Math.min(progress, goal))}/${count(goal)}`}
       </span>
       <span className={cn('text-xs', unlocked ? 'opacity-80' : 'text-muted')}>
-        {t(`game.achievements.${id}.${achievementHintKey(id)}`, { goal })}
+        {t(`game.achievements.${id}.${achievementHintKey(id)}`, {
+          goal: goal && count(goal),
+        })}
       </span>
       <span className="sr-only">
         {t(unlocked ? 'game.unlocked' : 'game.locked')}

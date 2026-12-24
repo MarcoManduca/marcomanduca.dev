@@ -40,7 +40,11 @@ export const MediaUploadResult = ({
             <p className="font-mono text-xs text-body">
               {t('admin.media.publicPath')}: {publicPath}
             </p>
-            <Button variant="secondary" onClick={() => void copy(publicPath)}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void copy(publicPath)}
+            >
               {copied ? t('admin.media.copied') : t('admin.media.copy')}
             </Button>
           </div>

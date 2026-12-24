@@ -63,7 +63,9 @@ describe('AboutMe', () => {
     renderWithProviders(<AboutMe />)
 
     expect(screen.getByText('November 2020 — Present')).toBeInTheDocument()
-    expect(screen.getByText('MSc in Data Science')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'MSc in Data Science' }),
+    ).toBeInTheDocument()
     expect(screen.getAllByText('Python').length).toBeGreaterThan(0)
     expect(screen.getByText('Power BI')).toBeInTheDocument()
   })
@@ -162,7 +164,7 @@ describe('AboutMe', () => {
     expect(within(master).queryByText('Certification')).not.toBeInTheDocument()
   })
 
-  it('groups the skills like the CV and the Home stats', () => {
+  it('groups the skills like the Home stats, then lists the languages', () => {
     renderWithProviders(<AboutMe />)
 
     const skills = screen.getByRole('heading', { level: 2, name: 'Skills' })
@@ -171,12 +173,14 @@ describe('AboutMe', () => {
       .getAllByRole('heading', { level: 3 })
       .map((heading) => heading.textContent)
     expect(groups).toEqual([
-      'Programming & Back End',
+      'Programming & Backend',
       'AI & Machine/Deep Learning',
       'Cloud & DevOps',
       'Databases',
       'BI & CRM',
+      'Languages',
     ])
+    expect(within(skills).getByText('English (B2/C1)')).toBeInTheDocument()
     expect(screen.getByText('Claude Code')).toBeInTheDocument()
   })
 
@@ -217,6 +221,33 @@ describe('AboutMe', () => {
     })
     scrollTo(1300)
     expect(currentEntry()[0]).toHaveTextContent('MSc in Data Science')
+  })
+
+  it('indexes the sections and CV entries, lighting up the current one', () => {
+    renderWithProviders(<AboutMe />, { route: '/about-me#study-2015-09' })
+
+    const index = within(
+      screen.getByRole('navigation', { name: 'On this page' }),
+    )
+    const links = index.getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual([
+      'Experience',
+      'Business Data Analyst',
+      'Business Intelligence Consultant',
+      'Education',
+      'MSc in Data Science',
+      'Master in AI & Data Analytics for Business',
+      'BSc in Statistics',
+      'Skills',
+    ])
+    links.forEach((link) =>
+      expect(
+        document.querySelector(link.getAttribute('href')!),
+      ).toBeInTheDocument(),
+    )
+    expect(index.getByRole('link', { current: 'location' })).toHaveTextContent(
+      'BSc in Statistics',
+    )
   })
 
   it('keeps the linked entry highlighted until the reader scrolls away', () => {

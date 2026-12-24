@@ -19,6 +19,7 @@
     "viewAll": "Vedi tutti",
     "readMore": "Leggi di più",
     "enlargeImage": "Ingrandisci immagine",
+    "onThisPage": "In questa pagina",
     "close": "Chiudi"
   },
   "home": {
@@ -112,7 +113,7 @@
       "active": "Quest attive",
       "completed": "Quest completate",
       "nextQuest": "[Prossima quest]",
-      "nextQuestHint": "Hai una missione da propormi? Scrivimi",
+      "nextQuestHint": "Hai una quest da propormi? Scrivimi",
       "fullPath": "Tutto il percorso",
       "types": {
         "work": "Lavoro",
@@ -120,8 +121,8 @@
       },
       "fields": {
         "guild": "Gilda",
-        "started": "Iniziata a",
-        "completed": "Completata in",
+        "started": "Inizio",
+        "completed": "Fine",
         "objective": "Obiettivo",
         "boss": "Final Boss",
         "rewards": "Ricompense"
@@ -172,10 +173,10 @@
   },
   "about": {
     "title": "Chi sono",
-    "subtitle": "Professionista AI & Data: creo soluzioni AI per i team di business.",
+    "subtitle": "Dai dati grezzi alle decisioni, con l'AI dove serve.",
     "downloadCv": "Scarica il CV",
     "cvError": "Impossibile aprire il CV. Riprova più tardi.",
-    "bio": "Professionista AI & Data con {{years}} anni di esperienza in data e business intelligence. Progetto e sviluppo in autonomia soluzioni AI per i team di business, dal recupero di informazioni dalle fonti aziendali alla generazione di contenuti, con Python, AWS e sviluppo agentico con Claude Code. Background in statistica e consulenza, con una Laurea magistrale in Data Science in corso.",
+    "bio": "Professionista AI & Data con {{years}} anni di esperienza in data e business intelligence. Progetto e sviluppo in autonomia soluzioni AI per i team di business, dal recupero di informazioni dalle fonti aziendali alla generazione di contenuti, con Python, AWS e sviluppo agentico con Claude Code. Background in statistica e consulenza, con una Laurea Magistrale in Data Science in corso.",
     "portraitAlt": "Foto di Marco Manduca",
     "experienceTitle": "Esperienza",
     "educationTitle": "Formazione",
@@ -189,12 +190,14 @@
     "certificateVerify": "Verifica la credenziale",
     "skillsTitle": "Competenze",
     "skillGroups": {
-      "programming": "Programmazione & Back end",
+      "programming": "Programmazione & Backend",
       "aiMl": "AI & Machine/Deep Learning",
       "cloudDevops": "Cloud & DevOps",
       "databases": "Database",
       "biCrm": "BI & CRM"
     },
+    "languagesTitle": "Lingue",
+    "languages": ["Italiano (madrelingua)", "Inglese (B2/C1)"],
     "experience": [
       {
         "start": "2020-11",
@@ -241,7 +244,7 @@
           {
             "title": "",
             "highlights": [
-              "Reporting: ho sviluppato e mantenuto report SAS Viya, con gestione dati back-end e front-end, per le dashboard operative degli utenti di business.",
+              "Reporting: ho sviluppato e mantenuto report SAS Viya, con gestione dati backend e frontend, per le dashboard operative degli utenti di business.",
               "Compliance: ho guidato un progetto cross-funzionale per monitorare gli accessi ai report, garantendo conformità GDPR e qualità del dato."
             ]
           }
@@ -259,7 +262,7 @@
         "degree": "Laurea Magistrale in Data Science",
         "school": "Università degli Studi di Milano-Bicocca",
         "department": "Dipartimento di Informatica, Sistemistica e Comunicazione (DISCo)",
-        "summary": "Laurea magistrale in inglese sull'analisi dei big data con tecniche statistiche e modelli computazionali avanzati: basi solide in statistica e informatica, con uno sguardo multidisciplinare agli aspetti giuridici, sociali ed economici.",
+        "summary": "Laurea Magistrale in inglese sull'analisi dei big data con tecniche statistiche e modelli computazionali avanzati: basi solide in statistica e informatica, con uno sguardo multidisciplinare agli aspetti giuridici, sociali ed economici.",
         "facts": [
           {
             "label": "Classe",
@@ -481,7 +484,6 @@
       "boss": "Final Boss",
       "rewards": "Ricompense",
       "metrics": "Numeri chiave",
-      "toc": "In questa pagina",
       "stack": "Stack",
       "topics": "Argomenti",
       "questOrigin": "Nata durante la quest",
@@ -491,15 +493,20 @@
     },
     "lab": {
       "title": "Laboratorio",
-      "intro": "Trascina il divisore sull'immagine per confrontare la foto con ciò che ha prodotto il modello.",
+      "intro": "Trascina il divisore sull'immagine per confrontare la foto con l'infrarosso previsto, quello reale e il residuo.",
       "model": "Modello",
+      "madeWith": "Esempio calcolato con",
       "base": "Foto",
       "compare": "Confronta",
       "samples": "Esempi",
       "view": "Vista",
       "tryIt": {
         "title": "Provalo su una tua foto",
-        "intro": "Il modello gira nel tuo browser, sul tuo dispositivo: la foto non viene mai caricata online. La prima volta scarica circa {{size}} MB.",
+        "intro_one": "Il modello gira nel tuo browser, sul tuo dispositivo: la foto non viene mai caricata online.",
+        "intro_other": "Scegli uno dei {{count}} modelli e confrontali sulla stessa foto. Girano nel tuo browser, sul tuo dispositivo: la foto non viene mai caricata online.",
+        "withUncertainty": "Infrarosso e incertezza",
+        "infraredOnly": "Solo infrarosso",
+        "size": "La prima volta scarica circa {{size}} MB.",
         "load": "Carica il modello",
         "loading": "Caricamento del modello",
         "starting": "Avvio del modello…",
@@ -600,7 +607,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "subtitle": "Come vengono trattati i tuoi dati personali quando usi questo sito.",
-    "lastUpdated": "Ultimo aggiornamento: 18 dicembre 2026",
+    "lastUpdated": "Ultimo aggiornamento: 22 dicembre 2026",
     "sections": [
       {
         "heading": "Titolare del trattamento",
@@ -621,6 +628,10 @@
       {
         "heading": "Per quanto tempo li conservo",
         "body": "Il tuo messaggio viene conservato solo come email per il tempo necessario a gestire la tua richiesta e l'eventuale corrispondenza successiva, dopodiché viene eliminato. Il sito non memorizza i messaggi di contatto in alcun database. Il codice ricavato dall'indirizzo IP scade dopo circa 15 minuti e viene poi cancellato automaticamente, di norma entro pochi giorni."
+      },
+      {
+        "heading": "Foto provate nel laboratorio",
+        "body": "Alcune pagine dei progetti hanno un laboratorio in cui puoi provare un modello su una tua foto. Il modello gira interamente nel tuo browser: la foto non viene mai inviata al sito né ad altri, non viene salvata e scompare quando chiudi o ricarichi la pagina."
       },
       {
         "heading": "I tuoi diritti",

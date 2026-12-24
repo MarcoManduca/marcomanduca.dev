@@ -66,11 +66,12 @@ export const aboutMe = ({ copy: { about }, today }) => {
     h('h2', null, about.educationTitle),
     ...about.education.flatMap(educationEntry),
     h('h2', null, about.skillsTitle),
-    list(
-      SKILL_GROUPS.map(
+    list([
+      ...SKILL_GROUPS.map(
         (group) =>
           `${about.skillGroups[group]}: ${about.skills[group].join(', ')}`,
       ),
-    ),
+      `${about.languagesTitle}: ${about.languages.join(', ')}`,
+    ]),
   ]
 }

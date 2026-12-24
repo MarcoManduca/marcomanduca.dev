@@ -2,9 +2,8 @@ import { useTranslation } from 'react-i18next'
 
 import { QuestIcon } from '@/components/quests/QuestIcon'
 import { LocaleLink } from '@/components/ui/LocaleLink'
+import { LABEL } from '@/components/ui/styles'
 import { useQuestOrigin } from '@/hooks/useQuestOrigin'
-
-import { LABEL } from './styles'
 
 interface QuestOriginProps {
   /** About page anchor of the CV entry, e.g. `study-2025-09`. */

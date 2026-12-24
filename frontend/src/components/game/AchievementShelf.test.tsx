@@ -32,9 +32,9 @@ describe('AchievementShelf', () => {
     })
 
     expect(screen.getByText('Explorer 1/3')).toBeInTheDocument()
-    expect(screen.getByText('Level Up 420/1000')).toBeInTheDocument()
+    expect(screen.getByText('Level Up 420/1,000')).toBeInTheDocument()
     expect(
-      screen.getByText('Leave 1000 footprints with the mouse'),
+      screen.getByText('Leave 1,000 footprints with the mouse'),
     ).toBeInTheDocument()
   })
 
@@ -53,7 +53,7 @@ describe('AchievementShelf', () => {
     })
 
     expect(within(tile(/Level Up/)!).getByText('Unlocked')).toBeInTheDocument()
-    expect(screen.queryByText(/1000\/1000/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/1,000\/1,000/)).not.toBeInTheDocument()
   })
 
   it('follows the footprints left while it is on screen', () => {
@@ -65,7 +65,7 @@ describe('AchievementShelf', () => {
       store.dispatch(leaveFootprint())
     })
 
-    expect(screen.getByText('Level Up 421/1000')).toBeInTheDocument()
+    expect(screen.getByText('Level Up 421/1,000')).toBeInTheDocument()
   })
 
   it('asks touch screens to walk by scrolling for Level Up', () => {
@@ -76,7 +76,7 @@ describe('AchievementShelf', () => {
 
     expect(
       within(tile(/Level Up/)!).getByText(
-        'Walk 1000 steps by scrolling the pages',
+        'Walk 1,000 steps by scrolling the pages',
       ),
     ).toBeInTheDocument()
     vi.unstubAllGlobals()

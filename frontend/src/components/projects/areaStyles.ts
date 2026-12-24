@@ -6,6 +6,7 @@ export type AreaFamily = 'build' | 'data' | 'intelligence'
 interface FamilyStyle {
   /** Gradient stops of the card's foil frame (brand colours, any theme). */
   frame: string
+  /** Tint and ink, at least 4.5:1 on the page and on cards in both themes. */
   chip: string
 }
 
@@ -18,15 +19,15 @@ interface AreaStyle extends FamilyStyle {
 const FAMILIES: Record<AreaFamily, FamilyStyle> = {
   build: {
     frame: 'from-brand-cyan via-brand-teal to-brand-yellow',
-    chip: 'bg-accent/15 text-accent',
+    chip: 'bg-accent/15 text-accent-deep dark:bg-accent/10 dark:text-accent',
   },
   data: {
     frame: 'from-brand-yellow via-brand-orange to-brand-teal',
-    chip: 'bg-highlight/15 text-highlight',
+    chip: 'bg-highlight/15 text-highlight-deep',
   },
   intelligence: {
     frame: 'from-brand-orange via-brand-teal to-brand-cyan',
-    chip: 'bg-warm/15 text-warm',
+    chip: 'bg-warm/15 text-warm-hover dark:text-warm',
   },
 }
 

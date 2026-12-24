@@ -21,7 +21,7 @@ describe('StatsSection', () => {
     ).toHaveLength(5)
     expect(
       screen.getByRole('button', {
-        name: 'Programming & Back End: level 4 of 5',
+        name: 'Programming & Backend: level 4 of 5',
       }),
     ).toBeInTheDocument()
     expect(

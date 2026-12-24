@@ -30,25 +30,47 @@ describe('toModelInput', () => {
 })
 
 describe('fromModelOutput', () => {
-  it('turns the expected infrared into opaque greys', () => {
-    const { predicted } = fromModelOutput(new Float32Array([0, 0, 1, 0]))
+  it('turns the expected infrared into opaque greys, up to white', () => {
+    // 0.8 is the white point, like in the lab's ready-made samples.
+    const { predicted } = fromModelOutput(
+      new Float32Array([0, 0, 0.8, 0, 0.8, 0]),
+      2,
+    )
 
-    expect([...predicted]).toEqual([0, 0, 0, 255, 255, 255, 255, 255])
+    expect([...predicted]).toEqual([
+      ...[0, 0, 0, 255],
+      ...[255, 255, 255, 255],
+      ...[255, 255, 255, 255],
+    ])
   })
 
   it('shows the least certain pixels as the brightest', () => {
     // Log scales: e^0 = 1 is the reference for white, ln(0.5) half of it.
     const { uncertainty } = fromModelOutput(
       new Float32Array([0, Math.log(0.5), 0, 0, 0, 0]),
+      2,
     )
 
-    expect(uncertainty[0]).toBe(128)
-    expect(uncertainty[4]).toBe(255)
+    expect(uncertainty![0]).toBe(128)
+    expect(uncertainty![4]).toBe(255)
   })
 
   it('survives log scales out of range', () => {
-    const { uncertainty } = fromModelOutput(new Float32Array([0, 999, 0, -999]))
+    const { uncertainty } = fromModelOutput(
+      new Float32Array([0, 999, 0, -999]),
+      2,
+    )
 
-    expect([...uncertainty].every(Number.isFinite)).toBe(true)
+    expect([...uncertainty!].every(Number.isFinite)).toBe(true)
+  })
+
+  it('has no uncertainty when the model only gives the infrared', () => {
+    const images = fromModelOutput(new Float32Array([0, 0.8, 0.8]), 1)
+
+    expect([...images.predicted.slice(0, 8)]).toEqual([
+      ...[0, 0, 0, 255],
+      ...[255, 255, 255, 255],
+    ])
+    expect(images.uncertainty).toBeNull()
   })
 })
